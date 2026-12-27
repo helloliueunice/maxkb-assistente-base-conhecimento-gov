@@ -1,0 +1,57 @@
+{
+  "aiGeneration": {
+    "modelListFailedMessage": "Falha ao carregar os modelos",
+    "generatedMessage": "Fluxo de trabalho gerado. Revise-o antes de salvar",
+    "requirementHint": "Descreva seus requisitos, por exemplo",
+    "placeholder": "Descreva seus requisitos",
+    "stopped": "Geração interrompida",
+    "thinking": "Pensando",
+    "knowledgeExamples": {
+      "documentParsing": "Analisar em profundidade documentos complexos como PDF e PPT, preservando tabelas e a estrutura de layout nos segmentos",
+      "segmentQuestions": "Gerar uma pergunta relacionada para cada parágrafo para dar suporte à recuperação baseada em perguntas",
+      "documentTags": "Classificar os documentos nas etiquetas especificadas com base no conteúdo, para recuperação por etiqueta"
+    },
+    "toolExamples": {
+      "publicApi": "Chamar uma API pública (por exemplo, clima, taxas de câmbio) e retornar resultados estruturados",
+      "fileStatistics": "Analisar um arquivo Excel ou CSV enviado e retornar estatísticas agregadas",
+      "textFormatting": "Processar formatos de texto, por exemplo, extrair números de telefone, mascarar números de ID e converter formatos de data"
+    },
+    "applicationExamples": {
+      "productSupport": "Criar um agente de suporte ao produto que pesquise primeiro o conhecimento do produto e responda educadamente quando nenhuma resposta for encontrada.",
+      "pricing": "Criar um agente capaz de consultar os preços dos produtos.",
+      "humanSupport": "Criar um agente de atendimento ao cliente que possa transferir para um atendente humano quando necessário."
+    },
+    "tools": {
+      "plan": "Planejar fluxo de trabalho",
+      "getCanvasDetail": "Visualizar canvas",
+      "getNodeDetail": "Visualizar configuração do nó",
+      "getLastRun": "Visualizar última execução",
+      "listDatasource": "Consultar fontes de dados",
+      "getNodeAnchors": "Visualizar saídas do nó",
+      "getTools": "Consultar ferramentas",
+      "addNode": "Adicionar nó",
+      "addEdge": "Adicionar conexão",
+      "deleteNode": "Excluir nó",
+      "deleteEdge": "Excluir conexão",
+      "configureNode": "Configurar nó",
+      "validate": "Validar fluxo de trabalho",
+      "layout": "Organizar disposição",
+      "getFieldOptions": "Visualizar variáveis referenciáveis",
+      "getModels": "Consultar modelos",
+      "getKnowledgeList": "Consultar conhecimento",
+      "getSkillResources": "Consultar recursos de habilidades",
+      "update": "Gravar configuração",
+      "getBranches": "Visualizar ramificações",
+      "addBranch": "Adicionar ramificação",
+      "updateBranch": "Atualizar ramificação",
+      "deleteBranch": "Excluir ramificação"
+    },
+    "errors": {
+      "modelRequired": "O modelo é obrigatório",
+      "iterationLimit": "Número máximo de iterações excedido: {max}",
+      "incompleteTurn": "O turno terminou sem um resultado completo",
+      "modelCallFailed": "Falha na chamada do modelo",
+      "incompleteStream": "A resposta em streaming não contém um resultado completo"
+    }
+  }
+}

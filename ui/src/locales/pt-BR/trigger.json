@@ -1,0 +1,63 @@
+{
+  "title": "Gatilhos",
+  "createTitle": "Criar gatilho",
+  "editTitle": "Editar gatilho",
+  "fields": {
+    "name": {
+      "label": "Nome do gatilho",
+      "placeholder": "Insira um nome de gatilho",
+      "requiredMessage": "O nome do gatilho é obrigatório"
+    }
+  },
+  "scheduled": {
+    "label": "Gatilho agendado",
+    "description": "Executar tarefas no horário agendado",
+    "period": {
+      "label": "Agenda do gatilho",
+      "placeholder": "Selecione um agendamento do gatilho",
+      "requiredMessage": "O agendamento do gatilho é obrigatório"
+    }
+  },
+  "event": {
+    "label": "Gatilho de evento",
+    "description": "Executar tarefas quando um evento ocorrer",
+    "url": {
+      "label": "URL do evento"
+    },
+    "token": {
+      "requiredMessage": "O Bearer Token é obrigatório"
+    }
+  },
+  "requestParameters": {
+    "title": "Parâmetros da solicitação",
+    "addTitle": "Adicionar parâmetro da solicitação",
+    "editTitle": "Editar parâmetro da solicitação",
+    "name": {
+      "label": "Nome do parâmetro",
+      "placeholder": "Insira um nome de parâmetro",
+      "requiredMessage": "O nome do parâmetro é obrigatório",
+      "duplicateMessage": "O nome do parâmetro já existe"
+    },
+    "dataType": {
+      "placeholder": "Selecione um tipo de dados",
+      "requiredMessage": "O tipo do parâmetro é obrigatório"
+    }
+  },
+  "taskExecution": {
+    "label": "Execução da tarefa",
+    "task": "Tarefa disparada",
+    "triggerInput": "Entrada do gatilho",
+    "requiredMessage": "É necessária pelo menos uma tarefa",
+    "invalidReferenceMessage": "Selecione um parâmetro de solicitação de evento válido ou alterne para Personalizado",
+    "triggerFailed": "Falha no gatilho"
+  },
+  "labels": {
+    "task": "Tarefas",
+    "nextRunTime": "Próximo horário de execução"
+  },
+  "delete": {
+    "title": "Excluir gatilho: {name}?",
+    "batchTitle": "Excluir o {count} gatilho selecionado? | Excluir os {count} gatilhos selecionados?",
+    "description": "A exclusão deste gatilho interromperá suas tarefas e excluirá os registros de execução relacionados."
+  }
+}

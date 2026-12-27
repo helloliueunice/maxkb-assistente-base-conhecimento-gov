@@ -1,0 +1,11 @@
+/** 知识库卡片菜单操作。 */
+export { default as GenerateQuestionsAction } from './GenerateQuestionsAction.vue'
+export { default as SyncKnowledgeAction } from './sync-knowledge-action/SyncKnowledgeAction.vue'
+export { default as EmbeddingKnowledgeAction } from './EmbeddingKnowledgeAction.vue'
+export { default as KeywordIndexKnowledgeAction } from './KeywordIndexKnowledgeAction.vue'
+export { default as McpConfigKnowledgeAction } from './McpConfigKnowledgeAction.vue'
+export { default as ExportKnowledgeAction } from './ExportKnowledgeAction.vue'
+export { default as MoveKnowledgeAction } from './MoveKnowledgeAction.vue'
+export { default as DeleteKnowledgeAction } from './DeleteKnowledgeAction.vue'
+export { default as AuthorizeKnowledgeAction } from './AuthorizeKnowledgeAction.vue'
+export { default as RelatedResourcesKnowledgeAction } from './RelatedResourcesKnowledgeAction.vue'

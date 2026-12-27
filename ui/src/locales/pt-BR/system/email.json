@@ -1,0 +1,24 @@
+{
+  "title": "Configurações de e-mail",
+  "account": {
+    "label": "Conta SMTP",
+    "placeholder": "Insira a conta SMTP",
+    "requiredMessage": "A conta SMTP é obrigatória"
+  },
+  "senderEmail": {
+    "label": "E-mail do remetente",
+    "placeholder": "Insira o endereço de e-mail do remetente",
+    "requiredMessage": "O endereço de e-mail do remetente é obrigatório"
+  },
+  "password": {
+    "placeholder": "Insira a senha do remetente"
+  },
+  "ssl": {
+    "label": "Ativar SSL",
+    "description": "O SSL geralmente é necessário quando a porta SMTP é 465"
+  },
+  "tls": {
+    "label": "Ativar TLS",
+    "description": "O TLS geralmente é necessário quando a porta SMTP é 587"
+  }
+}

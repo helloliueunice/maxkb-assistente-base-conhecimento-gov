@@ -1,0 +1,19 @@
+{
+  "actions": {
+    "create": "創建文件夾",
+    "createChild": "創建子文件夾",
+    "edit": "編輯文件夾",
+    "moveTo": "移動到"
+  },
+  "sort": {
+    "createdAtAsc": "按創建時間升序",
+    "createdAtDesc": "按創建時間降序",
+    "nameAsc": "按名稱升序",
+    "nameDesc": "按名稱降序",
+    "custom": "按拖拽排序"
+  },
+  "delete": {
+    "title": "是否刪除文件夾：{name}？",
+    "description": "文件夾下的資源會被刪除，請謹慎操作。"
+  }
+}

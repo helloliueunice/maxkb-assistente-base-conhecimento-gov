@@ -1,0 +1,135 @@
+{
+  "title": "Knowledge",
+  "list": "Knowledge list",
+  "menu": {
+    "library": "Library",
+    "retrieval": "Retrieval optimization",
+    "integration": "Access & integrations"
+  },
+  "categories": {
+    "all": "All knowledge",
+    "shared": "Shared knowledge"
+  },
+  "help": {
+    "embeddingModelHint": "Selected knowledge must use the same embedding"
+  },
+  "base": {
+    "label": "General knowledge",
+    "createTitle": "Create general knowledge",
+    "description": "Upload files or enter content manually."
+  },
+  "web": {
+    "label": "Web knowledge",
+    "createTitle": "Create web knowledge",
+    "description": "Import content from website links."
+  },
+  "lark": {
+    "label": "Lark knowledge",
+    "createTitle": "Create Lark knowledge",
+    "description": "Import content from Lark documents."
+  },
+  "workflow": {
+    "label": "Workflow knowledge",
+    "createTitle": "Create workflow knowledge",
+    "description": "Use a custom workflow to build knowledge.",
+    "publishDataSourceRequiredMessage": "Add at least one data source node before publishing the knowledge workflow.",
+    "documentImportUnavailableMessage": "This Knowledge workflow has not been published. Publish it before importing documents.",
+    "transform": {
+      "title": "Convert to workflow knowledge",
+      "description": "You can now convert existing knowledge to workflow knowledge for a more open and flexible approach. Drag and drop nodes to orchestrate the entire process, from different data sources to writing into knowledge, to meet your enterprise’s specific knowledge management needs. You can use the data sources and tools available in Tools.",
+      "futureDocumentsHint": "The new processing method will apply to all documents imported after conversion.",
+      "irreversibleMessage": "Note: Conversion cannot be undone.",
+      "confirmMessage": "Conversion cannot be undone. Proceed with caution.",
+      "action": "Convert",
+      "successMessage": "Converted successfully"
+    },
+    "template": {
+      "processingSettings": "Document processing settings",
+      "webSplit": "Web smart segmentation",
+      "smartSplit": "Smart segmentation",
+      "qaSource": "QA pairs",
+      "qaSplit": "QA pair segmentation",
+      "documentSegments": "Document segment list",
+      "aggregateSegments": "Aggregate document segment lists",
+      "webSource": "Web site"
+    }
+  },
+  "fields": {
+    "name": {
+      "placeholder": "Enter a name for this knowledge",
+      "requiredMessage": "Knowledge name is required"
+    },
+    "description": {
+      "placeholder": "Enter a description for this knowledge",
+      "requiredMessage": "Knowledge description is required"
+    },
+    "embeddingModel": {
+      "placeholder": "Select an embedding",
+      "requiredMessage": "Embedding is required"
+    },
+    "targetKnowledge": {
+      "label": "Target knowledge",
+      "placeholder": "Select the target knowledge",
+      "requiredMessage": "Target knowledge is required"
+    },
+    "webRootUrl": {
+      "label": "Website root URL",
+      "placeholder": "Enter the website root URL",
+      "requiredMessage": "Website root URL is required"
+    },
+    "selector": {
+      "label": "CSS selector",
+      "placeholder": "Defaults to body. Use .classname, #idname, or tagname."
+    }
+  },
+  "stats": {
+    "documents": "doc | docs",
+    "paragraphs": "segment | segments",
+    "characters": "character | characters",
+    "images": "image | images",
+    "retrievalCount": "Retrieval count",
+    "lastRetrievedAt": "Last retrieved"
+  },
+  "actions": {
+    "migrate": "Migrate",
+    "migrateTo": "Migrate to",
+    "generateEmbeddings": "Generate embeddings",
+    "buildKeywordIndex": "Build keyword index",
+    "cancelEmbeddings": "Cancel embedding generation",
+    "cancelKeywordIndex": "Cancel keyword indexing"
+  },
+  "paragraphScope": {
+    "label": "Select segments",
+    "unsuccessful": "Skip previously successful segments",
+    "all": "All segments"
+  },
+  "generateQuestions": {
+    "title": "Generate questions",
+    "cancel": "Cancel question generation",
+    "prompt": {
+      "label": "Prompt",
+      "description": "The system replaces {data} in the prompt with the segment text and sends it to the AI model.\nAsk the model to wrap each generated question in {questionTags} so the system can relate it to the segment.\nYou can adjust the prompt or choose another model to improve the results.",
+      "requiredMessage": "Prompt is required",
+      "defaultValue": "Content: {data}\n\nSummarize the content above and use the summary to generate 5 questions.\nOutput requirements:\n- Output only the questions.\n- Wrap each question in {questionTags}."
+    }
+  },
+  "import": {
+    "embeddingNotice": "Knowledge imported successfully. The documents do not have embeddings yet. Select an embedding in settings, then generate embeddings for the documents."
+  },
+  "export": {
+    "title": "Export knowledge",
+    "documentsExcel": "Export documents as Excel",
+    "documentsZip": "Export documents as ZIP",
+    "imagesZip": "Export images as ZIP",
+    "includeSourceFiles": "Include source files",
+    "sourceFilesDescription": "Include the original files in the ZIP to restore file associations automatically on import. Leave this unchecked to export only the text."
+  },
+  "delete": {
+    "title": "Delete knowledge: {name}?",
+    "batchTitle": "Delete the {count} selected knowledge?"
+  },
+  "messages": {
+    "missingWorkspace": "Workspace information is missing for this knowledge.",
+    "migrateSuccess": "Migrated successfully"
+  }
+}

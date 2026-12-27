@@ -1,0 +1,113 @@
+{
+  "document": {
+    "title": "Documentos",
+    "name": {
+      "label": "Nome do documento",
+      "placeholder": "Insira um nome de documento",
+      "invalidCharactersMessage": "Os nomes de arquivo não podem conter estes caracteres"
+    },
+    "sourceUrl": {
+      "label": "URL do documento",
+      "placeholder": "Insira uma URL de documento por linha. Documentos com URLs inválidas não podem ser importados.",
+      "requiredMessage": "A URL do documento é obrigatória"
+    },
+    "targetDocument": {
+      "label": "Documento de destino",
+      "placeholder": "Selecione o documento de destino",
+      "requiredMessage": "O documento de destino é obrigatório"
+    },
+    "labels": {
+      "characters": "Caracteres",
+      "paragraphs": "Segmentos"
+    },
+    "hitHandling": {
+      "label": "Tratamento da recuperação",
+      "description": "Quando um usuário faz uma pergunta, os segmentos recuperados são processados de acordo com estas configurações.",
+      "optimization": "Otimização pelo modelo",
+      "directlyReturn": "Resposta direta",
+      "similarityAbove": "Quando a similaridade exceder",
+      "returnParagraphContent": "retornar o conteúdo do segmento diretamente"
+    },
+    "settings": {
+      "title": "Configurações do documento",
+      "allowPreview": "Permitir a visualização nas fontes de conhecimento",
+      "allowDownload": "Permitir o download das fontes de conhecimento"
+    },
+    "status": {
+      "label": "Status do arquivo",
+      "embedding": "Indexando",
+      "generate": "Gerando perguntas",
+      "sync": "Sincronizando",
+      "tokenize": "Criando índice de palavras-chave",
+      "progress": "Concluído"
+    },
+    "actions": {
+      "quickCreate": "Criar um documento em branco",
+      "generatePreview": "Gerar pré-visualização",
+      "downloadOriginal": "Baixar documento original",
+      "replaceOriginal": "Substituir documento original"
+    },
+    "delete": {
+      "title": "Excluir documento: {name}?",
+      "description": "Isto também excluirá {count} segmento neste documento. | Isto também excluirá {count} segmentos neste documento.",
+      "batchTitle": "Excluir o {count} documento selecionado? | Excluir os {count} documentos selecionados?",
+      "batchDescription": "Todos os segmentos dos documentos selecionados também serão excluídos."
+    },
+    "sync": {
+      "title": "Sincronizar documento: {name}?",
+      "batchTitle": "Sincronizar {count} documento selecionado? | Sincronizar {count} documentos selecionados?",
+      "description": "A sincronização ignora documentos inalterados e atualiza os segmentos existentes nos documentos que foram alterados.",
+      "workflowDescription": "Somente este documento da web será sincronizado, usando as configurações de extração e divisão do fluxo de trabalho.",
+      "missingUrlMessage": "Defina a URL do documento antes de sincronizar."
+    },
+    "upload": {
+      "title": "Enviar documentos",
+      "textLabel": "Arquivos de texto",
+      "textTitle": "Enviar arquivos de texto",
+      "tableLabel": "Planilhas",
+      "tableTitle": "Enviar planilhas",
+      "qaLabel": "Pares de perguntas e respostas",
+      "qaTitle": "Enviar pares de perguntas e respostas",
+      "delimiterHint": "Use delimitadores de segmento consistentes antes de enviar seus arquivos.",
+      "templateHint": "Baixe um modelo e preencha-o",
+      "downloadTemplate": "Baixar modelo {format}",
+      "columnHeaderHint": "Use títulos de coluna significativos na primeira linha. Cada linha seguinte se torna um segmento.",
+      "sheetHint": "Cada planilha se torna um documento separado com o mesmo nome da planilha."
+    },
+    "import": {
+      "title": "Importar documentos",
+      "start": "Iniciar importação",
+      "continue": "Importar mais",
+      "goToDocuments": "Ir para documentos",
+      "allDocuments": "Todos os documentos",
+      "selectionRequiredMessage": "É necessário pelo menos um documento",
+      "larkFormatsHint": "Formatos de documento e planilha suportados: {formats}.",
+      "delimiterHint": "Use delimitadores de segmento consistentes antes de importar documentos."
+    },
+    "preview": {
+      "title": "Pré-visualização",
+      "emptyDocuments": "Nenhum documento para pré-visualizar",
+      "finishEditingMessage": "Salve ou cancele as edições do segmento primeiro."
+    }
+  },
+  "image": {
+    "title": "Imagens",
+    "detailTitle": "Detalhes da imagem",
+    "name": {
+      "label": "Nome da imagem"
+    },
+    "upload": {
+      "title": "Enviar imagens"
+    },
+    "preview": {
+      "emptyMessage": "A pré-visualização da imagem não tem segmentos. Volte e gere a pré-visualização novamente."
+    },
+    "unsupportedFormatMessage": "Formatos de imagem suportados: {formats}.",
+    "delete": {
+      "title": "Excluir imagem: {name}?",
+      "batchTitle": "Excluir a {count} imagem selecionada? | Excluir as {count} imagens selecionadas?",
+      "description": "Isto também excluirá {count} segmento nesta imagem. | Isto também excluirá {count} segmentos nesta imagem.",
+      "batchDescription": "Todos os segmentos das imagens selecionadas também serão excluídos."
+    }
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "searchKnowledge": {
+    "label": "知識庫檢索",
+    "description": "檢索與問題相關的知識庫分段",
+    "image": {
+      "label": "檢索圖片",
+      "placeholder": "請選擇檢索圖片"
+    },
+    "segmentList": "檢索結果的分段列表",
+    "directAnswerSegments": "滿足直接回答的分段列表",
+    "result": "檢索結果",
+    "directAnswerContent": "滿足直接回答的分段內容"
+  },
+  "searchDocument": {
+    "label": "文檔標籤檢索",
+    "description": "按標籤篩選出符合條件的文檔",
+    "searchMode": {
+      "label": "檢索設置",
+      "auto": "自動",
+      "autoDescription": "根據檢索問題自動匹配文檔標籤",
+      "manual": "手動",
+      "manualDescription": "手動設置標籤過濾條件"
+    },
+    "value": {
+      "placeholder": "值或變量"
+    }
+  },
+  "knowledgeTool": {
+    "label": "知識庫工具",
+    "description": "調用指定的知識庫函數檢索或讀取分段",
+    "function": {
+      "label": "函數",
+      "searchKnowledge": "語義檢索 (search_knowledge)",
+      "searchKeywords": "關鍵詞檢索 (search_keywords)",
+      "readParagraph": "讀取分段 (read_paragraph)",
+      "readContext": "讀取上下文 (read_context)"
+    },
+    "params": {
+      "query": "完整的檢索問題，與 image_list 至少填寫一個，都為空時只返回提示",
+      "imageList": "圖片的 file_id，多個用 JSON 陣列，也可引用圖片列表，最多 10 張；需要向量模型支援圖片",
+      "keywords": "精確關鍵詞，多個用空格分隔",
+      "limit": "返回的分段數，1-10",
+      "offset": "跳過的分段數，用於翻頁",
+      "paragraphId": "分段 ID，也可引用單個分段或分段列表，引用列表時取第一個分段",
+      "startLine": "起始行，從 1 開始",
+      "lineCount": "讀取的最大行數，1-200",
+      "before": "向前讀取的分段數，0-5",
+      "after": "向後讀取的分段數，0-5"
+    }
+  },
+  "documentExtract": {
+    "label": "文檔內容提取",
+    "description": "解析文檔並輸出結構化內容",
+    "content": "文檔內容"
+  },
+  "reranker": {
+    "label": "多路召回",
+    "description": "重排多個知識庫的檢索結果",
+    "content": {
+      "label": "重排內容",
+      "placeholder": "請選擇重排內容",
+      "requiredMessage": "請選擇重排內容"
+    },
+    "score": {
+      "label": "Score 高於",
+      "description": "Score 越高相關性越強。"
+    },
+    "resultList": "重排結果列表",
+    "result": "重排結果",
+    "directAnswerSegments": "滿足直接回答的分段列表",
+    "maxReferenceCharacters": "最大引用字符數"
+  },
+  "documentSplit": {
+    "label": "文檔分段",
+    "description": "按分段策略拆分輸入文檔內容，輸出分段文本列表",
+    "strategy": {
+      "label": "分段策略",
+      "placeholder": "請選擇分段策略",
+      "requiredMessage": "請選擇分段策略"
+    },
+    "childChunkLength": {
+      "label": "子分塊長度",
+      "description": "核心目標是平衡檢索精度與召回效率",
+      "tooShortHint": "避免過短拆分：單塊＜50 字易導致語義碎片化，檢索時可能因缺少上下文無法匹配查詢意圖",
+      "tooLongHint": "避免過長拆分：單塊＞500 字會增加冗餘信息，降低檢索精準度，且佔用更多存儲和計算資源"
+    },
+    "titleAsQuestion": "分段標題設置為分段的關聯問題",
+    "documentNameAsQuestion": "文檔名稱設置為分段的關聯問題",
+    "segmentList": "分段列表"
+  },
+  "localFile": {
+    "label": "本地文件",
+    "description": "上傳本地文檔，輸出文檔列表（不解析內容，需配合 “文檔內容提取” 節點解析）",
+    "format": {
+      "label": "文件格式",
+      "placeholder": "請選擇文件格式",
+      "requiredMessage": "請選擇文件格式"
+    },
+    "fileCount": {
+      "label": "最多上傳文件數"
+    },
+    "fileSize": {
+      "label": "單個文件大小上限"
+    },
+    "fileList": "文件列表"
+  },
+  "webSource": {
+    "label": "Web 站點",
+    "description": "輸入根地址自動抓取 Web 數據（單鏈接對應單文檔），輸出含內容的文檔列表",
+    "noConfiguration": "暫無配置項"
+  },
+  "knowledgeWrite": {
+    "label": "知識庫寫入",
+    "description": "將輸入的分段列表寫入當前知識庫，並完成向量化處理",
+    "content": "寫入內容"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "tags": {
+    "title": "Tag management",
+    "label": "Tags",
+    "untagged": "No tags",
+    "settings": "Tag settings",
+    "key": {
+      "label": "Tag name",
+      "placeholder": "Enter a tag name",
+      "selectPlaceholder": "Select a tag",
+      "requiredMessage": "Tag name is required",
+      "selectRequiredMessage": "Tag is required"
+    },
+    "value": {
+      "label": "Tag value",
+      "placeholder": "Enter a tag value",
+      "selectPlaceholder": "Select a tag value",
+      "requiredMessage": "Tag value is required",
+      "selectRequiredMessage": "Tag value is required",
+      "unavailableMessage": "This tag value is no longer available. Select another value."
+    },
+    "actions": {
+      "add": "Add tags",
+      "create": "Create tag",
+      "createValue": "Create tag value",
+      "addValue": "Add tag value",
+      "edit": "Edit tag",
+      "editValue": "Edit tag value"
+    },
+    "documents": {
+      "title": "Relate documents",
+      "related": "Related documents",
+      "unrelated": "Unrelated documents"
+    },
+    "images": {
+      "title": "Related images",
+      "related": "Related images",
+      "unrelated": "Unrelated images"
+    },
+    "import": {
+      "title": "Import tags",
+      "downloadTemplate": "Download template",
+      "unsupportedFormatMessage": "Only XLS and XLSX files are supported."
+    },
+    "delete": {
+      "title": "Delete tag: {name}?",
+      "batchTitle": "Delete the {count} selected tag? | Delete the {count} selected tags?",
+      "description": "Deleting a tag also removes it from resources that use it. Proceed with caution."
+    },
+    "messages": {
+      "duplicateTag": "This tag name and value are already in the list."
+    }
+  }
+}

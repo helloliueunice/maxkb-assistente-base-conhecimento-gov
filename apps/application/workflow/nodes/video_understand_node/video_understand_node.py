@@ -1,0 +1,276 @@
+# coding=utf-8
+import asyncio
+import contextlib
+import uuid_utils.compat as uuid
+
+from django.db.models import QuerySet
+from django.utils.translation import gettext_lazy as _
+from langchain_core.messages import HumanMessage, SystemMessage
+from rest_framework import serializers
+
+from application.workflow.common import AsyncRunner, WorkflowType
+from application.workflow.content_type import ContentType
+from application.workflow.file_access import get_authorized_file
+from application.workflow.history_message import get_history_message, media_detail_url
+from application.workflow.i_node import INode
+from application.workflow.message.struct.content import Content, NodeInfo
+from application.workflow.status import Status
+from application.workflow.tools import ReasoningStream
+from common.utils.count_tokens import count_local_tokens
+from common.exception.app_exception import AppApiException
+from models_provider.models import Model
+from models_provider.tools import get_model_instance_by_model_workspace_id
+
+
+class VideoUnderstandNodeSerializer(serializers.Serializer):
+    model_id = serializers.CharField(required=False, allow_blank=True, allow_null=True, label=_("Model id"))
+    model_id_type = serializers.CharField(required=False, default="custom", label=_("Model id type"))
+    model_id_reference = serializers.ListField(
+        required=False, child=serializers.CharField(), allow_empty=True, label=_("Reference Field")
+    )
+    system = serializers.CharField(required=False, allow_blank=True, allow_null=True, label=_("Role Setting"))
+    prompt = serializers.CharField(required=True, label=_("Prompt word"))
+    dialogue_number = serializers.IntegerField(required=True, label=_("Number of multi-round conversations"))
+    dialogue_type = serializers.CharField(required=True, label=_("Conversation storage type"))
+    is_result = serializers.BooleanField(required=False, label=_("Whether to return content"))
+    video_list = serializers.ListField(required=False, label=_("video"))
+    model_params_setting = serializers.JSONField(required=False, default=dict, label=_("Model parameter settings"))
+    model_setting = serializers.DictField(required=False, label="Model settings")
+
+    def is_valid(self, *, raise_exception=False):
+        super().is_valid(raise_exception=True)
+        # reference / default 在运行时才解析,此处只校验自定义模型
+        if (self.data.get("model_id_type") or "custom") in ("reference", "default"):
+            return
+        model_id = self.data.get("model_id")
+        if not model_id or not QuerySet(Model).filter(id=model_id).exists():
+            raise AppApiException(500, _("The model of the node does not exist"))
+
+
+class VideoUnderstandNode(INode):
+    serializer_class = VideoUnderstandNodeSerializer
+    supported_workflow_type_list = [WorkflowType.APPLICATION, WorkflowType.KNOWLEDGE, WorkflowType.TOOL]
+    type = "video-understand-node"
+
+    def __init__(self, node, workflow_manage, get_node_parameters):
+        super().__init__(node, workflow_manage, get_node_parameters)
+        self.async_runner = AsyncRunner()
+
+    def cancel(self):
+        self.async_runner.cancel()
+        super().cancel()
+
+    def write(self, message: Content):
+        """is_result 关闭时不向用户输出正文;思考过程还需开启 reasoning_content_enable"""
+        is_result = self.get_parameters().get("is_result", False)
+        if message.type in (ContentType.TEXT, ContentType.HTML) and not is_result:
+            return
+        if message.type == ContentType.REASONING and not (
+            is_result and (self.data.get("model_setting") or {}).get("reasoning_content_enable", False)
+        ):
+            return
+        super().write(message)
+
+    def execute(self):
+        workflow_params = self.get_workflow_parameters()
+        node_params = self.get_parameters()
+
+        model_id = node_params.get("model_id")
+        model_id_type = node_params.get("model_id_type", "custom")
+        model_id_reference = node_params.get("model_id_reference")
+        system = node_params.get("system", "")
+        prompt = node_params.get("prompt", "")
+        dialogue_number = node_params.get("dialogue_number", 0)
+        # 缺省只出现在旧数据中,沿用工作流历史
+        dialogue_type = node_params.get("dialogue_type") or "WORKFLOW"
+        video_list_ref = node_params.get("video_list")
+        model_params_setting = node_params.get("model_params_setting")
+        model_setting = node_params.get("model_setting")
+
+        workflow_type = self.get_workflow_type()
+        workspace_id = workflow_params.get("workspace_id")
+        if workflow_type in (WorkflowType.KNOWLEDGE, WorkflowType.TOOL):
+            history_chat_record = []
+        else:
+            history_chat_record = workflow_params.get("history_chat_record", [])
+
+        if model_setting is None:
+            model_setting = {
+                "reasoning_content_enable": False,
+                "reasoning_content_end": "</think>",
+                "reasoning_content_start": "<think>",
+            }
+        self.data["model_setting"] = model_setting
+
+        if model_id_type == "reference" and model_id_reference:
+            reference_data = self.workflow_manage.get_reference_field(
+                model_id_reference[0],
+                model_id_reference[1:],
+            )
+            if reference_data and isinstance(reference_data, dict):
+                model_id = reference_data.get("model_id")
+                model_params_setting = reference_data.get("model_params_setting")
+
+        if model_id_type == "default":
+            default_model_setting = workflow_params.get("default_model_setting").get("IMAGE") or {}
+            if default_model_setting and isinstance(default_model_setting, dict):
+                model_id = default_model_setting.get("model_id")
+                model_params_setting = default_model_setting.get("model_params_setting")
+
+        if not model_id:
+            raise Exception(_("Model is not allowed to be empty"))
+
+        video = None
+        if video_list_ref:
+            video = self.workflow_manage.get_reference_field(video_list_ref[0], video_list_ref[1:])
+
+        chat_model = get_model_instance_by_model_workspace_id(model_id, workspace_id, **(model_params_setting or {}))
+
+        runtime_node_id = self.get_node_id()
+        history_message_for_details = get_history_message(
+            history_chat_record,
+            dialogue_number,
+            dialogue_type,
+            runtime_node_id,
+            **self._history_media(media_detail_url),
+        )
+        self.data["history_message"] = [
+            {"content": message.content, "role": message.type} for message in (history_message_for_details or [])
+        ]
+
+        question = self.workflow_manage.generate_prompt(prompt)
+        self.data["question"] = question
+
+        system = self.workflow_manage.generate_prompt(system)
+        self.data["system"] = system
+
+        history_message = get_history_message(
+            history_chat_record,
+            dialogue_number,
+            dialogue_type,
+            runtime_node_id,
+            **self._history_media(lambda v: self._video_to_model_url(v, chat_model)),
+        )
+        message_list = self._generate_message_list(chat_model, system, question, history_message, video)
+        self.data["message_list"] = [{"content": m.content, "role": m.type} for m in message_list]
+
+        self._generate_context_video(video)
+        self.data["dialogue_type"] = dialogue_type
+
+        reasoning_content_id = str(uuid.uuid7())
+        text_content_id = str(uuid.uuid7())
+
+        node_info = NodeInfo(self.get_node_id(), self.get_node_name(), Status.RUNNING)
+
+        self.async_runner.run_async(
+            lambda: self._stream_response(
+                chat_model.astream(message_list),
+                chat_model,
+                message_list,
+                question,
+                reasoning_content_id,
+                text_content_id,
+                node_info,
+            )
+        )
+
+    async def _stream_response(
+        self, response, chat_model, message_list, question, reasoning_content_id, text_content_id, node_info
+    ):
+        stream = ReasoningStream(
+            self.data.get("model_setting"), self.write, node_info, reasoning_content_id, text_content_id
+        )
+        try:
+            async for chunk in response:
+                self._check_cancelled()
+                stream.feed(chunk)
+            stream.finish()
+        # 无论正常结束、抛异常还是被取消中断,都落盘已累积内容并关闭 LLM 流式响应底层连接
+        finally:
+            await asyncio.to_thread(
+                self._write_final_context,
+                chat_model,
+                message_list,
+                question,
+                stream.parser.content,
+                stream.parser.reasoning_content,
+            )
+            with contextlib.suppress(Exception):
+                await response.aclose()
+
+    def _write_final_context(self, chat_model, message_list, question, answer, reasoning_content):
+        message_tokens, answer_tokens = (
+            count_local_tokens(message_list, answer)
+            if self.async_runner.cancel_event.is_set()
+            else (chat_model.get_num_tokens_from_messages(message_list), chat_model.get_num_tokens(answer))
+        )
+        self.data["message_tokens"] = message_tokens
+        self.data["answer_tokens"] = answer_tokens
+        self.write_context("answer", answer)
+        self.data["question"] = question
+        self.data["reasoning_content"] = reasoning_content
+
+    def _generate_context_video(self, video):
+        if isinstance(video, str) and video.startswith("http"):
+            self.data["video_list"] = [{"url": video}]
+        elif video is not None and len(video) > 0:
+            self.data["video_list"] = video
+
+    @staticmethod
+    def _history_media(to_media_url):
+        return {"media_key": "video_list", "media_type": "video_url", "to_media_url": to_media_url}
+
+    def _video_to_model_url(self, video, video_model):
+        """发给模型用:file_id 经鉴权后上传到模型侧换取 url,http 地址原样保留"""
+        if not isinstance(video, dict):
+            return None
+        if video.get("file_id"):
+            file = get_authorized_file(video.get("file_id"), self.get_workflow_parameters())
+            return video_model.upload_file_and_get_url(file.get_bytes(), file.file_name)
+        url = video.get("url")
+        if isinstance(url, str) and url.startswith("http"):
+            return url
+        return None
+
+    def _process_videos(self, video, video_model):
+        videos = []
+        if isinstance(video, str) and video.startswith("http"):
+            videos.append({"type": "video_url", "video_url": {"url": video}})
+        elif video is not None and len(video) > 0:
+            for v in video:
+                if "file_id" in v:
+                    file_id = v["file_id"]
+                    file = get_authorized_file(file_id, self.get_workflow_parameters())
+                    url = video_model.upload_file_and_get_url(file.get_bytes(), file.file_name)
+                    videos.append({"type": "video_url", "video_url": {"url": url}})
+                elif "url" in v and v["url"].startswith("http"):
+                    videos.append({"type": "video_url", "video_url": {"url": v["url"]}})
+        return videos
+
+    def _generate_message_list(self, video_model, system: str, prompt_text: str, history_message, video):
+        videos = self._process_videos(video, video_model)
+
+        if videos:
+            messages = [HumanMessage(content=[{"type": "text", "text": prompt_text}, *videos])]
+        else:
+            messages = [HumanMessage(prompt_text)]
+
+        if system is not None and len(system) > 0:
+            return [SystemMessage(system), *history_message, *messages]
+        else:
+            return [*history_message, *messages]
+
+    def get_details(self, index: int = 0, position: dict = None, old_details: dict = None, **kwargs):
+        details = super().get_details(index, position, old_details, **kwargs)
+        details.update(
+            {
+                "question": self.data.get("question"),
+                "answer": self.get_context("answer"),
+                "history_message": self.data.get("history_message"),
+                "video_list": self.data.get("video_list"),
+                "reasoning_content": self.data.get("reasoning_content"),
+                "message_tokens": self.data.get("message_tokens"),
+                "answer_tokens": self.data.get("answer_tokens"),
+            }
+        )
+        return details

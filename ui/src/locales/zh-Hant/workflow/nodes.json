@@ -1,0 +1,199 @@
+{
+  "node": {
+    "title": "節點",
+    "delete": {
+      "title": "是否刪除節點：{name}？",
+      "batchTitle": "是否刪除選中的{count}個節點？"
+    },
+    "name": {
+      "label": "節點名稱",
+      "placeholder": "請輸入節點名稱",
+      "duplicateMessage": "節點名稱已存在！"
+    },
+    "disabledMessage": "該節點已禁用",
+    "applicationUnavailableMessage": "該智能體不可用",
+    "toolUnavailableMessage": "該工具不可用",
+    "exception": {
+      "label": "異常捕獲",
+      "messageLabel": "異常信息"
+    },
+    "executionCondition": {
+      "title": "執行條件",
+      "prefix": "前置",
+      "description": "連線節點執行完，執行當前節點"
+    },
+    "setting": "節點設置",
+    "validation": {
+      "nextNodeMissing": "不存在的下一個節點",
+      "outsideFlow": "未在流程中的節點:{names}",
+      "unavailable": "{name} 節點不可用",
+      "branchConnectionRequired": "{name} 節點的{branch}分支需要連接",
+      "cannotEnd": "{name} 節點不能當做結束節點"
+    },
+    "copyDisabledMessage": "{name}不能被複製",
+    "deleteDisabledMessage": "{name}節點不允許刪除",
+    "apiParameters": {
+      "title": "接口傳參"
+    },
+    "baseRequiredMessage": "基本信息節點必填",
+    "baseUniqueMessage": "基本信息節點只能有一個"
+  },
+  "start": {
+    "label": "開始",
+    "question": "用戶問題",
+    "currentTime": "當前時間",
+    "chatId": "對話 ID",
+    "chatUserId": "對話用戶 ID",
+    "chatUserType": "對話用戶類型",
+    "chatUserGroup": "對話用戶組",
+    "chatUser": "對話用戶",
+    "requiredMessage": "開始節點必填",
+    "uniqueMessage": "開始節點只能有一個"
+  },
+  "aiChat": {
+    "label": "AI 對話",
+    "description": "基於多輪上下文生成回復",
+    "vision": "視覺"
+  },
+  "intent": {
+    "label": "意圖分類",
+    "description": "將問題歸類到預設意圖，進入對應分支",
+    "categories": {
+      "label": "意圖分類"
+    },
+    "category": "分類",
+    "reason": "理由"
+  },
+  "speechToText": {
+    "label": "語音轉文本",
+    "description": "將音頻通過語音識別模型轉換為文本",
+    "model": {
+      "label": "語音識別模型"
+    },
+    "audioFile": "語音文件"
+  },
+  "textToSpeech": {
+    "label": "文本轉語音",
+    "description": "將文本通過語音合成模型轉換為音頻",
+    "model": {
+      "label": "語音合成模型"
+    },
+    "content": {
+      "label": "文本內容"
+    }
+  },
+  "imageGenerate": {
+    "label": "圖片生成",
+    "description": "根據提示詞生成圖片",
+    "model": {
+      "label": "圖片生成模型"
+    },
+    "positivePrompt": {
+      "description": "正向提示詞，用來描述生成圖像中期望包含的元素和視覺特點"
+    },
+    "negativePrompt": {
+      "placeholder": "請描述不想生成的圖片內容，比如：顏色、血腥內容"
+    }
+  },
+  "imageToVideo": {
+    "label": "圖生視頻",
+    "description": "根據提供的圖片生成視頻",
+    "model": {
+      "label": "圖生視頻模型"
+    },
+    "positivePrompt": {
+      "description": "正向提示詞，用來描述基於首幀圖片生成視頻時的運動和畫面變化"
+    },
+    "firstFrame": {
+      "label": "首幀圖片",
+      "shortLabel": "首幀",
+      "placeholder": "請選擇首幀圖片",
+      "requiredMessage": "請選擇首幀圖片"
+    },
+    "lastFrame": {
+      "label": "尾幀圖片",
+      "shortLabel": "末幀",
+      "placeholder": "請選擇尾幀圖片"
+    }
+  },
+  "textToVideo": {
+    "label": "文生視頻",
+    "description": "根據提供的文本內容生成視頻",
+    "model": {
+      "label": "文生視頻模型"
+    },
+    "positivePrompt": {
+      "description": "正向提示詞，用來描述生成視頻中期望包含的元素和視覺特點"
+    }
+  },
+  "imageUnderstand": {
+    "label": "圖片理解",
+    "description": "理解圖片內容並輸出描述或答案"
+  },
+  "videoUnderstand": {
+    "label": "視頻理解",
+    "description": "理解視頻內容並輸出描述或答案"
+  },
+  "questionOptimization": {
+    "label": "問題改寫",
+    "description": "結合對話歷史改寫問題，提升檢索效果",
+    "systemPrompt": {
+      "defaultValue": "# 角色\n你是一位問題優化大師，擅長根據上下文精準揣測用戶意圖，並對用戶提出的問題進行優化。\n\n## 技能\n### 技能 1: 優化問題\n2. 接收用戶輸入的問題。\n3. 依據上下文仔細分析問題含義。\n4. 輸出優化後的問題。\n\n## 限制:\n - 僅返回優化後的問題，不進行額外解釋或說明。\n - 確保優化後的問題準確反映原始問題意圖，不得改變原意。"
+    },
+    "result": "問題優化結果"
+  },
+  "reply": {
+    "label": "指定回復",
+    "description": "按指定格式回復指定內容",
+    "format": {
+      "label": "回復格式",
+      "typeLabel": "回復類型",
+      "text": "文本",
+      "tool": "工具",
+      "toolDescription": "回復內容為 JSON 對象或數組，元素字段為 id、name、arguments、content",
+      "toolExampleContent": "晴",
+      "file": "文件",
+      "fileDescription": "回復內容為文件 file_id、文件地址或含 file_id 的文件對象，支持數組；僅可回復有權限訪問的文件",
+      "chart": "圖表"
+    },
+    "content": {
+      "label": "回復內容",
+      "placeholder": "回復內容，可以引用系統中變量，如 {reference}",
+      "htmlPlaceholder": "HTML 內容，可以引用系統中變量，如 {reference}",
+      "filePlaceholder": "file_id，多個用逗號分隔，可以引用系統中變量，如 {reference}",
+      "requiredMessage": "請輸入回復內容"
+    }
+  },
+  "condition": {
+    "label": "條件分支",
+    "description": "按條件進入對應分支",
+    "branchName": "分支名稱",
+    "match": {
+      "prefix": "符合以下",
+      "all": "所有",
+      "any": "任一",
+      "suffix": "條件"
+    },
+    "actions": {
+      "addCondition": "添加條件",
+      "addBranch": "添加分支"
+    },
+    "result": "條件結果"
+  },
+  "form": {
+    "label": "表單收集",
+    "description": "通過表單收集用戶信息",
+    "content": {
+      "label": "表單輸出內容",
+      "description": "設置執行該節點輸出的內容，{form} 為表單的佔位符",
+      "requiredMessage": "請填寫表單輸出內容"
+    },
+    "configuration": "表單配置",
+    "formData": "表單全部內容",
+    "notSubmitted": "未提交",
+    "defaultContent": "你好，請先填寫下面表單內容：\n{form}\n填寫後請點擊【提交】按鈕進行提交。"
+  },
+  "application": {
+    "label": "智能體節點"
+  }
+}

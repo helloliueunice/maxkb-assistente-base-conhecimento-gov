@@ -1,0 +1,28 @@
+{
+  "relations": {
+    "title": "Visualizar recursos relacionados",
+    "label": "Recursos relacionados",
+    "dependency": "Dependências",
+    "dependent": "Dependentes"
+  },
+  "selected": "Recurso selecionado",
+  "shared": "Compartilhado",
+  "dataSource": {
+    "label": "Fonte de dados",
+    "selectTitle": "Selecione uma fonte de dados",
+    "typeLabel": "Tipo de fonte de dados",
+    "documentsUnavailableMessage": "Você não pode navegar pelos arquivos da fonte de dados aqui."
+  },
+  "mcpConfig": {
+    "title": "Configuração do servidor MCP"
+  },
+  "templateStore": {
+    "title": "Biblioteca de modelos",
+    "searchResults": "{count} modelo correspondente | {count} modelos correspondentes",
+    "apply": "Usar modelo",
+    "missingDownloadUrl": "Este modelo não pode ser usado porque a URL de download está ausente."
+  },
+  "messages": {
+    "unsupportedScope": "Esta operação não é suportada no escopo de recurso atual."
+  }
+}

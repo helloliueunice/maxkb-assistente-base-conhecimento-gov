@@ -1,0 +1,51 @@
+{
+  "retrieval": {
+    "parameters": "檢索參數",
+    "mode": "檢索模式",
+    "embedding": {
+      "label": "向量檢索",
+      "description": "向量檢索是一種基於向量相似度的檢索方式，適用於知識庫中的大數據量場景。"
+    },
+    "keywords": {
+      "label": "全文檢索",
+      "description": "全文檢索是一種基於文本相似度的檢索方式，適用於知識庫中的小數據量場景。"
+    },
+    "blend": {
+      "label": "混合檢索",
+      "description": "混合檢索是一種基於向量和文本相似度的檢索方式，適用於知識庫中的中等數據量場景。"
+    },
+    "similarity": {
+      "label": "相似度高於",
+      "description": "相似度越高相關性越強。"
+    },
+    "topNumber": "召回分段數 TOP",
+    "maxReferenceCharacters": "最多引用字符數",
+    "imageVector": "圖片向量",
+    "textVector": "文本向量"
+  },
+  "hitTest": {
+    "title": "召回測試",
+    "description": "針對用戶提問召回匹配的知識內容，保障回答效果",
+    "query": {
+      "title": "本次查詢",
+      "placeholder": "請輸入測試內容",
+      "imageDropHint": "可拖拽到輸入框內上傳圖片"
+    },
+    "results": {
+      "title": "查詢結果",
+      "initialEmpty": "召回的知識顯示在這裡",
+      "empty": "未召回相關知識，請調整檢索參數內容"
+    },
+    "test": "測試"
+  },
+  "externalRetrieval": {
+    "title": "外部檢索服務",
+    "description": "第三方外部服務可通過 API / MCP 調用來檢索當前知識庫",
+    "apiService": {
+      "label": "API 服務",
+      "description": "開啟後，可憑對話用戶 API Key 通過 API 或 MCP 檢索當前知識庫"
+    },
+    "apiExample": "API 調用示例",
+    "loadFailed": "外部檢索服務加載失敗"
+  }
+}

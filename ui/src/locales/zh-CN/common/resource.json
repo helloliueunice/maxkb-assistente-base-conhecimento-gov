@@ -1,0 +1,28 @@
+{
+  "relations": {
+    "title": "查看关联资源",
+    "label": "关联资源",
+    "dependency": "依赖",
+    "dependent": "被依赖"
+  },
+  "selected": "已选资源",
+  "shared": "共享",
+  "dataSource": {
+    "label": "数据源",
+    "selectTitle": "选择数据源",
+    "typeLabel": "数据源类型",
+    "documentsUnavailableMessage": "当前知识库不支持数据源文件查询"
+  },
+  "mcpConfig": {
+    "title": "MCP 服务配置"
+  },
+  "templateStore": {
+    "title": "模板中心",
+    "searchResults": "找到 {count} 个相关模板",
+    "apply": "应用",
+    "missingDownloadUrl": "模板缺少下载地址，无法使用"
+  },
+  "messages": {
+    "unsupportedScope": "当前资源范围不支持此操作"
+  }
+}

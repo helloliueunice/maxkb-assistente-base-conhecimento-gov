@@ -1,0 +1,63 @@
+{
+  "llm": {
+    "description": "Gera conteúdo ou chamadas de ferramenta em uma única chamada ao modelo",
+    "context": {
+      "label": "Contexto",
+      "description": "Quando ativado, a variável selecionada é incluída como contexto desta chamada. Quando desativado, o modelo responde usando apenas a entrada atual.",
+      "placeholder": "Selecione uma variável de contexto",
+      "requiredMessage": "A variável de contexto é obrigatória"
+    },
+    "tools": {
+      "label": "Definições da ferramenta",
+      "description": "Defina as ferramentas no formato Function Calling da OpenAI. O modelo usa essas definições para decidir quais ferramentas chamar; as ferramentas não são executadas aqui. As solicitações (nomes e argumentos das ferramentas) são retornadas em tool_calls.",
+      "placeholder": "Selecione uma variável da ferramenta",
+      "addTitle": "Adicionar ferramenta",
+      "editTitle": "Editar ferramenta"
+    },
+    "toolName": {
+      "label": "Nome da ferramenta",
+      "placeholder": "Insira um nome de ferramenta",
+      "requiredMessage": "O nome da ferramenta é obrigatório",
+      "duplicateMessage": "O nome da ferramenta já existe",
+      "missingMessage": "Nenhum nome de ferramenta encontrado"
+    },
+    "toolDescription": {
+      "label": "Descrição da ferramenta",
+      "placeholder": "Insira uma descrição da ferramenta",
+      "requiredMessage": "A descrição da ferramenta é obrigatória"
+    },
+    "toolParameters": {
+      "label": "Parâmetros da ferramenta",
+      "addTitle": "Adicionar parâmetro da ferramenta",
+      "editTitle": "Editar parâmetro da ferramenta",
+      "empty": "Nenhum parâmetro",
+      "nameRequiredMessage": "O nome do parâmetro é obrigatório",
+      "nameLengthMessage": "Os nomes dos parâmetros não podem exceder {max} caracteres",
+      "typeMessage": "O tipo de dados do parâmetro {name} não é suportado",
+      "descriptionMessage": "A descrição do parâmetro {name} deve ser um texto com no máximo {max} caracteres"
+    },
+    "dataType": {
+      "placeholder": "Selecione um tipo de dados",
+      "requiredMessage": "O tipo de dados é obrigatório"
+    },
+    "jsonParse": {
+      "label": "Análise de JSON",
+      "placeholder": "Insira o texto JSON para analisar",
+      "invalidMessage": "Falha ao analisar o JSON. Verifique o formato",
+      "action": "Analisar"
+    },
+    "toolImport": {
+      "title": "Importar ferramentas",
+      "placeholder": "Cole o JSON no formato tools da OpenAI, por exemplo:",
+      "invalidMessage": "Nenhuma definição de ferramenta válida encontrada",
+      "weatherDescription": "Obter o clima",
+      "cityDescription": "Cidade"
+    },
+    "reasoningKey": "Chave de raciocínio",
+    "refusal": "Conteúdo da recusa",
+    "isRefusal": "Recusado",
+    "usage": "Uso de Token",
+    "toolCalls": "Chamadas de ferramenta",
+    "finishReason": "Motivo da finalização"
+  }
+}

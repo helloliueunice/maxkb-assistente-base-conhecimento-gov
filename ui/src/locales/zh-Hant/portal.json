@@ -1,0 +1,54 @@
+{
+  "label": "門戶",
+  "title": "門戶訪問設置",
+  "applicationCategory": {
+    "title": "智能體分類",
+    "categoryName": "分類",
+    "relatedApplications": "已關聯智能體",
+    "unrelatedApplications": "未關聯智能體",
+    "associationTitle": "分類：{name}",
+    "createCategory": "創建分類",
+    "batchPlaceholder": "請輸入分類，一行一個，限制最多20個分類",
+    "createSuccess": "創建成功 {count} 條",
+    "deleteTitle": "是否刪除分類：{name}？",
+    "deleteDescription": "此分類關聯 {count} 個智能體，刪除後將取消關聯，請謹慎操作！",
+    "batchDeleteTitle": "是否刪除選中的{count}個分類？",
+    "empty": "暫無數據，分類將作為門戶智能體列表的篩選維度，最多 {max} 個。"
+  },
+  "loginTitle": "門戶登錄",
+  "name": {
+    "default": "智能體門戶",
+    "placeholder": "請輸入門戶名稱",
+    "requiredMessage": "請輸入門戶名稱"
+  },
+  "access": {
+    "title": "訪問設置",
+    "web": {
+      "label": "Web 訪問",
+      "description": "控制門戶頁面鏈接是否可訪問"
+    },
+    "agentApi": {
+      "label": "智能體對話 API",
+      "description": "控制是否允許通過對話用戶的 API Key 調用 API 進行智能體對話"
+    },
+    "agentMcp": {
+      "label": "智能體 MCP 服務",
+      "description": "控制是否允許通過對話用戶的 API Key 調用智能體的 MCP 服務"
+    },
+    "knowledgeMcp": {
+      "label": "知識庫 MCP 服務",
+      "description": "控制是否允許通過對話用戶的 API Key 調用知識庫檢索的 MCP 服務"
+    }
+  },
+  "cors": {
+    "title": "跨域設置",
+    "placeholder": "請輸入允許的跨域地址，開啓後不輸入跨域地址則不限制。\n跨域地址一行一個，如：\nhttp://127.0.0.1:5678\nhttps://dataease.io"
+  },
+  "selectApplicationTitle": "選擇智能體",
+  "noMatchingApplications": "沒有匹配的智能體",
+  "noAvailableApplications": "暫無可用智能體",
+  "noDescription": "暫無描述",
+  "clearConversations": "清空對話",
+  "clearAllDescription": "將清空所有智能體的歷史對話，清空後無法恢復。",
+  "clearApplicationTitle": "是否清空該智能體的全部歷史對話？"
+}

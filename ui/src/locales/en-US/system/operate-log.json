@@ -1,0 +1,13 @@
+{
+  "title": "Operation logs",
+  "menu": "Operation menu",
+  "operationDetails": "Operation details",
+  "operator": "Operator",
+  "operationTime": "Operation time",
+  "apiDetails": "API details",
+  "cleanStrategy": {
+    "title": "Cleanup policy",
+    "recordsPrefix": "Delete chat records older than",
+    "recordsSuffix": "day | days"
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "searchKnowledge": {
+    "label": "Recuperação de conhecimento",
+    "description": "Recuperar segmentos relevantes das bases de conhecimento",
+    "image": {
+      "label": "Imagens de pesquisa",
+      "placeholder": "Selecionar imagens de pesquisa"
+    },
+    "segmentList": "Lista de segmentos recuperados",
+    "directAnswerSegments": "Segmentos elegíveis para respostas diretas",
+    "result": "Resultados da recuperação",
+    "directAnswerContent": "Conteúdo do segmento elegível para respostas diretas"
+  },
+  "searchDocument": {
+    "label": "Recuperação por tags do documento",
+    "description": "Filtrar documentos por tags",
+    "searchMode": {
+      "label": "Configurações de pesquisa",
+      "auto": "Automático",
+      "autoDescription": "Corresponder automaticamente as etiquetas do documento com base na pergunta de pesquisa",
+      "manual": "Manual",
+      "manualDescription": "Definir condições de filtro de tags manualmente"
+    },
+    "value": {
+      "placeholder": "Valor ou variável"
+    }
+  },
+  "knowledgeTool": {
+    "label": "Ferramenta de conhecimento",
+    "description": "Chamar uma função de conhecimento para pesquisar ou ler segmentos",
+    "function": {
+      "label": "Função",
+      "searchKnowledge": "Pesquisa semântica (search_knowledge)",
+      "searchKeywords": "Pesquisa por palavra-chave (search_keywords)",
+      "readParagraph": "Ler segmento (read_paragraph)",
+      "readContext": "Ler contexto (read_context)"
+    },
+    "params": {
+      "query": "Uma pergunta de pesquisa completa. Forneça isto ou image_list; se ambos estiverem vazios, apenas um aviso é retornado",
+      "imageList": "file_id da imagem, ou um array JSON com esses IDs. Também é possível referenciar uma lista de imagens. Até 10 imagens; o modelo de embedding deve oferecer suporte a imagens",
+      "keywords": "Palavras-chave exatas separadas por espaços",
+      "limit": "Número de segmentos a retornar, 1-10",
+      "offset": "Número de segmentos a ignorar, para paginação",
+      "paragraphId": "ID do segmento. Você também pode referenciar um segmento ou uma lista de segmentos; o primeiro segmento de uma lista é usado",
+      "startLine": "Primeira linha a ler, começando em 1",
+      "lineCount": "Número máximo de linhas a ler, 1-200",
+      "before": "Número de segmentos anteriores, 0-5",
+      "after": "Número de segmentos seguintes, 0-5"
+    }
+  },
+  "documentExtract": {
+    "label": "Extração de conteúdo do documento",
+    "description": "Analisar documentos e gerar conteúdo estruturado",
+    "content": "Conteúdo do documento"
+  },
+  "reranker": {
+    "label": "Reranqueamento de múltiplas fontes",
+    "description": "Reranquear os resultados de recuperação de várias bases de conhecimento",
+    "content": {
+      "label": "Conteúdo para reranquear",
+      "placeholder": "Selecionar conteúdo para reranquear",
+      "requiredMessage": "O conteúdo para reranquear é obrigatório"
+    },
+    "score": {
+      "label": "Pontuação superior a",
+      "description": "Quanto maior a pontuação, maior a relevância."
+    },
+    "resultList": "Lista de resultados reranqueados",
+    "result": "Resultados reranqueados",
+    "directAnswerSegments": "Segmentos elegíveis para respostas diretas",
+    "maxReferenceCharacters": "Máximo de caracteres de referência"
+  },
+  "documentSplit": {
+    "label": "Segmentação de documentos",
+    "description": "Dividir o conteúdo do documento de entrada em uma lista de segmentos usando a estratégia de segmentação",
+    "strategy": {
+      "label": "Estratégia de segmentação",
+      "placeholder": "Selecione uma estratégia de segmentação",
+      "requiredMessage": "A estratégia de segmentação é obrigatória"
+    },
+    "childChunkLength": {
+      "label": "Comprimento do sub-bloco",
+      "description": "Equilibrar a precisão da recuperação e a eficiência da revocação",
+      "tooShortHint": "Evite trechos excessivamente curtos: menos de 50 caracteres podem fragmentar o significado e deixar pouco contexto para corresponder à intenção da consulta",
+      "tooLongHint": "Evite trechos excessivamente longos: mais de 500 caracteres podem adicionar informações redundantes, reduzir a precisão da recuperação e exigir mais recursos de armazenamento e computação"
+    },
+    "titleAsQuestion": "Usar o título do segmento como pergunta relacionada do segmento",
+    "documentNameAsQuestion": "Usar o nome do documento como pergunta relacionada do segmento",
+    "segmentList": "Lista de segmentos"
+  },
+  "localFile": {
+    "label": "Arquivos locais",
+    "description": "Envie documentos locais e gere uma lista de documentos. Use o nó Extração de conteúdo do documento para analisar o conteúdo",
+    "format": {
+      "label": "Formatos de arquivo",
+      "placeholder": "Selecionar formatos de arquivo",
+      "requiredMessage": "A seleção do formato de arquivo é obrigatória"
+    },
+    "fileCount": {
+      "label": "Número máximo de arquivos por envio"
+    },
+    "fileSize": {
+      "label": "Tamanho máximo por arquivo"
+    },
+    "fileList": "Lista de arquivos"
+  },
+  "webSource": {
+    "label": "Site",
+    "description": "Coletar dados da web a partir de uma URL raiz e gerar documentos com conteúdo, com um documento por URL",
+    "noConfiguration": "Nenhuma opção de configuração"
+  },
+  "knowledgeWrite": {
+    "label": "Gravar no conhecimento",
+    "description": "Gravar os segmentos de entrada no conhecimento atual e gerar embeddings",
+    "content": "Conteúdo gravado"
+  }
+}

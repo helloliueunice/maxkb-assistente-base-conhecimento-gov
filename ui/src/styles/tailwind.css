@@ -1,0 +1,132 @@
+@import 'tailwindcss';
+
+@theme {
+  /* colors */
+  --color-primary: var(--mk-primary);
+  --color-danger: var(--mk-danger);
+  --color-success: var(--mk-success);
+  --color-warning: var(--mk-warning);
+  --color-purple: var(--mk-purple);
+  --color-blue: var(--mk-blue);
+  --color-N100: var(--mk-N100);
+  --color-N200: var(--mk-N200);
+  --color-N300: var(--mk-N300);
+  --color-N350: var(--mk-N350);
+  --color-N400: var(--mk-N400);
+  --color-N500: var(--mk-N500);
+  --color-N600: var(--mk-N600);
+  --color-N900: var(--mk-N900);
+  /* background images */
+  /* --background-image-layout-gradient: var(--mk-layout-gradient); */
+
+  /* spacing */
+  --spacing-header: var(--mk-header-height);
+  --spacing-layout-content: calc(100vh - var(--mk-header-height));
+  --spacing-sidebar: var(--mk-sidebar-width);
+  --spacing-sidebar-expanded: var(--mk-sidebar-expanded-width);
+
+  --spacing-chat-sidebar: var(--mk-chat-sidebar-width);
+
+  /* shadows */
+  --shadow-lg: var(--mk-box-shadow-lg);
+  --shadow-md: var(--el-box-shadow-light);
+  --shadow-sm: var(--el-box-shadow-lighter);
+
+  /* typography */
+  --text-xs: 10px;
+  --text-xs--line-height: 14px;
+  --text-sm: 12px;
+  --text-sm--line-height: 20px;
+  --text-base: var(--mk-font-size-base);
+  --text-base--line-height: var(--mk-line-height-base);
+  --text-lg: var(--mk-font-size-lg);
+  --text-lg--line-height: 24px;
+  --text-xl: 18px;
+  --text-xl--line-height: 26px;
+}
+
+/* default border color */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--el-border-color);
+  }
+}
+
+/* 默认主题使用渐变，自定义主题使用纯色 */
+@utility bg-primary-gradient {
+  background: var(--mk-primary-gradient);
+}
+
+/* layout utilities */
+/* 绝对定位，相对最近的定位祖先水平和垂直居中 */
+@utility absolute-center {
+  left: 50%;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Flex 布局，交叉轴居中 */
+@utility flex-align-center {
+  align-items: center;
+  display: flex;
+}
+
+/* 横向排列，两侧贴边并垂直居中 */
+@utility flex-between {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* 横向排列，水平和垂直方向居中 */
+@utility flex-center {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+}
+
+/* 纵向排列，水平和垂直方向居中 */
+@utility flex-col-center {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Flex 布局，纵向排列 */
+@utility flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 横向排列，自动换行且行间距为 8px */
+@utility flex-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: calc(var(--spacing) * 2);
+}
+
+/* group 内的操作区默认隐藏，悬浮或获得焦点时显示 */
+@utility group-hover-visible {
+  opacity: 0;
+  pointer-events: none;
+  transition-duration: 150ms;
+  transition-property: opacity;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+
+  :where(.group):is(:hover, :focus-within) & {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* 存在更近但未激活的 group 时，取消外层 group 传递下来的显示状态 */
+  :where(.group):is(:hover, :focus-within) :where(.group:not(:hover):not(:focus-within)) & {
+    opacity: 0;
+    pointer-events: none;
+  }
+}

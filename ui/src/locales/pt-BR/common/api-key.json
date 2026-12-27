@@ -1,0 +1,33 @@
+{
+  "delete": {
+    "title": "Excluir API Key: {name}?",
+    "description": "Os serviços que usam esta API Key não poderão mais acessar a API após a exclusão. Prossiga com cautela."
+  },
+  "editTitle": "Editar API Key",
+  "safetyHint": "Guarde esta chave em segurança e não a divulgue.",
+  "gotIt": "Entendi",
+  "expiration": {
+    "label": "Horário de expiração",
+    "placeholder": "Selecione um horário de expiração",
+    "requiredMessage": "O horário de expiração é obrigatório",
+    "futureMessage": "Selecione um horário de expiração posterior ao horário atual",
+    "never": "Nunca expira",
+    "expired": "Expirado",
+    "validDays": "Válido por {count} dia | Válido por {count} dias",
+    "minutes": "Expira em {count} minuto | Expira em {count} minutos",
+    "hours": "Expira em {count} hora | Expira em {count} horas",
+    "days": "Expira em {count} dia | Expira em {count} dias"
+  },
+  "cors": {
+    "label": "Configurações de CORS",
+    "opened": "Ativado",
+    "closed": "Não ativado",
+    "placeholder": "Insira as origens permitidas. Deixar este campo vazio não impõe restrições de origem.\nInsira uma origem por linha, por exemplo:"
+  },
+  "chatUser": {
+    "label": "Minha API Key",
+    "description": "Cada usuário tem uma API Key, vinculada ao usuário de conversa atual com as mesmas permissões. Redefini-la invalida imediatamente a chave antiga",
+    "agentChat": "Conversa do agente",
+    "knowledgeRetrieval": "Recuperação de conhecimento"
+  }
+}

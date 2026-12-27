@@ -1,0 +1,13 @@
+{
+  "title": "Registros de operação",
+  "menu": "Menu de operação",
+  "operationDetails": "Detalhes da operação",
+  "operator": "Operador",
+  "operationTime": "Horário da operação",
+  "apiDetails": "Detalhes da API",
+  "cleanStrategy": {
+    "title": "Política de limpeza",
+    "recordsPrefix": "Excluir registros de conversa anteriores a",
+    "recordsSuffix": "dia | dias"
+  }
+}

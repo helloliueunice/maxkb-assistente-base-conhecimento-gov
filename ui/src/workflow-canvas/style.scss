@@ -1,0 +1,102 @@
+@use '@logicflow/core/dist/index.css' as logicflow-core;
+@use '@logicflow/extension/lib/index.css' as logicflow-extension;
+
+.lf-node {
+  foreignObject {
+    overflow: visible;
+  }
+}
+
+.lf-drag-able {
+  cursor: pointer;
+}
+
+/* edge */
+// 连接线
+.workflow-edge-delete-wrapper {
+  overflow: visible;
+}
+.lf-edge {
+  stroke: var(--mk-N400);
+  &:hover {
+    stroke: var(--el-color-primary);
+    .workflow-node-delete-icon {
+      opacity: 1;
+      pointer-events: auto;
+
+      &:hover {
+        transform: scale(1.17);
+      }
+    }
+  }
+}
+
+/* anchor */
+// 连接节点按钮
+.workflow-node-anchor-wrapper {
+  overflow: visible;
+}
+.workflow-node-anchor {
+  align-items: center;
+  background-color: white;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  height: calc(var(--spacing) * 6);
+  width: calc(var(--spacing) * 6);
+  box-shadow: var(--el-box-shadow-light);
+  border: 2px solid var(--el-color-primary);
+  transition: transform 0.2s ease;
+  background: var(--el-color-primary);
+  &.is-connected {
+    background: white !important;
+
+    .workflow-node-add-icon {
+      opacity: 0;
+    }
+  }
+  &.is-connected.is-right:hover {
+    background: var(--el-color-primary) !important;
+    transform: scale(1.17);
+    &.is-abnormal {
+      background: var(--el-color-warning) !important;
+    }
+
+    .workflow-node-add-icon {
+      opacity: 1;
+    }
+  }
+  &:not(.is-connected):hover {
+    transform: scale(1.17);
+  }
+  &.is-abnormal {
+    background: var(--el-color-warning);
+    border: 2px solid var(--el-color-warning);
+  }
+}
+
+/* node container*/
+.workflow-node-container {
+  .step-container {
+    background-color: white;
+    border: 2px solid white;
+    border-radius: 12px;
+    box-shadow: var(--el-box-shadow-lighter);
+    box-sizing: border-box;
+    overflow: visible;
+
+    &:hover {
+      box-shadow: var(--mk-box-shadow-lg);
+    }
+
+    &.isSelected {
+      border-color: var(--mk-primary);
+    }
+
+    &.error {
+      border-color: var(--mk-danger);
+      border-width: 1px;
+    }
+  }
+}

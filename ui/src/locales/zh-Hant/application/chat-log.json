@@ -1,0 +1,34 @@
+{
+  "chatLog": {
+    "title": "對話日誌",
+    "labels": {
+      "abstract": "摘要",
+      "chatCount": "對話次數",
+      "annotations": "改進標注",
+      "user": "用戶",
+      "lastChatTime": "最近對話時間"
+    },
+    "feedback": {
+      "label": "用戶反饋",
+      "positive": "贊同",
+      "negative": "反對"
+    },
+    "source": {
+      "online": "線上使用",
+      "apiCall": "API 調用",
+      "wechatPublicAccount": "微信公眾號",
+      "enterpriseWechatRobot": "企業微信機器人",
+      "trigger": "觸發器"
+    },
+    "cleanStrategy": {
+      "title": "清除策略",
+      "recordsPrefix": "刪除",
+      "recordsSuffix": "天之前的對話記錄",
+      "attachmentsPrefix": "刪除",
+      "attachmentsSuffix": "天之前的對話上傳的附件"
+    },
+    "addKnowledge": {
+      "title": "添加到知識庫"
+    }
+  }
+}

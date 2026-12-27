@@ -1,0 +1,54 @@
+{
+  "tags": {
+    "title": "標籤管理",
+    "label": "標籤",
+    "untagged": "無標籤",
+    "settings": "標籤設置",
+    "key": {
+      "label": "標籤",
+      "placeholder": "請輸入標籤",
+      "selectPlaceholder": "請選擇標籤",
+      "requiredMessage": "請輸入標籤",
+      "selectRequiredMessage": "請選擇標籤"
+    },
+    "value": {
+      "label": "標籤值",
+      "placeholder": "請輸入標籤值",
+      "selectPlaceholder": "請選擇標籤值",
+      "requiredMessage": "請輸入標籤值",
+      "selectRequiredMessage": "請選擇標籤值",
+      "unavailableMessage": "標籤值已不可用，請重新選擇"
+    },
+    "actions": {
+      "add": "添加標籤",
+      "create": "創建標籤",
+      "createValue": "創建標籤值",
+      "addValue": "添加標籤值",
+      "edit": "編輯標籤",
+      "editValue": "編輯標籤值"
+    },
+    "documents": {
+      "title": "關聯文檔",
+      "related": "已關聯文檔",
+      "unrelated": "未關聯文檔"
+    },
+    "images": {
+      "title": "關聯圖片",
+      "related": "已關聯圖片",
+      "unrelated": "未關聯圖片"
+    },
+    "import": {
+      "title": "導入標籤",
+      "downloadTemplate": "下載模板",
+      "unsupportedFormatMessage": "僅支持上傳 XLS、XLSX 格式的文件"
+    },
+    "delete": {
+      "title": "是否刪除標籤：{name}？",
+      "batchTitle": "是否刪除選中的{count}個標籤？",
+      "description": "刪除後，使用該標籤的資源將會刪除該標籤，請謹慎操作！"
+    },
+    "messages": {
+      "duplicateTag": "標籤已存在"
+    }
+  }
+}

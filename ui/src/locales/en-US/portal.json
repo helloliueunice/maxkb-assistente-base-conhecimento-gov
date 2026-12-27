@@ -1,0 +1,54 @@
+{
+  "label": "Portal",
+  "title": "Portal access settings",
+  "applicationCategory": {
+    "title": "Agent categories",
+    "categoryName": "Category",
+    "relatedApplications": "Related agents",
+    "unrelatedApplications": "Unrelated agents",
+    "associationTitle": "Category: {name}",
+    "createCategory": "Create category",
+    "batchPlaceholder": "Enter categories, one per line, up to 20 categories in total",
+    "createSuccess": "Created {count} categories successfully | Created {count} category successfully | Created {count} categories successfully",
+    "deleteTitle": "Delete category: {name}?",
+    "deleteDescription": "This category is associated with {count} agents. Deleting it will remove these associations. Proceed with caution! | This category is associated with {count} agent. Deleting it will remove this association. Proceed with caution! | This category is associated with {count} agents. Deleting it will remove these associations. Proceed with caution!",
+    "batchDeleteTitle": "Delete the {count} selected categories? | Delete the {count} selected category? | Delete the {count} selected categories?",
+    "empty": "No categories yet. You can create up to {max} categories to filter the agent list in the portal."
+  },
+  "loginTitle": "Portal login",
+  "name": {
+    "default": "Agent portal",
+    "placeholder": "Enter a portal name",
+    "requiredMessage": "Portal name is required"
+  },
+  "access": {
+    "title": "Access settings",
+    "web": {
+      "label": "Web access",
+      "description": "Allow access to the portal page through its URL"
+    },
+    "agentApi": {
+      "label": "Agent chat API",
+      "description": "Allow chat users to use their API keys to chat with agents through the API"
+    },
+    "agentMcp": {
+      "label": "Agent MCP service",
+      "description": "Allow chat users to use their API keys to call agent MCP services"
+    },
+    "knowledgeMcp": {
+      "label": "Knowledge MCP service",
+      "description": "Allow chat users to use their API keys to call MCP services for knowledge retrieval"
+    }
+  },
+  "cors": {
+    "title": "CORS settings",
+    "placeholder": "Enter the allowed origins. When enabled, leaving this empty allows all origins.\nEnter one origin per line, for example:\nhttp://127.0.0.1:5678\nhttps://dataease.io"
+  },
+  "selectApplicationTitle": "Select an agent",
+  "noMatchingApplications": "No matching agents",
+  "noAvailableApplications": "No agents available",
+  "noDescription": "No description yet",
+  "clearConversations": "Clear chats",
+  "clearAllDescription": "Chat history for all agents will be cleared. This cannot be undone.",
+  "clearApplicationTitle": "Clear all chat history for this agent?"
+}

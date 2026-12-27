@@ -1,0 +1,28 @@
+{
+  "systemPrompt": {
+    "label": "Prompt do sistema",
+    "placeholder": "Prompt do sistema. Você pode referenciar variáveis do sistema, como {reference}",
+    "description": "Defina o papel que o modelo desempenha ou as instruções que ele segue"
+  },
+  "userPrompt": {
+    "label": "Prompt do usuário",
+    "placeholder": "Prompt do usuário. Você pode referenciar variáveis do sistema, como {reference}",
+    "description": "A pergunta ou as instruções que o usuário envia ao modelo",
+    "requiredMessage": "O prompt do usuário é obrigatório"
+  },
+  "positivePrompt": {
+    "label": "Prompt (positivo)",
+    "requiredMessage": "O prompt positivo é obrigatório"
+  },
+  "negativePrompt": {
+    "label": "Prompt (negativo)",
+    "detailLabel": "Prompt negativo",
+    "videoPlaceholder": "Descreva o que excluir do vídeo, como cores ou conteúdo gráfico",
+    "description": "Descreva os elementos a excluir da imagem ou do vídeo gerado"
+  },
+  "promptGeneration": {
+    "title": "Gerar prompt",
+    "placeholder": "Insira um tópico de prompt",
+    "empty": "O prompt gerado aparece aqui"
+  }
+}

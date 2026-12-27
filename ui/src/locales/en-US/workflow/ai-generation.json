@@ -1,0 +1,57 @@
+{
+  "aiGeneration": {
+    "modelListFailedMessage": "Failed to load models",
+    "generatedMessage": "Workflow generated. Review it before saving",
+    "requirementHint": "Describe your requirements, for example",
+    "placeholder": "Describe your requirements",
+    "stopped": "Generation stopped",
+    "thinking": "Thinking",
+    "knowledgeExamples": {
+      "documentParsing": "Deeply parse complex documents like PDF and PPT, preserving tables and layout structure into segments",
+      "segmentQuestions": "Generate a related question for each segment to support question-based retrieval",
+      "documentTags": "Classify documents into the specified tags based on their content for tag-based retrieval"
+    },
+    "toolExamples": {
+      "publicApi": "Call a public API (e.g. weather, exchange rates) and return structured results",
+      "fileStatistics": "Parse an uploaded Excel or CSV file and return aggregated statistics",
+      "textFormatting": "Process text formats, e.g. extract phone numbers, mask ID numbers, convert date formats"
+    },
+    "applicationExamples": {
+      "productSupport": "Build a product support agent that searches the product knowledge first and responds politely when no answer is found.",
+      "pricing": "Build an agent that can look up product pricing.",
+      "humanSupport": "Build a customer support agent that can hand off to a human when needed."
+    },
+    "tools": {
+      "plan": "Plan workflow",
+      "getCanvasDetail": "View canvas",
+      "getNodeDetail": "View node configuration",
+      "getLastRun": "View latest execution",
+      "listDatasource": "Query data sources",
+      "getNodeAnchors": "View node outlets",
+      "getTools": "Query tools",
+      "addNode": "Add node",
+      "addEdge": "Add edge",
+      "deleteNode": "Delete node",
+      "deleteEdge": "Delete edge",
+      "configureNode": "Configure node",
+      "validate": "Validate workflow",
+      "layout": "Arrange layout",
+      "getFieldOptions": "View referenceable variables",
+      "getModels": "Query models",
+      "getKnowledgeList": "Query knowledge",
+      "getSkillResources": "Query skill resources",
+      "update": "Write configuration",
+      "getBranches": "View branches",
+      "addBranch": "Add branch",
+      "updateBranch": "Update branch",
+      "deleteBranch": "Delete branch"
+    },
+    "errors": {
+      "modelRequired": "Model is required",
+      "iterationLimit": "Maximum iteration count exceeded: {max}",
+      "incompleteTurn": "The turn ended without a complete result",
+      "modelCallFailed": "Model call failed",
+      "incompleteStream": "The streaming response is missing a complete result"
+    }
+  }
+}

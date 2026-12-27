@@ -1,0 +1,37 @@
+{
+  "title": "Configurações de aparência",
+  "customColor": "Cor personalizada",
+  "colors": {
+    "default": "Padrão",
+    "orange": "Laranja vibrante",
+    "green": "Verde-turquesa",
+    "purple": "Roxo místico",
+    "red": "Vermelho carmim"
+  },
+  "loginSettings": "Configurações de login da plataforma",
+  "website": "Site",
+  "login": "Login",
+  "websiteLogoHint": "Logo exibido na aba do navegador. Tamanho recomendado: {dimensions}. Compatível com JPG, PNG e GIF, até {size}MB",
+  "loginLogoHint": "Logo à esquerda da página de login. Tamanho recomendado: {dimensions}. Compatível com JPG, PNG e GIF, até {size} MB",
+  "loginBackground": "Plano de fundo do login",
+  "loginBackgroundHint": "Plano de fundo à esquerda. Tamanho de vetor recomendado: {vector}, tamanho do mapa de bits: {bitmap}. Compatível com JPG, PNG, GIF, até {size} MB",
+  "name": {
+    "label": "Nome do site",
+    "placeholder": "Insira um nome de site",
+    "requiredMessage": "O nome do site é obrigatório"
+  },
+  "slogan": {
+    "label": "Mensagem de boas-vindas",
+    "placeholder": "Insira uma mensagem de boas-vindas do site",
+    "requiredMessage": "A mensagem de boas-vindas do site é obrigatória"
+  },
+  "loginPreviewHint": "A pré-visualização mostra a página de login padrão do MaxKB e permite personalização",
+  "platformSettings": "Configurações da plataforma",
+  "userManualPlaceholder": "Insira a URL do manual do usuário",
+  "forumPlaceholder": "Insira a URL de suporte do fórum",
+  "projectPlaceholder": "Insira a URL do projeto",
+  "platformPreviewHint": "A pré-visualização mostra a interface padrão da plataforma MaxKB e permite personalização",
+  "abandonChanges": "Descartar atualizações",
+  "saveAndApply": "Salvar e aplicar",
+  "imageFormatMessage": "Somente imagens JPG, PNG ou GIF são compatíveis"
+}

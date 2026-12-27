@@ -1,0 +1,30 @@
+{
+  "title": "Gerenciamento de funções",
+  "createTitle": "Criar função",
+  "renameTitle": "Renomear função",
+  "internalLabel": "Sistema",
+  "name": {
+    "label": "Nome da função",
+    "placeholder": "Insira um nome de função",
+    "requiredMessage": "O nome da função é obrigatório"
+  },
+  "inheritedRole": {
+    "label": "Função herdada",
+    "requiredMessage": "A função herdada é obrigatória"
+  },
+  "types": {
+    "admin": "Administrador do sistema",
+    "workspaceAdmin": "Administrador do espaço de trabalho",
+    "user": "Usuário padrão"
+  },
+  "permission": {
+    "title": "Configuração de permissões",
+    "category": "Categoria",
+    "module": "Módulo",
+    "target": "Destino"
+  },
+  "delete": {
+    "title": "Excluir função: {name}?",
+    "description": "Todos os membros serão removidos desta função após a exclusão. Prossiga com cuidado."
+  }
+}

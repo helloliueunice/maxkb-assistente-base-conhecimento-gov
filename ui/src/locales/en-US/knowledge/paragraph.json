@@ -1,0 +1,26 @@
+{
+  "paragraph": {
+    "detailTitle": "Segment details",
+    "relatedQuestions": {
+      "label": "Related questions",
+      "requiredMessage": "Related question is required",
+      "lengthMessage": "Questions must not exceed {max} characters"
+    },
+    "actions": {
+      "add": "Add segment",
+      "insertAbove": "Insert segment above",
+      "movePosition": "Move position"
+    },
+    "position": {
+      "top": "Move to top",
+      "up": "Move up",
+      "down": "Move down",
+      "bottom": "Move to bottom"
+    },
+    "delete": {
+      "title": "Delete segment: {name}?",
+      "batchTitle": "Delete the {count} selected segment? | Delete the {count} selected segments?"
+    },
+    "empty": "No segments"
+  }
+}

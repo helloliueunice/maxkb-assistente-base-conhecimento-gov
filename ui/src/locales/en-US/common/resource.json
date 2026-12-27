@@ -1,0 +1,28 @@
+{
+  "relations": {
+    "title": "View related resources",
+    "label": "Related resources",
+    "dependency": "Dependencies",
+    "dependent": "Dependents"
+  },
+  "selected": "Selected resource",
+  "shared": "Shared",
+  "dataSource": {
+    "label": "Data source",
+    "selectTitle": "Select a data source",
+    "typeLabel": "Data source type",
+    "documentsUnavailableMessage": "You cannot browse data source files here."
+  },
+  "mcpConfig": {
+    "title": "MCP server configuration"
+  },
+  "templateStore": {
+    "title": "Template library",
+    "searchResults": "{count} matching template | {count} matching templates",
+    "apply": "Use template",
+    "missingDownloadUrl": "This template cannot be used because its download URL is missing."
+  },
+  "messages": {
+    "unsupportedScope": "This operation is not supported in the current resource scope."
+  }
+}

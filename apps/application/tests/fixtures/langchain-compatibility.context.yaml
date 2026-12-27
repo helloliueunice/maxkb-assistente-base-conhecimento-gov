@@ -1,0 +1,224 @@
+purpose:
+  stands_in_for: OpenAI-compatible chat completions, Anthropic Messages streaming, Bedrock Claude InvokeModel and binary streaming, and the existing DeepSeek vision gateway fixture.
+  unblocks: Regression checks for the integration repository's conservative and subsequent full LangChain dependency upgrades.
+assumptions:
+  - id: interleaved-tool-stream
+    status: supported
+    claim: In the modeled Qwen-style stream, empty continuation IDs and interleaved arguments produce two valid calls executed once each by the real Agent.
+    reason: The application adapter and message-merging patch ran with real OpenAI SDK, deepagents and LangGraph code against local HTTP responses.
+    verification: >-
+      2026-10-29, fingerprint conservative-upgrade: all 33 targeted tests passed.
+      The final run produced 10 request events, nine 200 responses and the expected 429.
+      The Agent's second request carried call_sh and call_bj with their matching Chinese arguments and tool results.
+      This verifies caller behavior against the synthetic stream, not the behavior of every Qwen gateway.
+    source: >-
+      ../test_langchain_compatibility.py; langchain-provider/default.js;
+      ../../workflow/nodes/ai_chat_node/agent.py; ../../workflow/nodes/llm_node/llm_node.py
+    updated_at: "2026-10-29"
+  - id: streaming-usage-accounting
+    status: supported
+    claim: For the modeled complete usage payloads, the LLM node preserves provider totals and avoids counting cached or reasoning tokens twice.
+    reason: Assertions checked both adapter messages and application context using real OpenAI and Anthropic response parsing.
+    verification: >-
+      2026-10-29, fingerprint conservative-upgrade: OpenAI text usage stayed 12 input plus 3 output;
+      parallel tools stayed 12 plus 6; Anthropic stayed 10 non-cached input plus 2 cache-write plus 3 cache-read,
+      with 4 output tokens, totaling 19. Cancellation preserved partial text and used local fallback counting.
+      The real Agent retained its existing last-round accounting of 20 input and 4 output tokens.
+    source: >-
+      ../test_langchain_compatibility.py; langchain-provider/default.js;
+      ../../../models_provider/impl/base_chat_open_ai.py;
+      langchain_anthropic.chat_models._create_usage_metadata in langchain-anthropic 1.7.7
+    updated_at: "2026-10-29"
+  - id: anthropic-final-usage-completeness
+    status: unknown
+    claim: Every configured Anthropic-compatible endpoint returns cumulative input and cache token counts in the final message_delta.
+    reason: >-
+      No live provider was called. Both langchain-anthropic 1.7.6 and 1.7.7 ignore message_start usage and read
+      message_delta usage. A fixture containing input usage only at message_start yielded zero input tokens;
+      the successful fixture models the complete final usage supported by the installed SDK schema.
+    verification: >-
+      2026-10-29: inspected the prior release source and installed Anthropic MessageDeltaUsage schema;
+      validated complete final usage locally. Confirm final usage fields on each deployed compatible gateway
+      before interpreting these tests as evidence about its billing counters.
+    source: >-
+      https://github.com/langchain-ai/langchain/blob/langchain-anthropic%3D%3D1.7.6/libs/partners/anthropic/langchain_anthropic/chat_models.py;
+      anthropic.types.message_delta_usage.MessageDeltaUsage in anthropic 0.121.0;
+      langchain-provider/default.js
+    updated_at: "2026-10-29"
+  - id: mock-provenance
+    status: supported
+    claim: The new provider fixture is derived from local caller behavior and installed SDK message schemas rather than an owner's published mock.
+    reason: Postman CLI reported an unauthenticated session, so owner-workspace mock discovery was skipped.
+    verification: >-
+      2026-10-29: reused the existing DeepSeek tool-image fixture and authored only the missing stream/tool/usage cases.
+      Tests use synthetic credentials, explicit loopback URLs and per-test client lifecycles.
+      Remote MCP transport, sandbox command execution and live model inference remain unverified.
+    source: >-
+      langchain-compatibility.sim.yaml; langchain-provider/config.yaml; langchain-provider/default.js;
+      ../../../models_provider/tests/fixtures/deepseek-tool-images.context.md
+    updated_at: "2026-10-29"
+  - id: full-upgrade-compatibility
+    status: supported
+    claim: The upgraded dependency set preserves the modeled streaming, tool execution, token accounting, cancellation and error propagation paths after the application compatibility fixes.
+    reason: Real SDKs and workflow nodes ran against loopback HTTP fixtures, with assertions on outputs and request logs confirming that the provider paths were exercised.
+    verification: >-
+      2026-10-29, fingerprint full-upgrade: the original 33 tests passed before and after the dependency upgrade.
+      Expanded coverage initially exposed the existing LLM node's assumption that every astream result has
+      tool_call_chunks. After fixing complete-message fallback and content-block handling, all 45 targeted
+      tests and all 117 extended workflow/model-provider tests passed, with no skipped tests.
+      Existing interleaved OpenAI calls, Anthropic final usage and last-round Agent accounting remained unchanged.
+    source: >-
+      ../test_langchain_compatibility.py; ../test_ai_chat_tool_output.py; ../README.md;
+      ../../workflow/nodes/llm_node/llm_node.py; ../../workflow/nodes/ai_chat_node/ai_chat_node.py
+    updated_at: "2026-10-29"
+  - id: bedrock-wire-and-cache-usage
+    status: supported
+    claim: For the modeled Bedrock Claude responses, boto3 and langchain-aws parse JSON and CRC-checked binary streams, preserve tool IDs and count cached input tokens exactly once.
+    reason: Tests exercise the real runtime client, text/vision adapters and LLM node; the response fields follow the installed AWS service model and official cache documentation.
+    verification: >-
+      2026-10-29, fingerprint full-upgrade: sync invocation, async streaming, streaming tool arguments,
+      tool-result round trip, complete-message fallback, inline PNG and throttling passed.
+      Usage is 10 ordinary input + 3 cache read + 2 cache write + 4 output = 19.
+      The mock checks the synthetic SigV4 credential prefix but does not validate the signature or AWS IAM permissions.
+      Retries are disabled to test exception propagation; live cache eligibility and billing remain unverified.
+      Orbit discovered both invoke endpoints, but its integration brief lacked modern Claude tools/cache details;
+      those were checked against AWS documentation and botocore/langchain-aws source instead.
+      The earlier unauthenticated owner-mock discovery result was reused; no remote owner mock was downloaded.
+    source: >-
+      langchain-provider/default.js; ../test_langchain_compatibility.py;
+      https://docs.aws.amazon.com/bedrock/latest/APIReference/API_InvokeModelWithResponseStream.html;
+      https://docs.aws.amazon.com/bedrock/latest/userguide/model-parameters-anthropic-claude-messages.html;
+      https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html;
+      botocore 1.43.121 bedrock-runtime service model; langchain-aws 1.9.1 llms/bedrock.py;
+      https://github.com/langchain-ai/langchain-aws/releases/tag/langchain-aws%3D%3D1.9.0
+    updated_at: "2026-10-29"
+  - id: full-message-and-content-blocks
+    status: supported
+    claim: In the covered LLM and Agent display paths, full AIMessage responses and list content blocks retain text, tool arguments and usage without changing the input messages.
+    reason: The LLM node normalizes complete messages on a copy, and both nodes use LangChain's text accessor instead of treating list content as a string.
+    verification: >-
+      2026-10-29, fingerprint full-upgrade: streaming=False Bedrock text/tool calls reached final context
+      without AttributeError. Synthetic AIMessage and AIMessageChunk content-block cases preserved text
+      and exactly one tool call/result pair. Original message dumps stayed equal; thinking and image blocks
+      were not appended to the answer text. These adapter gaps predated this upgrade.
+      On 2026-12-22 the workflow reasoning run passed 53 selected tests. The local fixtures received
+      19 requests with 17 successful responses and two expected rate limits. Separate offline Gemini
+      message tests checked reasoning order, short answers and input preservation without a live API call.
+      The workflow-tool-output rerun included all 21 AI chat tool tests. All 74 tests passed without skips,
+      with 17 successful HTTP responses and two expected 429s. Offline node tests verified that hidden tool
+      cards preserve both rounds of usage and that cancellation saves the partial answer and local counts.
+    source: >-
+      ../test_langchain_compatibility.py, ../test_workflow_reasoning.py, ../../workflow/tools.py,
+      ../test_ai_chat_tool_output.py;
+      ../../workflow/nodes/llm_node/llm_node.py; ../../workflow/nodes/ai_chat_node/ai_chat_node.py;
+      langchain-core 1.6.13 and 1.7.1 language_models/chat_models.py:_streaming_disabled
+    updated_at: "2026-12-22"
+  - id: agent-runtime-boundaries
+    status: supported
+    claim: The covered local Agent recursion limit and Shell backend boundary cases retain application error and output contracts with deepagents 0.7.32 and langgraph 1.2.18.
+    reason: The real Agent hit its configured recursion limit, and the real Shell backend executed synthetic local commands.
+    verification: >-
+      2026-10-29, fingerprint full-upgrade: recursion failure reached the completion callback once, no tool
+      ran beyond the limit, and the Agent workspace was removed. Shell output truncated an 8-byte UTF-8
+      budget without a replacement character; virtual skill paths and exit code 7 were preserved.
+      Linux sandbox wrapping was patched off only in the Shell tests, so isolation, gosu and preload behavior
+      remain unverified. Remote MCP transport and database-backed checkpoint persistence were not exercised.
+    source: >-
+      ../test_langchain_compatibility.py; ../../workflow/backend/sandbox_shell.py;
+      ../../workflow/nodes/ai_chat_node/agent.py
+    updated_at: "2026-10-29"
+  - id: current-checkout-bedrock-suite
+    status: supported
+    claim: The current community checkout passes all seven Bedrock HTTP compatibility tests.
+    reason: After restoring complete-message normalization and text-block extraction, and updating test calls for reasoning_key, all seven Bedrock cases passed within the 46-test related regression.
+    verification: >-
+      2026-10-30, fingerprint low-risk-boto-upgrade: the upgraded integrated run passed 19 of 21 tests
+      (6 Ark, 8 Slack and 5 Bedrock), with no skips. The Bedrock invocation/context test calls
+      _write_final_context without the required tool_calls argument. Both nonstream-fallback subcases
+      fail because _stream_response accesses tool_call_chunks on a complete AIMessage.
+      Re-ran the same seven Bedrock tests using boto3/botocore 1.43.121 from a temporary import directory:
+      the same five passed and the same two methods produced three errors. Each SDK version generated
+      nine local HTTP requests (eight 200 responses and one expected 429), identified by SDK User-Agent.
+      At that stage the application/test mismatches remained unresolved and production code was unchanged;
+      the other LangChain tests had not been rerun.
+      Later on 2026-10-30, fingerprint bedrock-message-fix: first reproduced complete-message AttributeError
+      and missing content-block text with two local regression methods. Normalized full AIMessage responses
+      into copied AIMessageChunk objects, used the text accessor for display/context, and supplied reasoning_key
+      explicitly in four outdated test calls. All 46 related tests then passed without skips, including all
+      seven Bedrock cases, OpenAI/Anthropic streams, Agent output and DeepSeek tool-image paths.
+      A new test checked string and list content, two distinct tool calls and display IDs, reasoning_key,
+      usage, finish reason, unchanged source messages and stream closure. The simulation recorded 19 requests:
+      17 successful responses and two expected 429 responses; nine requests exercised Bedrock.
+      Ruff lint and format checks passed. No live AWS request, IAM validation or database persistence was tested.
+    source: >-
+      ../test_langchain_compatibility.py:BedrockHTTPCompatibilityTests;
+      ../../workflow/nodes/llm_node/llm_node.py:_write_final_context;
+      ../../workflow/nodes/llm_node/llm_node.py:_stream_response;
+      langchain-provider/default.js; https://github.com/boto/boto3/blob/1.43.122/CHANGELOG.rst
+    updated_at: "2026-10-30"
+  - id: core-1-7-3-compatibility
+    status: supported
+    claim: The covered application message, streaming, tool and usage paths remain compatible with langchain-core 1.7.3.
+    reason: Real SDKs and application nodes passed the existing HTTP regressions; a new mixed-content test distinguishes the upstream message-mutation fix from the previous version.
+    verification: >-
+      2026-10-30, fingerprint core-1-7-3-upgrade: the new mixed-content regression failed on 1.7.1 because
+      concatenating a string mutated the first list-content message. On 1.7.3, all 51 selected tests passed
+      without skips: 47 community tests including all seven Bedrock cases, plus four xpack AIBot event tests.
+      The simulation recorded 19 requests, 17 successful and two expected 429 responses, including nine Bedrock
+      requests. All three lockfiles changed only langchain-core and certifi. Lock checks, installed dependency
+      compatibility, Ruff lint and formatting passed. Remote MCP, live model results and database persistence
+      were not exercised.
+    source: >-
+      ../test_langchain_compatibility.py:test_mixed_content_chunks_do_not_mutate_source_messages;
+      ../test_ai_chat_tool_output.py; ../../../models_provider/tests/test_deepseek_tool_images.py;
+      ../README.md; https://github.com/langchain-ai/langchain/compare/langchain-core%3D%3D1.7.1...langchain-core%3D%3D1.7.3
+    updated_at: "2026-10-30"
+  - id: certifi-default-endpoint-tls
+    status: supported
+    claim: The nine sampled default public service endpoints passed direct TLS certificate and hostname verification with both certifi 2026.6.17 and 2026.10.23 on the validation machine.
+    reason: Anonymous TLS handshakes verified the live chains against each bundle; none of their verified roots was among the four removed certificates.
+    verification: >-
+      2026-10-30, fingerprint core-1-7-3-upgrade: all 18 handshakes passed for api.openai.com,
+      api.anthropic.com, generativelanguage.googleapis.com, bedrock-runtime.us-east-1.amazonaws.com,
+      dashscope.aliyuncs.com, ark.cn-beijing.volces.com, tokenhub.tencentmaas.com,
+      openws.work.weixin.qq.com and qyapi.weixin.qq.com. Verified roots were GTS Root R4, Amazon Root CA 1,
+      GlobalSign Root R46 and DigiCert Global Root G2. SHA-256 comparison found four removed and four added
+      certificates, with 118 roots in each bundle. Requests/botocore and both WeCom SSLContexts were checked
+      against the new CA bundle; hostname and certificate verification remained enabled. These checks sent
+      no HTTP/API requests, credentials or WebSocket authentication. Custom gateways, enterprise proxies,
+      other regions and production containers remain unverified.
+    source: >-
+      ../../../../../README.md;
+      https://github.com/certifi/python-certifi/compare/2026.06.17...2026.10.23;
+      HTTPX 0.28.1 _config.py:create_ssl_context; botocore 1.43.122 httpsession.py:get_cert_path;
+      xpack/apps/xpack/serializers/channel/aibot/api.py and ws.py:_SSL_CONTEXT
+    updated_at: "2026-10-30"
+fingerprints:
+  - id: conservative-upgrade
+    date: "2026-10-29"
+    commit: "29904aeb74e27b30074f9926b9db8386f9f1194d (community checkout with uncommitted regression fixtures/tests)"
+    cli: "Postman 1.74.0; Python 3.13.18; deepagents 0.7.29; langchain 1.4.7; langchain-core 1.6.13; langchain-anthropic 1.7.7; langgraph 1.2.17"
+  - id: full-upgrade
+    date: "2026-10-29"
+    commit: "e5a852818b187b5ff45a3182b70e654b467c3312 (community checkout with uncommitted dependency, compatibility and regression changes)"
+    cli: "Postman 1.74.0; Python 3.13.18; deepagents 0.7.32; langchain 1.4.7; langchain-core 1.7.1; langchain-openai 1.7.3; langchain-aws 1.9.1; langchain-anthropic 1.7.7; langgraph 1.2.18; langchain-protocol 0.0.20; langsmith 0.14.14"
+  - id: low-risk-boto-upgrade
+    date: "2026-10-30"
+    commit: "community 1f2fbaf668c1f3931b4e92cbffb2f73aaa46745a; integration 2a161a30607c92e1c41eb413dd4e8d73f8ccb098; uncommitted dependency and validation documentation changes"
+    cli: "Postman 1.74.0; Python 3.13.18; boto3/botocore 1.43.122; comparison 1.43.121; langchain-core 1.7.1; langchain-aws 1.9.1"
+  - id: bedrock-message-fix
+    date: "2026-10-30"
+    commit: "community 1f2fbaf668c1f3931b4e92cbffb2f73aaa46745a; integration 2a161a30607c92e1c41eb413dd4e8d73f8ccb098; uncommitted dependency, LLM node, regression test and documentation changes"
+    cli: "Postman 1.74.0; Python 3.13.18; boto3/botocore 1.43.122; langchain-core 1.7.1; langchain-aws 1.9.1; 46 tests passed"
+  - id: core-1-7-3-upgrade
+    date: "2026-10-30"
+    commit: "integration 0593b6bab139de60daab586d8bc997fbeafee262; community 1b1322d635f31266c4e0e2b9bda5fb8c468deb3f; xpack 1e2bc8a337397b049aed4c38a2dc27ef1079d79e; uncommitted dependency, test and documentation changes"
+    cli: "Postman 1.74.0; Python 3.13.18; macOS arm64; langchain-core 1.7.3; certifi 2026.10.23; boto3/botocore 1.43.122; 51 tests passed"
+  - id: workflow-reasoning
+    date: "2026-12-22"
+    commit: "community 1495ae7e68f9b5a9f18797d8efd5ec8e5d317652 with local workflow reasoning changes"
+    cli: "Postman 1.74.0, Python 3.13.18, langchain-core 1.7.3, langchain-google-genai 4.4.2"
+  - id: workflow-tool-output
+    date: "2026-12-22"
+    commit: "community 5e54c5020ae6d9d1f9ddabc0878b70ecc49b9409 with local tool output test and lint fixes"
+    cli: "Postman 1.74.0, Python 3.13.18, langchain-core 1.7.3, langchain-google-genai 4.4.2"

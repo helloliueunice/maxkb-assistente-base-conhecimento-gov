@@ -1,0 +1,13 @@
+Cargo,Tipo de reembolso,Padrão de reembolso em cidade de 1º nível (reais),Padrão de reembolso em cidade de 2º nível (reais),Padrão de reembolso em cidade de 3º nível (reais)
+Funcionário,Hospedagem,500,400,300
+Chefe de departamento,Hospedagem,600,500,400
+Diretor de departamento,Hospedagem,700,600,500
+Gerente regional,Hospedagem,800,700,600
+Funcionário,Alimentação,50,40,30
+Chefe de departamento,Alimentação,50,40,30
+Diretor de departamento,Alimentação,50,40,30
+Gerente regional,Alimentação,50,40,30
+Funcionário,Transporte,50,40,30
+Chefe de departamento,Transporte,50,40,30
+Diretor de departamento,Transporte,50,40,30
+Gerente regional,Transporte,50,40,30

@@ -1,0 +1,81 @@
+{
+  "baseSettings": {
+    "title": "Configurações básicas",
+    "type": {
+      "label": "Tipo de conhecimento"
+    },
+    "otherSettings": "Outras configurações",
+    "authentication": {
+      "description": "Quando ativado, apenas usuários de conversa autorizados podem pesquisar este conhecimento."
+    },
+    "fileCountLimit": {
+      "label": "Número máximo de arquivos por envio"
+    },
+    "fileSizeLimit": {
+      "label": "Tamanho máximo por documento enviado",
+      "description": "Defina este limite de acordo com a capacidade do servidor para evitar falhas no serviço."
+    },
+    "embeddingModel": {
+      "changeConfirm": "Alterar o modelo de embedding exige regenerar os embeddings deste conhecimento. Continuar salvando?"
+    }
+  },
+  "documentStrategy": {
+    "title": "Processamento",
+    "syncHint": "Novas URLs encontradas durante a sincronização do conhecimento são processadas com esta estratégia. As alterações entram em vigor na próxima sincronização.",
+    "splitRules": "Divisão em segmentos",
+    "smart": {
+      "label": "Divisão inteligente (recomendado)",
+      "description": "Use a divisão inteligente se não tiver certeza de quais regras escolher."
+    },
+    "advanced": {
+      "label": "Divisão avançada",
+      "description": "Escolha os delimitadores, o comprimento do segmento e as regras de limpeza de acordo com o formato do documento."
+    },
+    "delimiter": {
+      "label": "Delimitadores de segmento",
+      "placeholder": "Selecionar delimitadores de segmento",
+      "description": "O documento é dividido recursivamente usando os delimitadores na ordem selecionada. Segmentos maiores que o comprimento configurado são truncados."
+    },
+    "splitPatterns": {
+      "space": "Espaço",
+      "semicolon": "Ponto e vírgula",
+      "comma": "Vírgula",
+      "period": "Período",
+      "lineBreak": "Quebra de linha",
+      "blankLine": "Linha em branco"
+    },
+    "paragraphLength": "Comprimento do segmento",
+    "childChunkLength": {
+      "label": "Comprimento do sub-bloco",
+      "description": "A pesquisa vetorial usa estes blocos menores. Quando um bloco corresponde, o segmento completo é exibido."
+    },
+    "autoClean": {
+      "label": "Limpeza automática",
+      "description": "(Remover símbolos redundantes, espaços, linhas em branco e tabulações)"
+    },
+    "imageProcessing": "Processamento de imagens",
+    "visualEnhancement": {
+      "label": "Aprimoramento visual",
+      "description": "Envie as imagens do documento ao modelo ou à ferramenta selecionados e salve a saída como descrição da imagem."
+    },
+    "enhancementMethod": {
+      "label": "Método de aprimoramento",
+      "model": "Usar um modelo",
+      "tool": "Usar uma ferramenta"
+    },
+    "visionModel": {
+      "placeholder": "Selecione um modelo de visão",
+      "requiredMessage": "A visão é obrigatória"
+    },
+    "enhancementTool": {
+      "label": "Ferramenta de aprimoramento",
+      "placeholder": "Selecione uma ferramenta de aprimoramento",
+      "requiredMessage": "A ferramenta de aprimoramento é obrigatória"
+    },
+    "indexEnhancement": "Aprimoramento do índice",
+    "titleAsQuestion": {
+      "label": "Indexar títulos de parágrafos como perguntas",
+      "description": "Adicionar automaticamente o título de cada segmento como uma pergunta relacionada."
+    }
+  }
+}

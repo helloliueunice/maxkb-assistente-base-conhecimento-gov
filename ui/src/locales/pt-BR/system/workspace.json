@@ -1,0 +1,19 @@
+{
+  "title": "Espaço de trabalho",
+  "all": "Todos os espaços de trabalho",
+  "default": "Espaço de trabalho padrão",
+  "createTitle": "Criar espaço de trabalho",
+  "renameTitle": "Renomear espaço de trabalho",
+  "name": {
+    "label": "Nome do espaço de trabalho",
+    "placeholder": "Insira um nome de espaço de trabalho",
+    "requiredMessage": "O nome do espaço de trabalho é obrigatório"
+  },
+  "delete": {
+    "title": "Excluir espaço de trabalho: {name}?",
+    "description": "Todos os membros serão removidos deste espaço de trabalho após a exclusão. Prossiga com cuidado.",
+    "batchRemoveTitle": "Remover os membros associados aos registros selecionados?",
+    "batchRemoveDescription": "Membros afetados: {memberCount}, total de registros: {recordCount}.",
+    "partialRemoveMessage": "{successCount} membro removido com sucesso; falhas: {failedCount} | {successCount} membros removidos com sucesso; falhas: {failedCount}"
+  }
+}

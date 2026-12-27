@@ -1,0 +1,98 @@
+import { computed, inject, ref } from 'vue'
+import type { ChatMessage } from '../../../core/types'
+import type { InjectionKey, Ref } from 'vue'
+import { getMessageRecordIds } from '../index'
+
+export interface ShareLinkDeps {
+  /** 当前会话消息：只读，由消息列表 Store 维护 */
+  messages: Readonly<Ref<ChatMessage[]>>
+  /** 创建分享链接：参数为按消息顺序排列的已选 chat_record id */
+  share: (chatRecordIds: string[]) => Promise<unknown> | void
+  /** 开关分享模式；开关由会话列表 Store 的 isShared 维护 */
+  setShared: (shared: boolean) => void
+}
+
+/**
+ * 分享链接 store：正式对话消息列表分享选择态的记录 ID、选择操作、提交与退出。
+ * 由 chat / portal 视图创建并 provide；分享组件只负责展示。
+ */
+export function createShareLinkStore(deps: ShareLinkDeps) {
+  const { messages } = deps
+  const sharing = ref(false)
+  // 已选 chat_record id；提问与回答共用记录 ID，按整轮选择
+  const selectedRecordIds = ref<string[]>([])
+
+  // 无记录 ID 的问答不可选
+  const availableRecordIds = computed(() => [...new Set(getMessageRecordIds(messages.value).filter((id): id is string => Boolean(id)))])
+
+  // 全选与数量仅统计当前列表中的可分享记录
+  const selectedIds = computed(() => availableRecordIds.value.filter((recordId) => selectedRecordIds.value.includes(recordId)))
+  const selectedCount = computed(() => selectedIds.value.length)
+  const totalCount = computed(() => availableRecordIds.value.length)
+  const allSelected = computed(() => totalCount.value > 0 && selectedCount.value === totalCount.value)
+  const partiallySelected = computed(() => selectedCount.value > 0 && !allSelected.value)
+
+  const isSelected = (recordId?: string) => Boolean(recordId && selectedRecordIds.value.includes(recordId))
+  const isDisabled = (recordId?: string) => !recordId || sharing.value
+
+  const toggle = (recordId?: string) => {
+    if (!recordId || isDisabled(recordId)) return
+    selectedRecordIds.value = isSelected(recordId)
+      ? selectedRecordIds.value.filter((selectedId) => selectedId !== recordId)
+      : [...selectedRecordIds.value, recordId]
+  }
+  const selectAll = (checked: boolean | string | number) => {
+    if (sharing.value) return
+    selectedRecordIds.value = checked ? [...availableRecordIds.value] : []
+  }
+
+  // 会话分享默认全选；内容入口传入记录时仅勾选对应问答，空值与重复项忽略
+  const enterShare = (recordIds: (string | undefined)[] = availableRecordIds.value) => {
+    selectedRecordIds.value = availableRecordIds.value.filter((recordId) => recordIds.includes(recordId))
+    deps.setShared(true)
+  }
+
+  // 退出分享选择：清空已选记录并关闭分享模式
+  const exitShare = () => {
+    selectedRecordIds.value = []
+    deps.setShared(false)
+  }
+
+  // 创建并复制链接：成功后退出，失败时保留选择供重试
+  const copyShareLink = async () => {
+    if (!selectedCount.value || sharing.value) return
+    sharing.value = true
+    try {
+      await deps.share(selectedIds.value)
+      exitShare()
+    } catch {
+      /* 失败提示由请求层处理 */
+    } finally {
+      sharing.value = false
+    }
+  }
+
+  return {
+    sharing,
+    selectedCount,
+    totalCount,
+    allSelected,
+    partiallySelected,
+    isSelected,
+    isDisabled,
+    toggle,
+    selectAll,
+    enterShare,
+    exitShare,
+    copyShareLink,
+  }
+}
+
+export type ShareLinkStore = ReturnType<typeof createShareLinkStore>
+
+export const SHARE_LINK_KEY: InjectionKey<ShareLinkStore> = Symbol('share-link')
+
+/** 未提供时返回 null，分享组件不可选择与提交。 */
+export function useShareLinkStoreOptional(): ShareLinkStore | null {
+  return inject(SHARE_LINK_KEY, null)
+}

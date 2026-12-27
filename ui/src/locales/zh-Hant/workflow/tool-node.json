@@ -1,0 +1,36 @@
+{
+  "toolStart": {
+    "outputLabel": "參數輸出"
+  },
+  "mcp": {
+    "label": "MCP 調用",
+    "description": "調用 MCP 服務中的工具",
+    "serverConfig": {
+      "label": "MCP Server Config",
+      "requiredMessage": "請先配置 MCP Server"
+    },
+    "reference": {
+      "requiredMessage": "請先選擇引用的 MCP 工具"
+    },
+    "tools": {
+      "loadSuccess": "獲取工具成功",
+      "loadFailed": "獲取工具失敗，請檢查 MCP Server 配置"
+    },
+    "parameters": {
+      "label": "工具參數"
+    },
+    "variables": {
+      "title": "設置變量"
+    }
+  },
+  "customTool": {
+    "label": "自定義工具",
+    "description": "執行自定義腳本處理數據"
+  },
+  "tool": {
+    "label": "工具節點"
+  },
+  "toolWorkflow": {
+    "label": "工作流工具"
+  }
+}

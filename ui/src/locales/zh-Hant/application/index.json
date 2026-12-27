@@ -1,0 +1,86 @@
+{
+  "title": "智能體",
+  "categories": {
+    "all": "全部智能體",
+    "shared": "共享智能體"
+  },
+  "simple": {
+    "label": "簡易智能體",
+    "shortLabel": "簡易",
+    "createTitle": "創建簡易智能體",
+    "description": "通過表單設置方式，快速搭建基礎功能的智能體"
+  },
+  "advanced": {
+    "label": "高級智能體",
+    "shortLabel": "高級",
+    "createTitle": "創建高級智能體",
+    "description": "使用低代碼拖拉拽方式，靈活編排複雜邏輯、功能豐富的智能體"
+  },
+  "fields": {
+    "name": {
+      "placeholder": "請輸入智能體名稱",
+      "requiredMessage": "請輸入智能體名稱"
+    },
+    "description": {
+      "placeholder": "描述該智能體的應用場景及用途，如：XXX 小助手回答用戶提出的 XXX 產品使用問題"
+    }
+  },
+  "template": {
+    "label": "模板",
+    "blank": "空白創建",
+    "assistant": {
+      "label": "知識庫問答助手",
+      "description": "將從知識庫中檢索到的知識作為已知信息，回答用戶提出的問題。",
+      "emptyReply": "抱歉，沒有在知識庫查詢到相關內容，請提供更詳細的信息。",
+      "workflowDescription": "基於用戶問題，檢索知識庫相關內容作為AI模型的參考內容",
+      "userPrompt": "已知信息：\n{knowledgeReference}\n問題：\n{questionReference}"
+    }
+  },
+  "copy": {
+    "title": "複製智能體"
+  },
+  "status": {
+    "unpublished": "未發佈",
+    "published": "已發佈",
+    "onPortal": "已上架"
+  },
+  "publishTime": "發佈時間",
+  "actions": {
+    "chat": "去對話"
+  },
+  "portal": {
+    "up": "上架到門戶",
+    "upButton": "上架",
+    "category": "分類",
+    "editCategory": "編輯上架分類",
+    "batchEditSuccess": "已儲存 {count} 個智能體的上架分類",
+    "batchEditResult": "上架分類儲存成功 {successCount} 個智能體，失敗 {failedCount} 個",
+    "batchUpSuccess": "已上架 {count} 個智能體",
+    "batchUpResult": "已上架 {successCount} 個智能體，失敗 {failedCount} 個智能體",
+    "down": "從門戶下架",
+    "downConfirmTitle": "是否下架智能體：{name}？",
+    "downConfirmContent": "該智能體將從門戶移除，並清空已關聯的分類。",
+    "downButton": "下架",
+    "batchDownConfirmTitle": "是否從門戶下架選中的 {count} 個智能體？",
+    "batchDownSuccess": "已下架 {count} 個智能體",
+    "batchDownResult": "已下架 {successCount} 個智能體，失敗 {failedCount} 個智能體",
+    "upSuccess": "上架成功",
+    "downSuccess": "下架成功"
+  },
+  "export": {
+    "skills": "導出為 Skills",
+    "agent": "導出智能體",
+    "baseUrl": {
+      "label": "填寫訪問地址",
+      "description": "請填寫 Agent 訪問 MaxKB 使用的地址，例如 http://192.168.1.10:8080",
+      "invalidMessage": "請填寫以 http:// 或 https:// 開頭的地址"
+    }
+  },
+  "delete": {
+    "title": "是否刪除智能體：{name}？",
+    "batchTitle": "是否刪除選中的{count}個智能體？"
+  },
+  "messages": {
+    "missingWorkspace": "智能體缺少所屬工作空間信息"
+  }
+}

@@ -1,0 +1,5 @@
+Título da seção (opcional),Conteúdo da seção (obrigatório, resposta da pergunta),Pergunta (opcional, uma por linha na célula)
+Introdução ao MaxKB,"O MaxKB é um sistema de perguntas e respostas baseado em base de conhecimento e em grandes modelos de linguagem (LLM). MaxKB = Max Knowledge Brain e busca ser a plataforma de agentes mais completa para a organização. Pronto para uso: permite enviar documentos, coletar documentos online, dividir e vetorizar textos automaticamente, com boa experiência de perguntas e respostas inteligentes. Incorporação simples: permite integrar rapidamente a sistemas de terceiros sem código. Suporte a vários modelos: conecta-se aos principais modelos, incluindo modelos locais privados via Ollama (como Llama 2, Llama 3 e qwen), Tongyi Qianwen, OpenAI, Azure OpenAI, Kimi, Zhipu AI, iFlytek Spark e Baidu Qianfan.","O que é o MaxKB?
+Introdução ao MaxKB
+Modelos de linguagem suportados pelo MaxKB
+Vantagens do MaxKB"

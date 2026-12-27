@@ -1,0 +1,114 @@
+{
+  "title": "Models",
+  "categories": {
+    "all": "All models",
+    "shared": "Shared models",
+    "public": "Public models",
+    "private": "Private models"
+  },
+  "select": {
+    "placeholder": "Select a model"
+  },
+  "ai": {
+    "label": "AI model",
+    "placeholder": "Select an AI model",
+    "requiredMessage": "AI model is required"
+  },
+  "provider": {
+    "label": "Provider",
+    "placeholder": "Select a provider",
+    "local": "Local models",
+    "qianfan": "Qianfan",
+    "zhipu": "Zhipu AI",
+    "iflytek": "iFlytek Spark",
+    "volcengine": "Volcengine",
+    "tencentHunyuan": "Tencent Hunyuan",
+    "tencentCloud": "Tencent Cloud",
+    "aliyunBailian": "Alibaba Cloud Bailian"
+  },
+  "fields": {
+    "name": {
+      "label": "Model name",
+      "placeholder": "Give the base model a name",
+      "requiredMessage": "Model name is required",
+      "description": "Custom model name in MaxKB"
+    },
+    "type": {
+      "label": "Model type",
+      "placeholder": "Select a model type",
+      "requiredMessage": "Model type is required"
+    },
+    "baseModel": {
+      "label": "Base model",
+      "placeholder": "Click “Fetch models” to load the list, or enter a model name and press Enter",
+      "requiredMessage": "Base model is required",
+      "description": "For a model not listed, enter its name and press Enter to add it"
+    }
+  },
+  "types": {
+    "llm": {
+      "label": "LLM",
+      "description": "LLM: a reasoning model for AI conversations in agents."
+    },
+    "embedding": {
+      "label": "Embedding",
+      "description": "Embedding: converts documents in Knowledge into vectors."
+    },
+    "reranker": {
+      "label": "Reranking",
+      "description": "Reranking: reorders candidate segments retrieved through multiple paths in advanced agents."
+    },
+    "stt": {
+      "label": "Speech-to-text",
+      "description": "Speech-to-text: converts speech to text when speech recognition is enabled in an agent."
+    },
+    "tts": {
+      "label": "Text-to-speech",
+      "description": "Text-to-speech: converts text to speech when voice playback is enabled in an agent."
+    },
+    "image": {
+      "label": "Vision",
+      "description": "Vision: interprets images in advanced agents."
+    },
+    "tti": {
+      "label": "Text-to-image",
+      "description": "Text-to-image: a vision model for generating images in advanced agents."
+    },
+    "itv": {
+      "label": "Image-to-video",
+      "description": "Image-to-video: generates videos from images in advanced agents."
+    },
+    "ttv": {
+      "label": "Text-to-video",
+      "description": "Text-to-video: generates videos from text in advanced agents."
+    }
+  },
+  "actions": {
+    "add": "Add model",
+    "parameters": "Model parameters",
+    "cancelDownload": "Cancel download",
+    "fetchModels": "Fetch models"
+  },
+  "states": {
+    "unavailable": "Unavailable",
+    "downloading": "Downloading"
+  },
+  "messages": {
+    "missingOllama": "Model {name} does not exist in Ollama",
+    "downloadFailed": "Base model: {name} download failed",
+    "baseModelsFallback": "Could not fetch the official model list. Built-in common models are shown."
+  },
+  "delete": {
+    "title": "Delete model: {name}?",
+    "description": "This model is related to {count} resource. Deleting it will make it unavailable. Proceed with caution. | This model is related to {count} resources. Deleting it will make it unavailable. Proceed with caution."
+  },
+  "parameters": {
+    "title": "Model parameters",
+    "duplicateField": "Parameter “{name}” already exists",
+    "duplicateLabel": "Display name “{name}” already exists"
+  },
+  "create": {
+    "selectProvider": "Select provider",
+    "advancedSettings": "Advanced settings"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Gerenciamento do sistema",
+  "menu": {
+    "identity": "Identidade e acesso",
+    "resourceManagement": "Gerenciamento de recursos",
+    "sharedResources": "Recursos compartilhados",
+    "chatManagement": "Gerenciamento de conversas",
+    "chatUserGroup": "Grupos de usuários de conversa",
+    "chatUserAuthentication": "Autenticação do usuário de conversa",
+    "settings": "Configurações do sistema",
+    "userAuthentication": "Autenticação do usuário"
+  },
+  "member": {
+    "label": "Membros",
+    "placeholder": "Selecionar membros",
+    "requiredMessage": "É necessário pelo menos um membro",
+    "add": "Adicionar membros",
+    "removeTitle": "Remover membro: {name}?",
+    "batchRemoveTitle": "Remover o {count} membro selecionado? | Remover os {count} membros selecionados?"
+  }
+}

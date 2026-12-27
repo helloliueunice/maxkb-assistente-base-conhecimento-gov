@@ -1,0 +1,26 @@
+{
+  "paragraph": {
+    "detailTitle": "Detalhes do segmento",
+    "relatedQuestions": {
+      "label": "Perguntas relacionadas",
+      "requiredMessage": "A pergunta relacionada é obrigatória",
+      "lengthMessage": "As perguntas não podem exceder {max} caracteres"
+    },
+    "actions": {
+      "add": "Adicionar segmento",
+      "insertAbove": "Inserir parágrafo acima",
+      "movePosition": "Mover posição"
+    },
+    "position": {
+      "top": "Mover para o início",
+      "up": "Mover para cima",
+      "down": "Mover para baixo",
+      "bottom": "Mover para o final"
+    },
+    "delete": {
+      "title": "Excluir segmento: {name}?",
+      "batchTitle": "Excluir o {count} segmento selecionado? | Excluir os {count} segmentos selecionados?"
+    },
+    "empty": "Nenhum segmento"
+  }
+}

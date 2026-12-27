@@ -1,0 +1,28 @@
+{
+  "relations": {
+    "title": "查看關聯資源",
+    "label": "關聯資源",
+    "dependency": "依賴",
+    "dependent": "被依賴"
+  },
+  "selected": "已選資源",
+  "shared": "共享",
+  "dataSource": {
+    "label": "數據源",
+    "selectTitle": "選擇數據源",
+    "typeLabel": "數據源類型",
+    "documentsUnavailableMessage": "當前知識庫不支持數據源文件查詢"
+  },
+  "mcpConfig": {
+    "title": "MCP 服務配置"
+  },
+  "templateStore": {
+    "title": "模板中心",
+    "searchResults": "找到 {count} 個相關模板",
+    "apply": "應用",
+    "missingDownloadUrl": "模板缺少下載地址，無法使用"
+  },
+  "messages": {
+    "unsupportedScope": "當前資源範圍不支持此操作"
+  }
+}

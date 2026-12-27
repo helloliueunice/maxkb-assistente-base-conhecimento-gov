@@ -1,0 +1,81 @@
+{
+  "baseSettings": {
+    "title": "基礎設置",
+    "type": {
+      "label": "知識庫類型"
+    },
+    "otherSettings": "其他設置",
+    "authentication": {
+      "description": "開啓後，僅允許授權的對話用戶檢索當前知識庫"
+    },
+    "fileCountLimit": {
+      "label": "每次上傳最多文件數"
+    },
+    "fileSizeLimit": {
+      "label": "上傳的每個文檔最大",
+      "description": "建議根據服務器配置調整，否則可能會造成服務宕機"
+    },
+    "embeddingModel": {
+      "changeConfirm": "修改知識庫向量模型後，需要對知識庫向量化，是否繼續保存？"
+    }
+  },
+  "documentStrategy": {
+    "title": "文檔處理策略",
+    "syncHint": "同步知識庫時若有新的 URL 按該策略執行，策略變更後下次同步知識庫時生效",
+    "splitRules": "分段規則",
+    "smart": {
+      "label": "智能分段（推薦）",
+      "description": "不瞭解如何設置分段規則時推薦使用智能分段"
+    },
+    "advanced": {
+      "label": "高級分段",
+      "description": "用戶可根據文檔規範自行設置分段標識符、分段長度以及清洗規則"
+    },
+    "delimiter": {
+      "label": "分段標識",
+      "placeholder": "請選擇分段標識",
+      "description": "按照所選符號先後順序做遞歸分割，分割結果超出分段長度將截取至分段長度。"
+    },
+    "splitPatterns": {
+      "space": "空格",
+      "semicolon": "分號",
+      "comma": "逗號",
+      "period": "句號",
+      "lineBreak": "回車",
+      "blankLine": "空行"
+    },
+    "paragraphLength": "分段長度",
+    "childChunkLength": {
+      "label": "子塊長度",
+      "description": "子塊長度僅用於向量檢索，命中後將回溯顯示其所在分段"
+    },
+    "autoClean": {
+      "label": "自動清洗",
+      "description": "（去掉重復多餘符號空格、空行、制表符）"
+    },
+    "imageProcessing": "圖片處理",
+    "visualEnhancement": {
+      "label": "視覺增強",
+      "description": "識別文檔中圖片，將圖片按照策略發給模型或工具處理，並將返回內容寫入圖片的描述中"
+    },
+    "enhancementMethod": {
+      "label": "增強策略",
+      "model": "模型增強",
+      "tool": "工具增強"
+    },
+    "visionModel": {
+      "placeholder": "請選擇視覺模型",
+      "requiredMessage": "請選擇視覺模型"
+    },
+    "enhancementTool": {
+      "label": "增強工具",
+      "placeholder": "請選擇增強工具",
+      "requiredMessage": "請選擇增強工具"
+    },
+    "indexEnhancement": "索引增強",
+    "titleAsQuestion": {
+      "label": "分段標題設置為問題索引",
+      "description": "開啓後會將分段標題自動添加為關聯問題"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "variableAssign": {
+    "label": "Atribuição de variável",
+    "description": "Atualizar os valores das variáveis globais",
+    "value": {
+      "label": "Valor"
+    }
+  },
+  "variableAggregation": {
+    "label": "Agregação de variáveis",
+    "description": "Mescla grupos de variáveis em uma única saída",
+    "strategy": {
+      "label": "Estratégia de agregação",
+      "requiredMessage": "A estratégia de agregação é obrigatória",
+      "firstNonNull": "Retornar o primeiro valor não nulo em cada grupo",
+      "firstNonNullDescription": "Retornar o primeiro valor não nulo de cada grupo de variáveis",
+      "array": "Retornar as variáveis de cada grupo como um array (Array)",
+      "dict": "Retornar as variáveis de cada grupo como um dicionário (Dict)"
+    },
+    "group": {
+      "add": "Adicionar grupo",
+      "edit": "Editar grupo"
+    },
+    "key": {
+      "placeholder": "Insira um nome de chave",
+      "requiredMessage": "O nome da chave é obrigatório"
+    }
+  },
+  "variableSplitting": {
+    "label": "Divisão de variáveis",
+    "description": "Dividir variáveis JSON usando JSON Path",
+    "variables": {
+      "label": "Variáveis de divisão",
+      "requiredMessage": "É necessária pelo menos uma variável de divisão"
+    },
+    "expression": {
+      "label": "Expressão",
+      "placeholder": "Insira uma expressão",
+      "description": "Use uma expressão JSON Path para dividir variáveis, por exemplo: {example}",
+      "requiredMessage": "A expressão é obrigatória",
+      "viewDetails": "Visualizar detalhes"
+    }
+  },
+  "parameterExtraction": {
+    "label": "Extração de parâmetros",
+    "description": "Extrair parâmetros estruturados com um modelo",
+    "parameters": {
+      "label": "Parâmetros a extrair",
+      "requiredMessage": "É necessário pelo menos um parâmetro de extração",
+      "invalidMessage": "Os parâmetros podem conter letras, números e sublinhados"
+    },
+    "type": {
+      "label": "Tipo",
+      "placeholder": "Selecione um tipo de parâmetro",
+      "requiredMessage": "O tipo do parâmetro é obrigatório"
+    }
+  }
+}

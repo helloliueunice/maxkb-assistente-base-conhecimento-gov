@@ -1,0 +1,90 @@
+{
+  "title": "Fluxo de trabalho",
+  "userInput": {
+    "title": "Entrada do usuário",
+    "currentForm": "Formulário atual",
+    "exposedFields": {
+      "label": "Parâmetros expostos",
+      "description": "Somente controles de modelo, conhecimento, interruptor, data, seleção em árvore, seleção única e seleção múltipla são compatíveis"
+    },
+    "menuTitle": {
+      "label": "Título do menu para outros parâmetros"
+    },
+    "invalidParameterMessage": "Os parâmetros aceitam apenas letras, números e sublinhados"
+  },
+  "parameters": {
+    "duplicateMessage": "O parâmetro já existe",
+    "invalidMessage": "Somente letras, números e sublinhados são permitidos"
+  },
+  "variable": {
+    "label": "Variável",
+    "placeholder": "Insira uma variável",
+    "selectPlaceholder": "Selecione uma variável",
+    "requiredMessage": "A variável é obrigatória",
+    "selectRequiredMessage": "A variável é obrigatória",
+    "duplicateMessage": "A variável já existe",
+    "invalidMessage": "As variáveis podem conter letras, números e sublinhados",
+    "add": "Adicionar variável",
+    "edit": "Editar variável",
+    "input": {
+      "label": "Variável de entrada",
+      "requiredMessage": "A variável de entrada é obrigatória"
+    }
+  },
+  "globalVariables": {
+    "title": "Variáveis globais"
+  },
+  "conversationVariables": {
+    "title": "Variáveis da conversa"
+  },
+  "referenceVariable": {
+    "placeholder": "Selecione uma referência de variável",
+    "requiredMessage": "A referência de variável é obrigatória",
+    "invalidMessage": "Referência de variável inválida",
+    "missingMessage": "A variável referenciada não existe"
+  },
+  "inputContent": {
+    "label": "Conteúdo de entrada",
+    "placeholder": "Selecionar conteúdo de entrada",
+    "requiredMessage": "O conteúdo de entrada é obrigatório"
+  },
+  "document": {
+    "label": "Documento",
+    "list": "Lista de documentos",
+    "placeholder": "Selecione um documento",
+    "requiredMessage": "O documento é obrigatório",
+    "paragraphPreviewHint": "Somente os primeiros {count} segmentos de cada documento são exibidos",
+    "characterPreviewHint": "A pré-visualização é limitada a {count} caracteres por documento"
+  },
+  "searchQuestion": {
+    "label": "Pergunta de pesquisa",
+    "placeholder": "Selecione uma pergunta de pesquisa",
+    "requiredMessage": "A pergunta de pesquisa é obrigatória"
+  },
+  "searchScope": {
+    "label": "Escopo da recuperação",
+    "placeholder": "Selecionar bases de conhecimento para relacionar"
+  },
+  "showInSources": "Mostrar resultados nas fontes de conhecimento",
+  "audioFile": {
+    "label": "Arquivos de áudio"
+  },
+  "history": {
+    "label": "Histórico de conversas"
+  },
+  "thinking": {
+    "label": "Mostrar raciocínio",
+    "description": "Defina as tags de raciocínio retornadas pelo modelo. O conteúdo entre essas tags será tratado como raciocínio.",
+    "process": "Processo de raciocínio",
+    "start": "Iniciar",
+    "end": "Fim"
+  },
+  "answer": {
+    "label": "Conteúdo da resposta",
+    "aiLabel": "Conteúdo da resposta da IA"
+  },
+  "returnContent": {
+    "label": "Conteúdo de retorno",
+    "description": "Quando desativado, o conteúdo deste nó não é mostrado ao usuário. Ative-o para mostrar a saída do nó."
+  }
+}

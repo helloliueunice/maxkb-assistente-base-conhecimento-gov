@@ -1,0 +1,19 @@
+{
+  "actions": {
+    "create": "Criar pasta",
+    "createChild": "Criar subpasta",
+    "edit": "Editar pasta",
+    "moveTo": "Mover para"
+  },
+  "sort": {
+    "createdAtAsc": "Mais antigos primeiro",
+    "createdAtDesc": "Mais recentes primeiro",
+    "nameAsc": "Nome (A–Z)",
+    "nameDesc": "Nome (Z–A)",
+    "custom": "Arraste para reordenar"
+  },
+  "delete": {
+    "title": "Excluir pasta: {name}?",
+    "description": "Todos os recursos desta pasta também serão excluídos."
+  }
+}

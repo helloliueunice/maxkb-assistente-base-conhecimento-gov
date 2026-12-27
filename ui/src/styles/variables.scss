@@ -1,0 +1,56 @@
+:root {
+  --mk-font-family: 'PingFang SC', AlibabaPuHuiTi !important;
+  --mk-primary: #3370ff;
+  --mk-primary-rgb: 51 112 255;
+  --mk-primary-gradient-end: #7f3bf5;
+  --mk-primary-gradient: linear-gradient(180deg, var(--mk-primary) 0%, var(--mk-primary-gradient-end) 100%);
+  --mk-primary-transparent-10: rgb(var(--mk-primary-rgb) / 10%);
+  --mk-danger: #f54a45;
+  --mk-danger-rgb: 245 74 69;
+  --mk-success: #34c724;
+  --mk-success-rgb: 52 199 36;
+  --mk-warning: #ff8800;
+  --mk-warning-rgb: 255 136 0;
+
+  --mk-purple: #7f3bf5;
+  --mk-blue: #14c0ff;
+  // 用于背景底色。
+  --mk-N100: #f5f6f7;
+  --mk-N100-rgb: 245 246 247;
+  // 通常用于禁用
+  --mk-N200: #eff0f1;
+  --mk-N200-rgb: 239 240 241;
+  // 通常用于card边框。
+  --mk-N300: #dee0e3;
+  --mk-N300-rgb: 222 224 227;
+  // 通常用于表格和组件边框颜色。
+  --mk-N350: #d9dcdf;
+  --mk-N350-rgb: 217 220 223;
+  // 通常用于按钮禁用颜色。
+  --mk-N400: #bbbfc4;
+  --mk-N400-rgb: 187 191 196;
+  // 通常用于辅助信息。
+  --mk-N500: #8f959e;
+  --mk-N500-rgb: 143 149 158;
+  // 通常用于提示、说明和描述文字颜色。
+  --mk-N600: #646a73;
+  --mk-N600-rgb: 100 106 115;
+  // 通常用于默认文字颜色。
+  --mk-N900: #1f2329;
+  --mk-N900-rgb: 31 35 41;
+  --mk-N900-transparent-10: rgb(var(--mk-N900-rgb) / 10%);
+
+  --mk-font-size-base: 14px;
+  --mk-font-size-lg: 16px;
+  --mk-line-height-base: 22px;
+  --mk-header-height: 56px;
+  --mk-sidebar-expanded-width: 240px;
+  --mk-sidebar-width: 68px;
+
+  /* shadows */
+  --mk-box-shadow-lg: 0 6px 24px 0 rgb(var(--mk-N900-rgb) / 8%);
+
+  // 对话
+  --mk-chat-sidebar-width: 280px;
+  --mk-chat-right-width: 420px;
+}

@@ -1,0 +1,135 @@
+{
+  "title": "Base de conhecimento",
+  "list": "Lista de bases de conhecimento",
+  "menu": {
+    "library": "Biblioteca",
+    "retrieval": "Otimização de recuperação",
+    "integration": "Acesso e integrações"
+  },
+  "categories": {
+    "all": "Todo o conhecimento",
+    "shared": "Bases de conhecimento compartilhadas"
+  },
+  "help": {
+    "embeddingModelHint": "As bases de conhecimento selecionadas devem usar o mesmo Embedding"
+  },
+  "base": {
+    "label": "Base de conhecimento geral",
+    "createTitle": "Criar base de conhecimento geral",
+    "description": "Envie arquivos ou insira o conteúdo manualmente."
+  },
+  "web": {
+    "label": "Conhecimento web",
+    "createTitle": "Criar base de conhecimento web",
+    "description": "Importar conteúdo de links de sites."
+  },
+  "lark": {
+    "label": "Base de conhecimento Lark",
+    "createTitle": "Criar base de conhecimento Lark",
+    "description": "Importar conteúdo de documentos do Lark."
+  },
+  "workflow": {
+    "label": "Conhecimento de fluxo de trabalho",
+    "createTitle": "Criar base de conhecimento de fluxo de trabalho",
+    "description": "Use um fluxo de trabalho personalizado para construir o conhecimento.",
+    "publishDataSourceRequiredMessage": "Adicione pelo menos um nó de fonte de dados antes de publicar o fluxo de trabalho de conhecimento.",
+    "documentImportUnavailableMessage": "Este fluxo de trabalho de conhecimento ainda não foi publicado. Publique-o antes de importar documentos.",
+    "transform": {
+      "title": "Converter para base de conhecimento de fluxo de trabalho",
+      "description": "Agora você pode converter o conhecimento existente em conhecimento de fluxo de trabalho, uma abordagem mais aberta e flexível. Arraste e solte nós para orquestrar todo o processo, de diferentes fontes de dados até a gravação no conhecimento, para atender às necessidades específicas de gestão do conhecimento da sua empresa. Você pode usar as fontes de dados e as ferramentas disponíveis em Ferramentas.",
+      "futureDocumentsHint": "O novo método de processamento será aplicado a todos os documentos importados após a conversão.",
+      "irreversibleMessage": "Observação: a conversão não pode ser desfeita.",
+      "confirmMessage": "A conversão não pode ser desfeita. Prossiga com cuidado.",
+      "action": "Converter",
+      "successMessage": "Convertido com sucesso"
+    },
+    "template": {
+      "processingSettings": "Configurações de processamento de documentos",
+      "webSplit": "Segmentação inteligente da web",
+      "smartSplit": "Segmentação inteligente",
+      "qaSource": "Pares de perguntas e respostas",
+      "qaSplit": "Segmentação de pares de perguntas e respostas",
+      "documentSegments": "Lista de segmentos do documento",
+      "aggregateSegments": "Agregar listas de segmentos de documentos",
+      "webSource": "Site"
+    }
+  },
+  "fields": {
+    "name": {
+      "placeholder": "Insira um nome para esta base de conhecimento",
+      "requiredMessage": "O nome da base de conhecimento é obrigatório"
+    },
+    "description": {
+      "placeholder": "Insira uma descrição para esta base de conhecimento",
+      "requiredMessage": "A descrição da base de conhecimento é obrigatória"
+    },
+    "embeddingModel": {
+      "placeholder": "Selecione um Embedding",
+      "requiredMessage": "O Embedding é obrigatório"
+    },
+    "targetKnowledge": {
+      "label": "Base de conhecimento de destino",
+      "placeholder": "Selecione a base de conhecimento de destino",
+      "requiredMessage": "A base de conhecimento de destino é obrigatória"
+    },
+    "webRootUrl": {
+      "label": "URL raiz do site",
+      "placeholder": "Insira a URL raiz do site",
+      "requiredMessage": "A URL raiz do site é obrigatória"
+    },
+    "selector": {
+      "label": "Seletor CSS",
+      "placeholder": "O padrão é body. Use .classname, #idname ou tagname."
+    }
+  },
+  "stats": {
+    "documents": "doc | docs",
+    "paragraphs": "segmento | segmentos",
+    "characters": "caractere | caracteres",
+    "images": "imagem | imagens",
+    "retrievalCount": "Quantidade de recuperações",
+    "lastRetrievedAt": "Última recuperação"
+  },
+  "actions": {
+    "migrate": "Migrar",
+    "migrateTo": "Migrar para",
+    "generateEmbeddings": "Gerar embeddings",
+    "buildKeywordIndex": "Criar índice de palavras-chave",
+    "cancelEmbeddings": "Cancelar geração de embeddings",
+    "cancelKeywordIndex": "Cancelar indexação de palavras-chave"
+  },
+  "paragraphScope": {
+    "label": "Selecionar segmentos",
+    "unsuccessful": "Ignorar segmentos já processados com sucesso",
+    "all": "Todos os segmentos"
+  },
+  "generateQuestions": {
+    "title": "Gerar perguntas",
+    "cancel": "Cancelar geração de perguntas",
+    "prompt": {
+      "label": "Prompt",
+      "description": "O sistema substitui {data} no prompt pelo texto do segmento e o envia ao modelo de IA.\nPeça ao modelo para envolver cada pergunta gerada em {questionTags} para que o sistema possa relacioná-la ao segmento.\nVocê pode ajustar o prompt ou escolher outro modelo para melhorar os resultados.",
+      "requiredMessage": "O prompt é obrigatório",
+      "defaultValue": "Conteúdo: {data}\n\nResuma o conteúdo acima e use o resumo para gerar 5 perguntas.\nRequisitos de saída:\n- Gere somente as perguntas.\n- Envolva cada pergunta em {questionTags}."
+    }
+  },
+  "import": {
+    "embeddingNotice": "Base de conhecimento importada com sucesso. Os documentos ainda não têm embeddings. Selecione um embedding nas configurações e, em seguida, gere os embeddings dos documentos."
+  },
+  "export": {
+    "title": "Exportar base de conhecimento",
+    "documentsExcel": "Exportar documentos como Excel",
+    "documentsZip": "Exportar documentos como ZIP",
+    "imagesZip": "Exportar imagens como ZIP",
+    "includeSourceFiles": "Incluir arquivos de origem",
+    "sourceFilesDescription": "Inclua os arquivos originais no ZIP para restaurar automaticamente as associações de arquivos na importação. Deixe esta opção desmarcada para exportar apenas o texto."
+  },
+  "delete": {
+    "title": "Excluir base de conhecimento: {name}?",
+    "batchTitle": "Excluir as {count} bases de conhecimento selecionadas?"
+  },
+  "messages": {
+    "missingWorkspace": "Faltam informações do espaço de trabalho para este conhecimento.",
+    "migrateSuccess": "Migrado com sucesso"
+  }
+}
