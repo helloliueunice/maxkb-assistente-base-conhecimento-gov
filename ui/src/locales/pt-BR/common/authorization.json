@@ -1,0 +1,44 @@
+{
+  "chatUserTitle": "Autorização do usuário de conversa",
+  "byGroup": "Por grupo de usuários",
+  "byUser": "Por usuário",
+  "autoAuthorization": "Autorização automática",
+  "authorized": "Autorizado",
+  "authorize": "Autorizar",
+  "resource": {
+    "title": "Autorização de recursos",
+    "permissionTitle": "Configuração de permissões de recursos",
+    "scope": {
+      "label": "Escopo do recurso",
+      "current": "Somente o recurso atual",
+      "includeChildren": "Incluir todos os sub-recursos"
+    }
+  },
+  "permission": {
+    "label": "Permissões",
+    "operationLabel": "Permissões de operação",
+    "configure": "Configurar permissões",
+    "notAuthorized": {
+      "label": "Sem acesso"
+    },
+    "view": {
+      "label": "Visualizar",
+      "description": "Visualizar e usar apenas este recurso"
+    },
+    "manage": {
+      "label": "Gerenciar",
+      "description": "Editar e excluir este recurso"
+    },
+    "role": {
+      "label": "Por função do usuário",
+      "description": "Conceder acesso a este recurso com base nas permissões da função do usuário"
+    }
+  },
+  "workspace": {
+    "title": "Autorizar espaços de trabalho",
+    "description": "Espaços de trabalho autorizados podem usar este recurso.",
+    "select": "Selecionar espaços de trabalho",
+    "whiteList": "Lista de permissões",
+    "blackList": "Lista de bloqueio"
+  }
+}

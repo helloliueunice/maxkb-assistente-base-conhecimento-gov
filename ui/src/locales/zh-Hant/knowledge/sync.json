@@ -1,0 +1,63 @@
+{
+  "sync": {
+    "title": "同步知識庫",
+    "label": "同步",
+    "method": "同步方式",
+    "incremental": {
+      "label": "增量同步",
+      "description": "跳過未更新的文檔，更新有變化的文檔，並清理來源中已不存在的文檔"
+    },
+    "replace": {
+      "label": "替換同步",
+      "description": "重新獲取來源文檔並替換匹配的文檔，保留未匹配的舊文檔"
+    },
+    "complete": {
+      "label": "完整同步",
+      "description": "重新獲取來源文檔並重建該來源的文檔，保留其他來源的文檔"
+    },
+    "incrementalWarning": "注意：增量同步會跳過內容無更新的文檔，內容有更新時會更新文檔的分段，請謹慎操作。",
+    "rebuildWarning": "注意：同步會刪除已有數據重新獲取新數據，請謹慎操作。",
+    "taskSubmitted": "同步任務發送成功"
+  },
+  "scheduledSync": {
+    "title": "定時同步",
+    "settings": "同步設置",
+    "enabled": {
+      "label": "啓用定時同步",
+      "description": "（開啓後，系統將按設定週期自動同步知識庫中文檔）"
+    },
+    "period": {
+      "label": "同步週期",
+      "placeholder": "請選擇同步週期",
+      "requiredMessage": "請選擇同步週期"
+    },
+    "time": {
+      "requiredMessage": "請選擇同步時間"
+    },
+    "date": {
+      "requiredMessage": "請選擇同步日期"
+    },
+    "interval": {
+      "minHoursMessage": "同步間隔不能小於 {count} 小時",
+      "minMinutesMessage": "同步間隔不能小於 {count} 分鐘"
+    }
+  },
+  "syncLog": {
+    "title": "同步日誌",
+    "time": "同步時間",
+    "content": "同步內容",
+    "status": {
+      "label": "同步狀態",
+      "running": "同步中",
+      "synced": "已同步",
+      "skipped": "跳過",
+      "deleted": "刪除"
+    },
+    "messages": {
+      "running": "正在同步",
+      "taskInProgress": "有正在同步的任務，本次跳過",
+      "syncDisabled": "已關閉定時同步，本次跳過",
+      "skipped": "本次同步已跳過"
+    }
+  }
+}

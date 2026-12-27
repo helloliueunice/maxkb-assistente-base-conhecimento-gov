@@ -1,0 +1,47 @@
+{
+  "dropHint": "Arraste e solte aqui.",
+  "selectFile": "Escolha um arquivo para enviar",
+  "selectFiles": "Escolher arquivos",
+  "selectFolder": "Escolher pasta",
+  "replaceFile": "Substituir arquivo",
+  "retryUpload": "Tentar enviar novamente",
+  "limits": "Envie até {count} arquivo por vez, com no máximo {size} MB. | Envie até {count} arquivos por vez, cada um com no máximo {size} MB.",
+  "formats": "Formatos suportados",
+  "types": {
+    "document": "Documentos",
+    "image": "Imagens",
+    "audio": "Áudio",
+    "video": "Vídeo",
+    "other": "Outros arquivos"
+  },
+  "extension": {
+    "add": "Adicionar extensão",
+    "duplicateMessage": "A extensão de arquivo já existe"
+  },
+  "requiredMessage": "O arquivo é obrigatório",
+  "reselectFileMessage": "Selecione novamente o arquivo a enviar",
+  "emptyFileMessage": "Não é possível enviar um arquivo vazio.",
+  "emptyContentMessage": "O arquivo não pode estar vazio",
+  "sizeLimitMessage": "Arquivo muito grande",
+  "unsupportedFormatMessage": "Formato de arquivo não suportado",
+  "countLimitMessage": "Você pode enviar até {count} arquivo por vez. | Você pode enviar até {count} arquivos por vez.",
+  "networkErrorMessage": "Erro de rede",
+  "uploadInProgressMessage": "Aguarde o término do envio.",
+  "noSuccessfulFilesMessage": "Nenhum arquivo foi enviado com sucesso. Tente enviar novamente.",
+  "status": {
+    "completed": "Concluído",
+    "uploading": "Enviando",
+    "failed": "Falhou",
+    "uploadFailed": "Falha no envio",
+    "allSucceeded": "Todos os arquivos foram enviados"
+  },
+  "avatar": {
+    "title": "Configurações de avatar",
+    "default": "Avatar padrão",
+    "customUpload": "Enviar avatar personalizado",
+    "uploadHint": "Compatível com arquivos JPG, PNG e GIF de até {size} MB.",
+    "formatMessage": "Somente imagens JPG, PNG e GIF são compatíveis.",
+    "sizeLimitMessage": "O tamanho do arquivo não deve exceder {size} MB."
+  },
+  "imageSizeMessage": "O tamanho da imagem não pode exceder {size} MB"
+}

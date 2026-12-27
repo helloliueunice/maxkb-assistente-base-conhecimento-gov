@@ -1,0 +1,117 @@
+{
+  "searchKnowledge": {
+    "label": "知识库检索",
+    "description": "检索与问题相关的知识库分段",
+    "image": {
+      "label": "检索图片",
+      "placeholder": "请选择检索图片"
+    },
+    "segmentList": "检索结果的分段列表",
+    "directAnswerSegments": "满足直接回答的分段列表",
+    "result": "检索结果",
+    "directAnswerContent": "满足直接回答的分段内容"
+  },
+  "searchDocument": {
+    "label": "文档标签检索",
+    "description": "按标签筛选出符合条件的文档",
+    "searchMode": {
+      "label": "检索设置",
+      "auto": "自动",
+      "autoDescription": "根据检索问题自动匹配文档标签",
+      "manual": "手动",
+      "manualDescription": "手动设置标签过滤条件"
+    },
+    "value": {
+      "placeholder": "值或变量"
+    }
+  },
+  "knowledgeTool": {
+    "label": "知识库工具",
+    "description": "调用指定的知识库函数检索或读取分段",
+    "function": {
+      "label": "函数",
+      "searchKnowledge": "语义检索 (search_knowledge)",
+      "searchKeywords": "关键词检索 (search_keywords)",
+      "readParagraph": "读取分段 (read_paragraph)",
+      "readContext": "读取上下文 (read_context)"
+    },
+    "params": {
+      "query": "完整的检索问题，与 image_list 至少填写一个，都为空时只返回提示",
+      "imageList": "图片的 file_id，多个用 JSON 数组，也可引用图片列表，最多 10 张；需要向量模型支持图片",
+      "keywords": "精确关键词，多个用空格分隔",
+      "limit": "返回的分段数，1-10",
+      "offset": "跳过的分段数，用于翻页",
+      "paragraphId": "分段 ID，也可引用单个分段或分段列表，引用列表时取第一个分段",
+      "startLine": "起始行，从 1 开始",
+      "lineCount": "读取的最大行数，1-200",
+      "before": "向前读取的分段数，0-5",
+      "after": "向后读取的分段数，0-5"
+    }
+  },
+  "documentExtract": {
+    "label": "文档内容提取",
+    "description": "解析文档并输出结构化内容",
+    "content": "文档内容"
+  },
+  "reranker": {
+    "label": "多路召回",
+    "description": "重排多个知识库的检索结果",
+    "content": {
+      "label": "重排内容",
+      "placeholder": "请选择重排内容",
+      "requiredMessage": "请选择重排内容"
+    },
+    "score": {
+      "label": "Score 高于",
+      "description": "Score 越高相关性越强。"
+    },
+    "resultList": "重排结果列表",
+    "result": "重排结果",
+    "directAnswerSegments": "满足直接回答的分段列表",
+    "maxReferenceCharacters": "最大引用字符数"
+  },
+  "documentSplit": {
+    "label": "文档分段",
+    "description": "按分段策略拆分输入文档内容，输出分段文本列表",
+    "strategy": {
+      "label": "分段策略",
+      "placeholder": "请选择分段策略",
+      "requiredMessage": "请选择分段策略"
+    },
+    "childChunkLength": {
+      "label": "子分块长度",
+      "description": "核心目标是平衡检索精度与召回效率",
+      "tooShortHint": "避免过短拆分：单块＜50 字易导致语义碎片化，检索时可能因缺少上下文无法匹配查询意图",
+      "tooLongHint": "避免过长拆分：单块＞500 字会增加冗余信息，降低检索精准度，且占用更多存储和计算资源"
+    },
+    "titleAsQuestion": "分段标题设置为分段的关联问题",
+    "documentNameAsQuestion": "文档名称设置为分段的关联问题",
+    "segmentList": "分段列表"
+  },
+  "localFile": {
+    "label": "本地文件",
+    "description": "上传本地文档，输出文档列表（不解析内容，需配合 “文档内容提取” 节点解析）",
+    "format": {
+      "label": "文件格式",
+      "placeholder": "请选择文件格式",
+      "requiredMessage": "请选择文件格式"
+    },
+    "fileCount": {
+      "label": "最多上传文件数"
+    },
+    "fileSize": {
+      "label": "单个文件大小上限"
+    },
+    "fileList": "文件列表"
+  },
+  "webSource": {
+    "label": "Web 站点",
+    "description": "输入根地址自动抓取 Web 数据（单链接对应单文档），输出含内容的文档列表",
+    "noConfiguration": "暂无配置项"
+  },
+  "knowledgeWrite": {
+    "label": "知识库写入",
+    "description": "将输入的分段列表写入当前知识库，并完成向量化处理",
+    "content": "写入内容"
+  }
+}

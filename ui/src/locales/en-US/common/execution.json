@@ -1,0 +1,34 @@
+{
+  "records": {
+    "title": "Execution history",
+    "view": "View execution history",
+    "resourceType": "Resource type",
+    "executionTime": "Execution time",
+    "initiator": "Initiator",
+    "triggerSource": "Trigger source"
+  },
+  "details": {
+    "title": "Execution details",
+    "empty": "No execution details",
+    "input": "Input",
+    "output": "Output",
+    "inputParams": "Input parameters",
+    "outputParams": "Output parameters",
+    "retrievalContent": "Search content",
+    "currentChat": "Current chat",
+    "history": "History",
+    "answer": "Answer",
+    "errorMessage": "Error message",
+    "errorLog": "Error log",
+    "omittedMessages": "Earlier messages omitted: {count}"
+  },
+  "result": {
+    "title": "Execution result",
+    "success": "Execution succeeded",
+    "failure": "Execution failed"
+  },
+  "cancel": {
+    "label": "Cancel execution",
+    "title": "Cancel the current execution task?"
+  }
+}

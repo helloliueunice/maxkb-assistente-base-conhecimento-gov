@@ -1,0 +1,62 @@
+name: Typos Check
+on:
+  workflow_dispatch:
+  push:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  run:
+    name: Spell Check with Typos
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout Actions Repository
+      uses: actions/checkout@v4
+    - name: Create config file
+      run: |
+        cat <<EOF > typo-check-config.toml
+        [files]
+        extend-exclude = [
+          "**/*_svg",
+          "**/migrations/**",
+          "**/loopEdge.ts",
+          "**/edge.ts",
+          "**/locales/**",
+          "**/*.po",
+          "README_pt-BR.md",
+          "README_CN.md",
+          "apps/application/long_term_memory/**",
+          "apps/application/models/application.py",
+          "apps/chat/template/**",
+          "apps/knowledge/template/**",
+          "apps/common/template/email_template_pt-br.html",
+          "ui/src/components/global/markdown-editor/pt-BR.ts",
+          "apps/knowledge/tests/test_i18n.py",
+          "apps/knowledge/tests/documents/test_document_resources.py",
+        ]
+
+        [default]
+        extend-ignore-identifiers-re = [
+          "comfirm",
+          "swich",
+          "certifi",
+          "Hitable",
+          "EDN",
+          "STYL",
+          "ser",
+          "Hel",
+          "thi",
+          "Nd",
+          "ba",
+          "Jus",
+          "Fof",
+          "Fo",
+          "ND",
+          "Udo",
+          "atual",
+        ]
+        EOF
+    - name: Check spelling
+      uses: crate-ci/typos@master
+      with:
+        config: ./typo-check-config.toml

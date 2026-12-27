@@ -1,0 +1,199 @@
+{
+  "node": {
+    "title": "Nó",
+    "delete": {
+      "title": "Excluir nó: {name}?",
+      "batchTitle": "Excluir o {count} nó selecionado? | Excluir os {count} nós selecionados?"
+    },
+    "name": {
+      "label": "Nome do nó",
+      "placeholder": "Insira um nome de nó",
+      "duplicateMessage": "O nome do nó já existe!"
+    },
+    "disabledMessage": "Este nó está desativado",
+    "applicationUnavailableMessage": "Este agente está indisponível",
+    "toolUnavailableMessage": "Esta ferramenta está indisponível",
+    "exception": {
+      "label": "Captura de exceções",
+      "messageLabel": "Informações da exceção"
+    },
+    "executionCondition": {
+      "title": "Condição de execução",
+      "prefix": "Quando",
+      "description": "os nós predecessores conectados terminarem, execute este nó"
+    },
+    "setting": "Configurações do nó",
+    "validation": {
+      "nextNodeMissing": "O próximo nó não existe",
+      "outsideFlow": "Nós fora do fluxo de trabalho:{names}",
+      "unavailable": "O nó {name} está indisponível",
+      "branchConnectionRequired": "O ramo {branch} do nó {name} deve estar conectado",
+      "cannotEnd": "O nó {name} não pode ser um nó de término"
+    },
+    "copyDisabledMessage": "{name} não pode ser copiado",
+    "deleteDisabledMessage": "O nó {name} não pode ser excluído",
+    "apiParameters": {
+      "title": "Parâmetros da API"
+    },
+    "baseRequiredMessage": "Um nó de informações básicas é obrigatório",
+    "baseUniqueMessage": "Somente um nó de informações básicas é permitido"
+  },
+  "start": {
+    "label": "Iniciar",
+    "question": "Pergunta do usuário",
+    "currentTime": "Hora atual",
+    "chatId": "ID da conversa",
+    "chatUserId": "ID do usuário de conversa",
+    "chatUserType": "Tipo de usuário de conversa",
+    "chatUserGroup": "Grupo de usuários de conversa",
+    "chatUser": "Usuário de conversa",
+    "requiredMessage": "Um nó de início é obrigatório",
+    "uniqueMessage": "Somente um nó de início é permitido"
+  },
+  "aiChat": {
+    "label": "Conversa de IA",
+    "description": "Gera respostas de vários turnos para conversas",
+    "vision": "Visão"
+  },
+  "intent": {
+    "label": "Reconhecimento de intenção",
+    "description": "Classificar a pergunta e encaminhá-la para a ramificação correspondente",
+    "categories": {
+      "label": "Categorias de intenção"
+    },
+    "category": "Categoria",
+    "reason": "Motivo"
+  },
+  "speechToText": {
+    "label": "Conversão de fala em texto",
+    "description": "Converter áudio em texto usando conversão de fala em texto",
+    "model": {
+      "label": "Fala para texto"
+    },
+    "audioFile": "Arquivo de áudio"
+  },
+  "textToSpeech": {
+    "label": "Texto para fala",
+    "description": "Converter texto em áudio usando conversão de texto em fala",
+    "model": {
+      "label": "Texto para fala"
+    },
+    "content": {
+      "label": "Conteúdo de texto"
+    }
+  },
+  "imageGenerate": {
+    "label": "Texto para imagem",
+    "description": "Gera imagens a partir do texto fornecido",
+    "model": {
+      "label": "Texto para imagem"
+    },
+    "positivePrompt": {
+      "description": "Descreva os elementos e as características visuais que você deseja na imagem gerada"
+    },
+    "negativePrompt": {
+      "placeholder": "Descreva o que excluir da imagem, como cores ou conteúdo gráfico"
+    }
+  },
+  "imageToVideo": {
+    "label": "Imagem para vídeo",
+    "description": "Gera vídeos a partir das imagens fornecidas",
+    "model": {
+      "label": "Imagem para vídeo"
+    },
+    "positivePrompt": {
+      "description": "Descreva o movimento e as mudanças visuais no vídeo gerado a partir da imagem do primeiro quadro"
+    },
+    "firstFrame": {
+      "label": "Imagem do primeiro quadro",
+      "shortLabel": "Primeiro quadro",
+      "placeholder": "Selecione uma imagem do primeiro quadro",
+      "requiredMessage": "A imagem do primeiro quadro é obrigatória"
+    },
+    "lastFrame": {
+      "label": "Imagem do último quadro",
+      "shortLabel": "Último quadro",
+      "placeholder": "Selecione uma imagem do último quadro"
+    }
+  },
+  "textToVideo": {
+    "label": "Texto para vídeo",
+    "description": "Gera vídeos a partir do texto fornecido",
+    "model": {
+      "label": "Texto para vídeo"
+    },
+    "positivePrompt": {
+      "description": "Descreva os elementos e as características visuais que você deseja no vídeo gerado"
+    }
+  },
+  "imageUnderstand": {
+    "label": "Compreensão de imagens",
+    "description": "Interpreta imagens e gera uma descrição ou resposta"
+  },
+  "videoUnderstand": {
+    "label": "Compreensão de vídeo",
+    "description": "Interpreta vídeos e gera uma descrição ou resposta"
+  },
+  "questionOptimization": {
+    "label": "Reescrita da consulta",
+    "description": "Reescrever a pergunta com o histórico da conversa para melhorar a recuperação",
+    "systemPrompt": {
+      "defaultValue": "# Função\nVocê é um especialista em otimização de perguntas, habilidoso em inferir com precisão a intenção do usuário a partir do contexto e em refinar as perguntas dos usuários.\n\n## Habilidades\n### Habilidade 1: Otimizar perguntas\n2. Receba a pergunta do usuário.\n3. Analise cuidadosamente o significado da pergunta com base no contexto.\n4. Produza a pergunta otimizada.\n\n## Restrições:\n - Retorne apenas a pergunta otimizada, sem explicações ou comentários adicionais.\n - Garanta que a pergunta otimizada reflita com precisão a intenção original, sem alterar seu significado."
+    },
+    "result": "Pergunta otimizada"
+  },
+  "reply": {
+    "label": "Resposta designada",
+    "description": "Responder com o conteúdo especificado no formato especificado",
+    "format": {
+      "label": "Formato da resposta",
+      "typeLabel": "Tipo de resposta",
+      "text": "Texto",
+      "tool": "Ferramenta",
+      "toolDescription": "O conteúdo da resposta deve ser um objeto ou array JSON com os campos id, name, arguments e content",
+      "toolExampleContent": "Ensolarado",
+      "file": "Arquivo",
+      "fileDescription": "O conteúdo da resposta deve ser IDs de arquivo, URLs de arquivo ou objetos de arquivo contendo file_id (arrays são suportados); somente arquivos acessíveis podem ser usados na resposta",
+      "chart": "Gráfico"
+    },
+    "content": {
+      "label": "Conteúdo da resposta",
+      "placeholder": "O conteúdo da resposta pode referenciar variáveis do sistema, como {reference}",
+      "htmlPlaceholder": "O conteúdo HTML pode referenciar variáveis do sistema, como {reference}",
+      "filePlaceholder": "IDs de arquivo separados por vírgulas; podem referenciar variáveis do sistema, como {reference}",
+      "requiredMessage": "O conteúdo da resposta é obrigatório"
+    }
+  },
+  "condition": {
+    "label": "Ramificação condicional",
+    "description": "Encaminhar para ramificações com base em condições",
+    "branchName": "Nome da ramificação",
+    "match": {
+      "prefix": "Corresponder",
+      "all": "Todos",
+      "any": "Qualquer",
+      "suffix": "condições"
+    },
+    "actions": {
+      "addCondition": "Adicionar condição",
+      "addBranch": "Adicionar ramificação"
+    },
+    "result": "Resultado da condição"
+  },
+  "form": {
+    "label": "Coleta de formulário",
+    "description": "Coletar informações do usuário por meio de um formulário",
+    "content": {
+      "label": "Conteúdo de saída do formulário",
+      "description": "Defina o conteúdo que este nó gera, usando {form} como espaço reservado para o formulário",
+      "requiredMessage": "O conteúdo de saída do formulário é obrigatório"
+    },
+    "configuration": "Configuração do formulário",
+    "formData": "Todos os dados do formulário",
+    "notSubmitted": "Não enviado",
+    "defaultContent": "Olá, preencha o formulário abaixo:\n{form}\nAo terminar, clique em [Enviar] para enviar."
+  },
+  "application": {
+    "label": "Nó do agente"
+  }
+}

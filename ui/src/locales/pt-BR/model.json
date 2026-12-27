@@ -1,0 +1,114 @@
+{
+  "title": "Modelos",
+  "categories": {
+    "all": "Todos os modelos",
+    "shared": "Modelos compartilhados",
+    "public": "Modelos públicos",
+    "private": "Modelos privados"
+  },
+  "select": {
+    "placeholder": "Selecione um modelo"
+  },
+  "ai": {
+    "label": "Modelo de IA",
+    "placeholder": "Selecione um modelo de IA",
+    "requiredMessage": "O modelo de IA é obrigatório"
+  },
+  "provider": {
+    "label": "Provedor",
+    "placeholder": "Selecione um provedor",
+    "local": "Modelos locais",
+    "qianfan": "Qianfan",
+    "zhipu": "Zhipu AI",
+    "iflytek": "iFlytek Spark",
+    "volcengine": "Volcengine",
+    "tencentHunyuan": "Tencent Hunyuan",
+    "tencentCloud": "Tencent Cloud",
+    "aliyunBailian": "Alibaba Cloud Bailian"
+  },
+  "fields": {
+    "name": {
+      "label": "Nome do modelo",
+      "placeholder": "Dê um nome ao modelo base",
+      "requiredMessage": "O nome do modelo é obrigatório",
+      "description": "Nome personalizado do modelo no MaxKB"
+    },
+    "type": {
+      "label": "Tipo de modelo",
+      "placeholder": "Selecione um tipo de modelo",
+      "requiredMessage": "O tipo de modelo é obrigatório"
+    },
+    "baseModel": {
+      "label": "Modelo base",
+      "placeholder": "Clique em “Obter modelos” para carregar a lista, ou digite o nome de um modelo e pressione Enter",
+      "requiredMessage": "O modelo base é obrigatório",
+      "description": "Para um modelo que não esteja na lista, digite o nome e pressione Enter para adicioná-lo"
+    }
+  },
+  "types": {
+    "llm": {
+      "label": "LLM",
+      "description": "LLM: um modelo de raciocínio para conversas de IA em agentes."
+    },
+    "embedding": {
+      "label": "Embedding",
+      "description": "Embedding: converte documentos da base de conhecimento em vetores."
+    },
+    "reranker": {
+      "label": "Reranqueamento",
+      "description": "Reranqueamento: reordena os segmentos candidatos recuperados por vários caminhos em agentes avançados."
+    },
+    "stt": {
+      "label": "Fala para texto",
+      "description": "Fala para texto: converte fala em texto quando o reconhecimento de voz está ativado em um agente."
+    },
+    "tts": {
+      "label": "Texto para fala",
+      "description": "Texto para fala: converte texto em fala quando a reprodução de voz está ativada em um agente."
+    },
+    "image": {
+      "label": "Visão",
+      "description": "Visão: interpreta imagens em agentes avançados."
+    },
+    "tti": {
+      "label": "Texto para imagem",
+      "description": "Texto para imagem: um modelo de visão para gerar imagens em agentes avançados."
+    },
+    "itv": {
+      "label": "Imagem para vídeo",
+      "description": "Imagem para vídeo: gera vídeos a partir de imagens em agentes avançados."
+    },
+    "ttv": {
+      "label": "Texto para vídeo",
+      "description": "Texto para vídeo: gera vídeos a partir de texto em agentes avançados."
+    }
+  },
+  "actions": {
+    "add": "Adicionar modelo",
+    "parameters": "Parâmetros do modelo",
+    "cancelDownload": "Cancelar download",
+    "fetchModels": "Buscar modelos"
+  },
+  "states": {
+    "unavailable": "Indisponível",
+    "downloading": "Baixando"
+  },
+  "messages": {
+    "missingOllama": "O modelo {name} não existe no Ollama",
+    "downloadFailed": "Modelo base: falha no download de {name}",
+    "baseModelsFallback": "Não foi possível obter a lista oficial de modelos. Os modelos comuns integrados estão sendo exibidos."
+  },
+  "delete": {
+    "title": "Excluir modelo: {name}?",
+    "description": "Este modelo está relacionado a {count} recurso. Excluí-lo o tornará indisponível. Prossiga com cautela. | Este modelo está relacionado a {count} recursos. Excluí-lo o tornará indisponível. Prossiga com cautela."
+  },
+  "parameters": {
+    "title": "Parâmetros do modelo",
+    "duplicateField": "O parâmetro “{name}” já existe",
+    "duplicateLabel": "O nome de exibição “{name}” já existe"
+  },
+  "create": {
+    "selectProvider": "Selecionar provedor",
+    "advancedSettings": "Configurações avançadas"
+  }
+}

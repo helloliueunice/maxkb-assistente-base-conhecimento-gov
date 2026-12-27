@@ -1,0 +1,63 @@
+{
+  "title": "觸發器",
+  "createTitle": "創建觸發器",
+  "editTitle": "編輯觸發器",
+  "fields": {
+    "name": {
+      "label": "觸發器名稱",
+      "placeholder": "請輸入觸發器名稱",
+      "requiredMessage": "請輸入觸發器名稱"
+    }
+  },
+  "scheduled": {
+    "label": "定時觸發",
+    "description": "到設定時間後執行任務",
+    "period": {
+      "label": "觸發週期",
+      "placeholder": "請選擇觸發週期",
+      "requiredMessage": "請選擇觸發週期"
+    }
+  },
+  "event": {
+    "label": "事件觸發",
+    "description": "當某個事件發生時執行任務",
+    "url": {
+      "label": "事件 URL"
+    },
+    "token": {
+      "requiredMessage": "請生成 Bearer Token"
+    }
+  },
+  "requestParameters": {
+    "title": "請求參數",
+    "addTitle": "添加請求參數",
+    "editTitle": "編輯請求參數",
+    "name": {
+      "label": "參數名",
+      "placeholder": "請輸入參數名",
+      "requiredMessage": "請輸入參數名",
+      "duplicateMessage": "參數名已存在"
+    },
+    "dataType": {
+      "placeholder": "請選擇數據類型",
+      "requiredMessage": "請選擇參數類型"
+    }
+  },
+  "taskExecution": {
+    "label": "任務執行",
+    "task": "觸發任務",
+    "triggerInput": "觸發器入參",
+    "requiredMessage": "請至少選擇一個執行任務",
+    "invalidReferenceMessage": "請選擇有效的事件請求參數，或切換為自定義",
+    "triggerFailed": "觸發失敗"
+  },
+  "labels": {
+    "task": "任務",
+    "nextRunTime": "下次執行時間"
+  },
+  "delete": {
+    "title": "是否刪除觸發器：{name}？",
+    "batchTitle": "是否刪除選中的{count}個觸發器？",
+    "description": "刪除後將停止觸發任務，並刪除相關執行記錄。"
+  }
+}

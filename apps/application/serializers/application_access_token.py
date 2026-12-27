@@ -1,0 +1,166 @@
+# coding=utf-8
+"""
+@project: MaxKB
+@Author：虎虎
+@file： application_access_token.py
+@date：2025/6/9 17:49
+@desc:
+"""
+
+import hashlib
+
+import uuid_utils.compat as uuid
+from django.core.cache import cache
+from django.db.models import QuerySet
+from django.utils.translation import gettext_lazy as _
+from rest_framework import serializers
+
+from application.models import ApplicationAccessToken, Application
+from common.constants.cache_version import Cache_Version
+from common.exception.app_exception import AppApiException
+
+
+class AccessTokenEditSerializer(serializers.Serializer):
+    access_token_reset = serializers.BooleanField(required=False, label=_("Reset Token"))
+    is_active = serializers.BooleanField(required=False, label=_("Is it enabled"))
+    access_num = serializers.IntegerField(required=False, max_value=10000000, min_value=0, label=_("Number of visits"))
+    white_active = serializers.BooleanField(required=False, label=_("Whether to enable whitelist"))
+    white_list = serializers.ListField(
+        required=False,
+        allow_null=True,
+        child=serializers.CharField(required=True, label=_("Whitelist")),
+        label=_("Whitelist"),
+    )
+    show_source = serializers.BooleanField(required=False, label=_("Whether to display knowledge sources"))
+    show_exec = serializers.BooleanField(required=False, label=_("Display execution details"))
+    enable_api_key = serializers.BooleanField(required=False, label=_("Enable API key"))
+    authentication = serializers.BooleanField(default=False, label="Do you need authentication")
+
+    authentication_value = serializers.JSONField(required=False, label="Certified value", default=dict)
+
+
+class AccessTokenSerializer(serializers.Serializer):
+    application_id = serializers.UUIDField(required=True, label=_("Application ID"))
+    workspace_id = serializers.CharField(required=False, allow_null=True, allow_blank=True, label=_("Workspace ID"))
+
+    def is_valid(self, *, raise_exception=False):
+        super().is_valid(raise_exception=True)
+        workspace_id = self.data.get("workspace_id")
+        query_set = QuerySet(Application).filter(id=self.data.get("application_id"))
+        if workspace_id:
+            query_set = query_set.filter(workspace_id=workspace_id)
+        if not query_set.exists():
+            raise AppApiException(500, _("Application id does not exist"))
+
+    def edit(self, instance):
+        self.is_valid(raise_exception=True)
+        edit_serializer = AccessTokenEditSerializer(data=instance, partial=True)
+        edit_serializer.is_valid(raise_exception=True)
+        validated_data = edit_serializer.validated_data
+        application_access_token = QuerySet(ApplicationAccessToken).get(application_id=self.data.get("application_id"))
+        if "is_active" in validated_data:
+            application_access_token.is_active = validated_data["is_active"]
+        if validated_data.get("access_token_reset"):
+            application_access_token.access_token = hashlib.md5(str(uuid.uuid7()).encode()).hexdigest()[8:24]
+
+        for field in ("access_num", "white_active", "white_list", "show_source", "show_exec", "enable_api_key"):
+            value = validated_data.get(field)
+            if value is not None:
+                setattr(application_access_token, field, value)
+
+        authentication = validated_data.get("authentication")
+        if authentication is not None:
+            application_access_token.authentication = authentication
+            if authentication:
+                application_access_token.authentication_value = {
+                    "type": "login",
+                    "lock_time": 10,
+                    "login_value": ["LOCAL"],
+                    "max_attempts": 1,
+                    "default_value": "LOCAL",
+                    "failed_attempts": 5,
+                }
+
+        authentication_value = validated_data.get("authentication_value")
+        if (
+            authentication_value is not None
+            and authentication_value != {}
+            and cache.get(
+                Cache_Version.SYSTEM.get_key(key="license_is_valid"), version=Cache_Version.SYSTEM.get_version()
+            )
+        ):
+            application_access_token.authentication_value = authentication_value
+        application_access_token.save()
+        return self.one(with_valid=False)
+
+    def one(self, with_valid=True):
+        if with_valid:
+            self.is_valid(raise_exception=True)
+        application_id = self.data.get("application_id")
+        application_access_token = QuerySet(ApplicationAccessToken).filter(application_id=application_id).first()
+        if application_access_token is None:
+            application_access_token = ApplicationAccessToken(
+                application_id=application_id,
+                access_token=hashlib.md5(str(uuid.uuid7()).encode()).hexdigest()[8:24],
+                is_active=True,
+            )
+            application_access_token.save()
+        license_is_valid = cache.get(
+            Cache_Version.SYSTEM.get_key(key="license_is_valid"), version=Cache_Version.SYSTEM.get_version()
+        )
+        other = {
+            "authentication": application_access_token.authentication,
+            "authentication_value": application_access_token.authentication_value,
+        }
+        if license_is_valid:
+            other = {
+                "authentication": application_access_token.authentication,
+                "authentication_value": application_access_token.authentication_value,
+            }
+
+        return {
+            "application_id": application_access_token.application_id,
+            "access_token": application_access_token.access_token,
+            "is_active": application_access_token.is_active,
+            "access_num": application_access_token.access_num,
+            "white_active": application_access_token.white_active,
+            "white_list": application_access_token.white_list,
+            "show_source": application_access_token.show_source,
+            "show_exec": application_access_token.show_exec,
+            "enable_api_key": application_access_token.enable_api_key,
+            **other,
+        }
+
+
+class ApiKeyEnableSerializer(serializers.Serializer):
+    workspace_id = serializers.CharField(required=False, allow_null=True, allow_blank=True, label=_("Workspace ID"))
+    application_id = serializers.UUIDField(required=True, label=_("Application ID"))
+    enable_api_key = serializers.BooleanField(required=True, label=_("Enable API key"))
+
+    def is_valid(self, *, raise_exception=False):
+        super().is_valid(raise_exception=True)
+        workspace_id = self.data.get("workspace_id")
+        query_set = QuerySet(Application).filter(id=self.data.get("application_id"))
+        if workspace_id:
+            query_set = query_set.filter(workspace_id=workspace_id)
+        if not query_set.exists():
+            raise AppApiException(500, _("Application id does not exist"))
+
+    def edit(self):
+        self.is_valid(raise_exception=True)
+        application_access_token = (
+            QuerySet(ApplicationAccessToken).filter(application_id=self.data.get("application_id")).first()
+        )
+        if application_access_token is None:
+            application_access_token = ApplicationAccessToken(
+                application_id=self.data.get("application_id"),
+                access_token=hashlib.md5(str(uuid.uuid7()).encode()).hexdigest()[8:24],
+                is_active=True,
+            )
+        application_access_token.enable_api_key = self.validated_data.get("enable_api_key")
+        application_access_token.save()
+        return {
+            "workspace_id": self.validated_data.get("workspace_id"),
+            "application_id": application_access_token.application_id,
+            "enable_api_key": application_access_token.enable_api_key,
+        }

@@ -1,0 +1,30 @@
+{
+  "title": "Usuários de conversa",
+  "requiredMessage": "O usuário de conversa é obrigatório",
+  "source": {
+    "local": "Criado localmente"
+  },
+  "import": {
+    "description": "Sincronizar usuários de conversa a partir das origens de usuário configuradas. Usuários com nome de usuário ou nome já existente não serão importados novamente."
+  },
+  "quota": {
+    "title": "Configurações de cota",
+    "saveSuccess": "Configurações de cota salvas com sucesso",
+    "usage": "Tokens usados/total",
+    "expiresAt": "Data de expiração dos Tokens",
+    "unlimited": "Ilimitado",
+    "method": {
+      "label": "Modo de cota",
+      "unlimited": "Ilimitado",
+      "periodic": "Limitar por período"
+    },
+    "period": {
+      "label": "Período",
+      "requiredMessage": "O período é obrigatório"
+    },
+    "tokenLimit": {
+      "label": "Limite de Token (K)",
+      "requiredMessage": "O limite de Token é obrigatório"
+    }
+  }
+}

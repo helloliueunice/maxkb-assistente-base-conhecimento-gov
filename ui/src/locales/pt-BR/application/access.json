@@ -1,0 +1,60 @@
+{
+  "access": {
+    "title": "Canais de publicação",
+    "connection": {
+      "label": "Método de conexão",
+      "longConnection": "Usar uma conexão persistente",
+      "callback": "Usar uma URL de callback",
+      "callbackHint": "Receber mensagens e retornar resultados por meio de uma URL de retorno de chamada configurada"
+    },
+    "callback": {
+      "label": "URL de retorno de chamada",
+      "pasteHint": "Copie a URL para"
+    },
+    "consoles": {
+      "wecom": "Console de administração do WeCom",
+      "dingtalk": "Plataforma aberta DingTalk",
+      "wechat": "Plataforma de contas oficiais do WeChat",
+      "lark": "Console de desenvolvedor do Lark"
+    },
+    "wecomBot": {
+      "label": "Bot de IA do WeCom",
+      "description": "Criar um robô de IA WeCom",
+      "longConnectionHint": "Receber mensagens e retornar resultados sem nome de domínio ou endereço IP",
+      "callbackTip": "- Zona inteligente - Robôs de IA - Criar robô - Modo API - \"URL\""
+    },
+    "wecom": {
+      "label": "Aplicativo WeCom",
+      "description": "Criar um agente WeCom",
+      "corporationId": "ID da empresa",
+      "callbackTip": "- Gerenciamento de aplicativos - Aplicativos personalizados - Seu aplicativo - Receber mensagens - Configurações da API - \"URL\""
+    },
+    "dingtalk": {
+      "label": "Aplicativo DingTalk",
+      "description": "Criar um agente DingTalk",
+      "longConnectionHint": "Use uma conexão persistente do DingTalk Stream para receber mensagens e retornar resultados sem nome de domínio ou endereço IP",
+      "callbackTip": "- Na página do robô, defina \"Modo de recebimento de mensagens\" como modo HTTP e cole a URL acima em \"URL de recebimento de mensagens\""
+    },
+    "wechat": {
+      "label": "Conta oficial do WeChat",
+      "description": "Criar um agente de Conta Oficial do WeChat",
+      "developerId": "ID do desenvolvedor (APP ID)",
+      "developerSecret": "Segredo do desenvolvedor (APP SECRET)",
+      "token": "Token (TOKEN)",
+      "encodingAesKey": "Chave de criptografia/descriptografia de mensagens",
+      "certified": "Verificado",
+      "callbackTip": "- Configurações e desenvolvimento - Configuração básica - Configuração do servidor - \"URL do servidor\""
+    },
+    "lark": {
+      "label": "Aplicativo Lark",
+      "description": "Criar um agente Lark",
+      "longConnectionHint": "Use uma conexão WebSocket persistente do Lark para receber mensagens e retornar resultados sem configurar uma URL de inscrição",
+      "callbackHint": "Receber mensagens e retornar resultados por meio de uma URL de retorno de chamada de assinatura de eventos configurada",
+      "callbackTip": "- Eventos e retornos de chamada - Configuração de eventos - Método de assinatura - \"URL da solicitação\""
+    },
+    "slack": {
+      "label": "Slack",
+      "description": "Criar um agente Slack"
+    }
+  }
+}

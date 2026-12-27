@@ -1,0 +1,36 @@
+{
+  "toolStart": {
+    "outputLabel": "Parameter output"
+  },
+  "mcp": {
+    "label": "MCP call",
+    "description": "Call tools on MCP servers",
+    "serverConfig": {
+      "label": "MCP server config",
+      "requiredMessage": "MCP server configuration is required"
+    },
+    "reference": {
+      "requiredMessage": "Referenced MCP tool is required"
+    },
+    "tools": {
+      "loadSuccess": "Tools retrieved successfully",
+      "loadFailed": "Failed to retrieve tools. Check the MCP server configuration."
+    },
+    "parameters": {
+      "label": "Tool parameters"
+    },
+    "variables": {
+      "title": "Set variables"
+    }
+  },
+  "customTool": {
+    "label": "Custom tool",
+    "description": "Process data with custom scripts"
+  },
+  "tool": {
+    "label": "Tool node"
+  },
+  "toolWorkflow": {
+    "label": "Workflow tool"
+  }
+}

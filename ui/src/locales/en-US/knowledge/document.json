@@ -1,0 +1,113 @@
+{
+  "document": {
+    "title": "Documents",
+    "name": {
+      "label": "Document name",
+      "placeholder": "Enter a document name",
+      "invalidCharactersMessage": "File names cannot contain these characters"
+    },
+    "sourceUrl": {
+      "label": "Document URL",
+      "placeholder": "Enter one document URL per line. Documents with invalid URLs cannot be imported.",
+      "requiredMessage": "Document URL is required"
+    },
+    "targetDocument": {
+      "label": "Target document",
+      "placeholder": "Select the target document",
+      "requiredMessage": "Target document is required"
+    },
+    "labels": {
+      "characters": "Characters",
+      "paragraphs": "Segments"
+    },
+    "hitHandling": {
+      "label": "Retrieval handling",
+      "description": "When a user asks a question, retrieved segments are processed according to these settings.",
+      "optimization": "Model optimization",
+      "directlyReturn": "Direct answer",
+      "similarityAbove": "When similarity exceeds",
+      "returnParagraphContent": "return segment content directly"
+    },
+    "settings": {
+      "title": "Document settings",
+      "allowPreview": "Allow previewing in knowledge sources",
+      "allowDownload": "Allow downloading from knowledge sources"
+    },
+    "status": {
+      "label": "File status",
+      "embedding": "Indexing",
+      "generate": "Generating questions",
+      "sync": "Syncing",
+      "tokenize": "Building keyword index",
+      "progress": "Completed"
+    },
+    "actions": {
+      "quickCreate": "Create a blank document",
+      "generatePreview": "Generate preview",
+      "downloadOriginal": "Download original document",
+      "replaceOriginal": "Replace original document"
+    },
+    "delete": {
+      "title": "Delete document: {name}?",
+      "description": "This will also delete {count} segment in this document. | This will also delete {count} segments in this document.",
+      "batchTitle": "Delete the {count} selected document? | Delete the {count} selected documents?",
+      "batchDescription": "All segments in the selected documents will also be deleted."
+    },
+    "sync": {
+      "title": "Sync document: {name}?",
+      "batchTitle": "Sync the {count} selected document? | Sync the {count} selected documents?",
+      "description": "Sync skips unchanged documents and updates existing segments in documents that have changed.",
+      "workflowDescription": "Only this web document will be synced, using the workflow’s extraction and splitting settings.",
+      "missingUrlMessage": "Set the document URL before syncing."
+    },
+    "upload": {
+      "title": "Upload documents",
+      "textLabel": "Text files",
+      "textTitle": "Upload text files",
+      "tableLabel": "Spreadsheets",
+      "tableTitle": "Upload spreadsheets",
+      "qaLabel": "Q&A pairs",
+      "qaTitle": "Upload Q&A pairs",
+      "delimiterHint": "Use consistent segment delimiters before uploading your files.",
+      "templateHint": "Download a template and fill it in",
+      "downloadTemplate": "Download {format} template",
+      "columnHeaderHint": "Use meaningful column headings in the first row. Each subsequent row becomes a segment.",
+      "sheetHint": "Each worksheet becomes a separate document with the same name as the worksheet."
+    },
+    "import": {
+      "title": "Import documents",
+      "start": "Start import",
+      "continue": "Import more",
+      "goToDocuments": "Go to documents",
+      "allDocuments": "All documents",
+      "selectionRequiredMessage": "At least one document is required",
+      "larkFormatsHint": "Supported document and spreadsheet formats: {formats}.",
+      "delimiterHint": "Use consistent segment delimiters before importing documents."
+    },
+    "preview": {
+      "title": "Preview",
+      "emptyDocuments": "No documents to preview",
+      "finishEditingMessage": "Save or cancel your segment edits first."
+    }
+  },
+  "image": {
+    "title": "Images",
+    "detailTitle": "Image details",
+    "name": {
+      "label": "Image name"
+    },
+    "upload": {
+      "title": "Upload images"
+    },
+    "preview": {
+      "emptyMessage": "The image preview has no segments. Go back and generate the preview again."
+    },
+    "unsupportedFormatMessage": "Supported image formats: {formats}.",
+    "delete": {
+      "title": "Delete image: {name}?",
+      "batchTitle": "Delete the {count} selected image? | Delete the {count} selected images?",
+      "description": "This will also delete {count} segment in this image. | This will also delete {count} segments in this image.",
+      "batchDescription": "All segments in the selected images will also be deleted."
+    }
+  }
+}

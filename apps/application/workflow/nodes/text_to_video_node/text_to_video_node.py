@@ -1,0 +1,179 @@
+# coding=utf-8
+import asyncio
+import uuid_utils.compat as uuid
+from typing import List
+
+from django.db.models import QuerySet
+from django.utils.translation import gettext_lazy as _, gettext
+from langchain_core.messages import BaseMessage, HumanMessage
+from rest_framework import serializers
+
+from application.workflow.common import AsyncRunner, WorkflowType
+from application.workflow.content_type import ContentType
+from application.workflow.file_access import save_generated_file
+from application.workflow.history_message import get_history_message
+from application.workflow.i_node import INode
+from application.workflow.media_download import MAX_GENERATED_VIDEO_BYTES, download_http_bytes
+from application.workflow.message.struct.content import Content, NodeInfo, Position
+from application.workflow.message.struct.text_content import TextContent
+from application.workflow.status import Status
+from common.exception.app_exception import AppApiException
+from common.utils.common import bytes_to_uploaded_file
+from models_provider.models import Model
+from models_provider.tools import get_model_instance_by_model_workspace_id
+from common.utils.logger import maxkb_logger
+
+
+class TextToVideoNodeSerializer(serializers.Serializer):
+    model_id = serializers.CharField(required=False, allow_blank=True, allow_null=True, label=_("Model id"))
+    model_id_type = serializers.CharField(required=False, default="custom", label=_("Model id type"))
+    model_id_reference = serializers.ListField(
+        required=False, child=serializers.CharField(), allow_empty=True, label=_("Reference Field")
+    )
+    prompt = serializers.CharField(required=True, label=_("Prompt word (positive)"))
+    negative_prompt = serializers.CharField(
+        required=False, label=_("Prompt word (negative)"), allow_null=True, allow_blank=True
+    )
+    dialogue_number = serializers.IntegerField(
+        required=False, default=0, label=_("Number of multi-round conversations")
+    )
+    dialogue_type = serializers.CharField(required=False, default="NODE", label=_("Conversation storage type"))
+    is_result = serializers.BooleanField(required=False, label=_("Whether to return content"))
+    model_params_setting = serializers.JSONField(required=False, default=dict, label=_("Model parameter settings"))
+
+    def is_valid(self, *, raise_exception=False):
+        super().is_valid(raise_exception=True)
+        # reference / default 在运行时才解析,此处只校验自定义模型
+        if (self.data.get("model_id_type") or "custom") in ("reference", "default"):
+            return
+        model_id = self.data.get("model_id")
+        if not model_id or not QuerySet(Model).filter(id=model_id).exists():
+            raise AppApiException(500, _("The model of the node does not exist"))
+
+
+class TextToVideoNode(INode):
+    serializer_class = TextToVideoNodeSerializer
+    supported_workflow_type_list = [WorkflowType.APPLICATION, WorkflowType.KNOWLEDGE, WorkflowType.TOOL]
+    type = "text-to-video-node"
+
+    def __init__(self, node, workflow_manage, get_node_parameters):
+        super().__init__(node, workflow_manage, get_node_parameters)
+        self.async_runner = AsyncRunner()
+
+    def cancel(self):
+        self.async_runner.cancel()
+        super().cancel()
+
+    def write(self, message: Content):
+        """is_result 关闭时不向用户输出正文"""
+        if message.type in (ContentType.TEXT, ContentType.HTML) and not self.get_parameters().get("is_result", False):
+            return
+        super().write(message)
+
+    def execute(self):
+        maxkb_logger.info(f"[TextToVideoNode] execute START, node_id={self.get_node_id()}")
+        workflow_params = self.get_workflow_parameters()
+        node_params = self.get_parameters()
+
+        model_id = node_params.get("model_id")
+        model_id_type = node_params.get("model_id_type", "custom")
+        model_id_reference = node_params.get("model_id_reference")
+        prompt = node_params.get("prompt", "")
+        negative_prompt = node_params.get("negative_prompt", "")
+        dialogue_number = node_params.get("dialogue_number", 0)
+        dialogue_type = node_params.get("dialogue_type") or "NODE"
+        model_params_setting = node_params.get("model_params_setting")
+
+        workflow_type = self.get_workflow_type()
+        if workflow_type in (WorkflowType.KNOWLEDGE, WorkflowType.TOOL):
+            history_chat_record = []
+            workspace_id = workflow_params.get("workspace_id")
+        else:
+            history_chat_record = workflow_params.get("history_chat_record", [])
+            workspace_id = workflow_params.get("workspace_id")
+
+        if model_id_type == "reference" and model_id_reference:
+            reference_data = self.workflow_manage.get_reference_field(
+                model_id_reference[0],
+                model_id_reference[1:],
+            )
+            if reference_data and isinstance(reference_data, dict):
+                model_id = reference_data.get("model_id")
+                model_params_setting = reference_data.get("model_params_setting")
+
+        if model_id_type == "default":
+            default_model_setting = workflow_params.get("default_model_setting").get("TTV") or {}
+            if default_model_setting and isinstance(default_model_setting, dict):
+                model_id = default_model_setting.get("model_id")
+                model_params_setting = default_model_setting.get("model_params_setting")
+
+        if not model_id:
+            raise Exception(_("Model is not allowed to be empty"))
+
+        ttv_model = get_model_instance_by_model_workspace_id(model_id, workspace_id, **(model_params_setting or {}))
+
+        history_message = get_history_message(history_chat_record, dialogue_number, dialogue_type, self.get_node_id())
+        self.data["history_message"] = [
+            {"content": message.content, "role": message.type} for message in (history_message or [])
+        ]
+
+        question = self.workflow_manage.generate_prompt(prompt)
+        self.data["question"] = question
+
+        # message_list = [*history_message, question]
+        # self.write_context("message_list", [{"content": m.content, "role": m.type} for m in message_list],)
+        self.data["dialogue_type"] = dialogue_type
+        self.data["negative_prompt"] = self.workflow_manage.generate_prompt(negative_prompt)
+
+        self._check_cancelled()
+        video_urls = self.async_runner.run_async(lambda: self._await_generate(ttv_model, question, negative_prompt))
+        maxkb_logger.info(
+            f"[TextToVideoNode] generate_video result: {video_urls is not None}, node_id={self.get_node_id()}"
+        )
+
+        if video_urls is None or video_urls == "":
+            raise Exception(gettext("Failed to generate video"))
+
+        file_name = "generated_video.mp4"
+        if isinstance(video_urls, str) and video_urls.startswith("http"):
+            video_urls = download_http_bytes(video_urls, MAX_GENERATED_VIDEO_BYTES)
+
+        file = bytes_to_uploaded_file(video_urls, file_name)
+        file_url = self._upload_file(file, workflow_type, workflow_params)
+
+        video_label = f'<video src="{file_url}" controls style="max-width: 100%; width: 100%; height: auto; max-height: 60vh;"></video>'
+        video_list = [{"file_id": file_url.split("/")[-1], "file_name": file_name, "url": file_url}]
+
+        self.data["answer"] = video_label
+        self.write_context("video", video_list)
+        # self.write_context("chat_model", ttv_model)
+
+        node_info = NodeInfo(self.get_node_id(), self.get_node_name(), Status.SUCCESS)
+        self.write(TextContent(str(uuid.uuid7()), video_label, Status.SUCCESS, node_info, Position(self.get_node_id())))
+
+    async def _await_generate(self, ttv_model, question, negative_prompt):
+        return await asyncio.to_thread(ttv_model.generate_video, question, negative_prompt)
+
+    def _upload_file(self, file, workflow_type, workflow_params):
+        return save_generated_file(file, workflow_params)
+
+    @staticmethod
+    def reset_message_list(message_list: List[BaseMessage], answer_text):
+        result = [
+            {"role": "user" if isinstance(message, HumanMessage) else "ai", "content": message.content}
+            for message in message_list
+        ]
+        result.append({"role": "ai", "content": answer_text})
+        return result
+
+    def get_details(self, index: int = 0, position: dict = None, old_details: dict = None, **kwargs):
+        details = super().get_details(index, position, old_details, **kwargs)
+        details.update(
+            {
+                "question": self.data.get("question"),
+                "answer": self.data.get("answer"),
+                "video": self.get_context("video"),
+                "negative_prompt": self.data.get("negative_prompt"),
+            }
+        )
+        return details

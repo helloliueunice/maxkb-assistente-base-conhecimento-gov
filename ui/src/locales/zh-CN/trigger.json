@@ -1,0 +1,63 @@
+{
+  "title": "触发器",
+  "createTitle": "创建触发器",
+  "editTitle": "编辑触发器",
+  "fields": {
+    "name": {
+      "label": "触发器名称",
+      "placeholder": "请输入触发器名称",
+      "requiredMessage": "请输入触发器名称"
+    }
+  },
+  "scheduled": {
+    "label": "定时触发",
+    "description": "到设定时间后执行任务",
+    "period": {
+      "label": "触发周期",
+      "placeholder": "请选择触发周期",
+      "requiredMessage": "请选择触发周期"
+    }
+  },
+  "event": {
+    "label": "事件触发",
+    "description": "当某个事件发生时执行任务",
+    "url": {
+      "label": "事件 URL"
+    },
+    "token": {
+      "requiredMessage": "请生成 Bearer Token"
+    }
+  },
+  "requestParameters": {
+    "title": "请求参数",
+    "addTitle": "添加请求参数",
+    "editTitle": "编辑请求参数",
+    "name": {
+      "label": "参数名",
+      "placeholder": "请输入参数名",
+      "requiredMessage": "请输入参数名",
+      "duplicateMessage": "参数名已存在"
+    },
+    "dataType": {
+      "placeholder": "请选择数据类型",
+      "requiredMessage": "请选择参数类型"
+    }
+  },
+  "taskExecution": {
+    "label": "任务执行",
+    "task": "触发任务",
+    "triggerInput": "触发器入参",
+    "requiredMessage": "请至少选择一个执行任务",
+    "invalidReferenceMessage": "请选择有效的事件请求参数，或切换为自定义",
+    "triggerFailed": "触发失败"
+  },
+  "labels": {
+    "task": "任务",
+    "nextRunTime": "下次执行时间"
+  },
+  "delete": {
+    "title": "是否删除触发器：{name}？",
+    "batchTitle": "是否删除选中的{count}个触发器？",
+    "description": "删除后将停止触发任务，并删除相关执行记录。"
+  }
+}

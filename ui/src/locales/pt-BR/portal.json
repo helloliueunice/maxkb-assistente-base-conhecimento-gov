@@ -1,0 +1,54 @@
+{
+  "label": "Portal",
+  "title": "Configurações de acesso ao portal",
+  "applicationCategory": {
+    "title": "Categorias de agentes",
+    "categoryName": "Categoria",
+    "relatedApplications": "Agentes relacionados",
+    "unrelatedApplications": "Agentes não associados",
+    "associationTitle": "Categoria: {name}",
+    "createCategory": "Criar categoria",
+    "batchPlaceholder": "Insira as categorias, uma por linha, até 20 categorias no total",
+    "createSuccess": "{count} categorias criadas com sucesso | {count} categoria criada com sucesso | {count} categorias criadas com sucesso",
+    "deleteTitle": "Excluir categoria: {name}?",
+    "deleteDescription": "Esta categoria está associada a {count} agentes. Excluí-la removerá essas associações. Prossiga com cautela! | Esta categoria está associada a {count} agente. Excluí-la removerá essa associação. Prossiga com cautela! | Esta categoria está associada a {count} agentes. Excluí-la removerá essas associações. Prossiga com cautela!",
+    "batchDeleteTitle": "Excluir as {count} categorias selecionadas? | Excluir a {count} categoria selecionada? | Excluir as {count} categorias selecionadas?",
+    "empty": "Ainda não há categorias. Você pode criar até {max} categorias para filtrar a lista de agentes no portal."
+  },
+  "loginTitle": "Login do portal",
+  "name": {
+    "default": "Portal de agentes",
+    "placeholder": "Insira um nome de portal",
+    "requiredMessage": "O nome do portal é obrigatório"
+  },
+  "access": {
+    "title": "Configurações de acesso",
+    "web": {
+      "label": "Acesso web",
+      "description": "Permitir acesso à página do portal por meio de sua URL"
+    },
+    "agentApi": {
+      "label": "API de conversa do agente",
+      "description": "Permitir que usuários de conversa usem suas API Keys para conversar com agentes por meio da API"
+    },
+    "agentMcp": {
+      "label": "Serviço MCP do agente",
+      "description": "Permitir que usuários de conversa usem suas API Keys para chamar serviços MCP do agente"
+    },
+    "knowledgeMcp": {
+      "label": "Serviço MCP de conhecimento",
+      "description": "Permitir que usuários de conversa usem suas API Keys para chamar serviços MCP de recuperação de conhecimento"
+    }
+  },
+  "cors": {
+    "title": "Configurações de CORS",
+    "placeholder": "Insira as origens permitidas. Quando ativado, deixar este campo vazio permite todas as origens.\nInsira uma origem por linha, por exemplo:\nhttp://127.0.0.1:5678\nhttps://dataease.io"
+  },
+  "selectApplicationTitle": "Selecione um agente",
+  "noMatchingApplications": "Nenhum agente correspondente",
+  "noAvailableApplications": "Nenhum agente disponível",
+  "noDescription": "Ainda não há descrição",
+  "clearConversations": "Limpar conversas",
+  "clearAllDescription": "O histórico de conversas de todos os agentes será limpo. Esta ação não pode ser desfeita.",
+  "clearApplicationTitle": "Limpar todo o histórico de conversas deste agente?"
+}

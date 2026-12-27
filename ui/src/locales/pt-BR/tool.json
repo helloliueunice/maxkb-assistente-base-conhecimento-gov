@@ -1,0 +1,149 @@
+{
+  "title": "Ferramentas",
+  "createTitle": "Criar ferramenta",
+  "editTitle": "Editar ferramenta",
+  "copyTitle": "Copiar ferramenta",
+  "categories": {
+    "all": "Todas as ferramentas",
+    "shared": "Ferramentas compartilhadas"
+  },
+  "fields": {
+    "name": {
+      "placeholder": "Insira um nome de ferramenta",
+      "requiredMessage": "O nome da ferramenta é obrigatório"
+    },
+    "code": {
+      "requiredMessage": "O código Python é obrigatório"
+    }
+  },
+  "skill": {
+    "label": "Habilidades",
+    "createTitle": "Criar habilidade",
+    "editTitle": "Editar Skill",
+    "copyTitle": "Copiar habilidade",
+    "name": {
+      "placeholder": "Insira um nome de Skill",
+      "requiredMessage": "O nome da habilidade é obrigatório"
+    },
+    "file": {
+      "label": "Arquivo da habilidade",
+      "description": "Envie um arquivo ZIP menor que {size} MB.",
+      "requiredMessage": "O arquivo ZIP da habilidade é obrigatório",
+      "sizeLimitMessage": "O arquivo deve ter menos de {size} MB."
+    }
+  },
+  "workflow": {
+    "label": "Fluxo de trabalho",
+    "createTitle": "Criar fluxo de trabalho",
+    "editTitle": "Editar fluxo de trabalho",
+    "copyTitle": "Copiar fluxo de trabalho",
+    "name": {
+      "placeholder": "Insira um nome de fluxo de trabalho",
+      "requiredMessage": "O nome do fluxo de trabalho é obrigatório"
+    }
+  },
+  "mcp": {
+    "label": "MCP",
+    "createTitle": "Criar ferramenta MCP",
+    "editTitle": "Editar ferramenta MCP",
+    "copyTitle": "Copiar ferramenta MCP",
+    "serviceTitle": "Servidor MCP",
+    "settingsTitle": "Configurações MCP",
+    "customService": "Servidor MCP personalizado",
+    "name": {
+      "placeholder": "Insira um nome de ferramenta MCP",
+      "requiredMessage": "O nome da ferramenta MCP é obrigatório"
+    },
+    "config": {
+      "description": "Somente SSE e Streamable HTTP são compatíveis",
+      "requiredMessage": "A configuração do servidor MCP é obrigatória",
+      "invalidMessage": "Insira a configuração do servidor MCP como um objeto JSON válido.",
+      "invalidJsonMessage": "A configuração do servidor MCP deve ser um JSON válido."
+    },
+    "tools": {
+      "label": "Ferramentas MCP",
+      "placeholder": "Selecionar ferramentas MCP",
+      "requiredMessage": "É necessária pelo menos uma ferramenta MCP"
+    }
+  },
+  "dataSource": {
+    "createTitle": "Criar fonte de dados",
+    "editTitle": "Editar fonte de dados",
+    "copyTitle": "Copiar fonte de dados",
+    "name": {
+      "placeholder": "Insira um nome de fonte de dados",
+      "requiredMessage": "O nome da fonte de dados é obrigatório"
+    },
+    "code": {
+      "requiredMessage": "O código Python é obrigatório"
+    }
+  },
+  "store": {
+    "title": "Loja de ferramentas",
+    "categories": {
+      "webSearch": "Pesquisa na web",
+      "databaseSearch": "Consultas ao banco de dados"
+    },
+    "searchResults": "{count} ferramenta correspondente | {count} ferramentas correspondentes",
+    "apply": "Usar ferramenta",
+    "addTitle": "Adicionar ferramenta"
+  },
+  "help": {
+    "shownWhenUsed": "Exibido ao usar a ferramenta",
+    "hiddenWhenUsed": "Oculto ao usar a ferramenta"
+  },
+  "initParams": {
+    "title": "Parâmetros de inicialização"
+  },
+  "inputParams": {
+    "name": {
+      "label": "Nome do parâmetro",
+      "placeholder": "Insira um nome de parâmetro",
+      "requiredMessage": "O nome do parâmetro é obrigatório"
+    },
+    "description": {
+      "label": "Descrição do parâmetro",
+      "placeholder": "Insira uma descrição do parâmetro"
+    }
+  },
+  "pythonCode": {
+    "title": "Código da ferramenta (Python)",
+    "generate": {
+      "title": "Gerar código Python",
+      "placeholder": "Descreva o que a ferramenta deve fazer",
+      "empty": "O código Python gerado aparecerá aqui"
+    }
+  },
+  "debug": {
+    "run": "Executar",
+    "resultTitle": "Resultado da execução",
+    "runSuccess": "Execução bem-sucedida",
+    "runFailed": "Falha na execução",
+    "failureMessage": "A ferramenta falhou ao executar.",
+    "debugResultTitle": "Resultado da depuração",
+    "answering": "Respondendo",
+    "requestFailedMessage": "Falha na solicitação de depuração ({status})",
+    "noResponseMessage": "Nenhuma resposta de depuração recebida",
+    "failedMessage": "Falha na depuração"
+  },
+  "delete": {
+    "title": "Excluir ferramenta: {name}?",
+    "description": "{count} recurso usa esta ferramenta e deixará de funcionar se você a excluir. | {count} recursos usam esta ferramenta e deixarão de funcionar se você a excluir.",
+    "batchTitle": "Excluir a {count} ferramenta selecionada? | Excluir as {count} ferramentas selecionadas?"
+  },
+  "disable": {
+    "title": "Desativar ferramenta: {name}?",
+    "description": "Os recursos que usam esta ferramenta falharão ao serem executados."
+  },
+  "messages": {
+    "publishBeforeEnabling": "Publique o fluxo de trabalho antes de ativar esta ferramenta.",
+    "createUnsupported": "Não é possível criar ferramentas no gerenciamento de recursos.",
+    "missingWorkspace": "A ferramenta não possui informações do espaço de trabalho"
+  },
+  "updateVersion": {
+    "action": "Atualizar versão",
+    "title": "Atualizar a ferramenta: {name}?",
+    "description": "Atualizar esta ferramenta pode afetar os recursos que a utilizam.",
+    "success": "Versão atualizada com sucesso"
+  }
+}

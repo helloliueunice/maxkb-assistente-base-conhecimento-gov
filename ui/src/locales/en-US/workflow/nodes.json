@@ -1,0 +1,199 @@
+{
+  "node": {
+    "title": "Node",
+    "delete": {
+      "title": "Delete node: {name}?",
+      "batchTitle": "Delete the {count} selected node? | Delete the {count} selected nodes?"
+    },
+    "name": {
+      "label": "Node name",
+      "placeholder": "Enter a node name",
+      "duplicateMessage": "Node name already exists!"
+    },
+    "disabledMessage": "This node is disabled",
+    "applicationUnavailableMessage": "This agent is unavailable",
+    "toolUnavailableMessage": "This tool is unavailable",
+    "exception": {
+      "label": "Exception catching",
+      "messageLabel": "Exception information"
+    },
+    "executionCondition": {
+      "title": "Execution condition",
+      "prefix": "When",
+      "description": "connected predecessor nodes finish, run this node"
+    },
+    "setting": "Node settings",
+    "validation": {
+      "nextNodeMissing": "The next node does not exist",
+      "outsideFlow": "Nodes outside the workflow:{names}",
+      "unavailable": "Node {name} is unavailable",
+      "branchConnectionRequired": "The {branch} branch of node {name} must be connected",
+      "cannotEnd": "Node {name} cannot be an end node"
+    },
+    "copyDisabledMessage": "{name} cannot be copied",
+    "deleteDisabledMessage": "Node {name} cannot be deleted",
+    "apiParameters": {
+      "title": "API parameters"
+    },
+    "baseRequiredMessage": "A basic information node is required",
+    "baseUniqueMessage": "Only one basic information node is allowed"
+  },
+  "start": {
+    "label": "Start",
+    "question": "User question",
+    "currentTime": "Current time",
+    "chatId": "Chat ID",
+    "chatUserId": "Chat user ID",
+    "chatUserType": "Chat user type",
+    "chatUserGroup": "Chat user group",
+    "chatUser": "Chat user",
+    "requiredMessage": "A start node is required",
+    "uniqueMessage": "Only one start node is allowed"
+  },
+  "aiChat": {
+    "label": "AI chat",
+    "description": "Generate multi-turn replies for conversations",
+    "vision": "Vision"
+  },
+  "intent": {
+    "label": "Intent Recognition",
+    "description": "Classify the question and route to the matching branch",
+    "categories": {
+      "label": "Intent categories"
+    },
+    "category": "Category",
+    "reason": "Reason"
+  },
+  "speechToText": {
+    "label": "Speech to text",
+    "description": "Convert audio to text using a Speech-to-text",
+    "model": {
+      "label": "Speech-to-text"
+    },
+    "audioFile": "Speech file"
+  },
+  "textToSpeech": {
+    "label": "Text to speech",
+    "description": "Convert text to audio using a Text-to-speech",
+    "model": {
+      "label": "Text-to-speech"
+    },
+    "content": {
+      "label": "Text content"
+    }
+  },
+  "imageGenerate": {
+    "label": "Text to image",
+    "description": "Generate images from the provided text",
+    "model": {
+      "label": "Text-to-image"
+    },
+    "positivePrompt": {
+      "description": "Describe the elements and visual features you want in the generated image"
+    },
+    "negativePrompt": {
+      "placeholder": "Describe what to exclude from the image, such as colors or graphic content"
+    }
+  },
+  "imageToVideo": {
+    "label": "Image to video",
+    "description": "Generate videos from the provided images",
+    "model": {
+      "label": "Image-to-video"
+    },
+    "positivePrompt": {
+      "description": "Describe the motion and visual changes in the video generated from the first frame image"
+    },
+    "firstFrame": {
+      "label": "First frame image",
+      "shortLabel": "First frame",
+      "placeholder": "Select a first frame image",
+      "requiredMessage": "First frame image is required"
+    },
+    "lastFrame": {
+      "label": "Last frame image",
+      "shortLabel": "Last frame",
+      "placeholder": "Select a last frame image"
+    }
+  },
+  "textToVideo": {
+    "label": "Text to video",
+    "description": "Generate videos from the provided text",
+    "model": {
+      "label": "Text-to-video"
+    },
+    "positivePrompt": {
+      "description": "Describe the elements and visual features you want in the generated video"
+    }
+  },
+  "imageUnderstand": {
+    "label": "Image Understanding",
+    "description": "Interpret images and output a description or answer"
+  },
+  "videoUnderstand": {
+    "label": "Video Understanding",
+    "description": "Interpret videos and output a description or answer"
+  },
+  "questionOptimization": {
+    "label": "Query Rewriting",
+    "description": "Rewrite the question with conversation history for better retrieval",
+    "systemPrompt": {
+      "defaultValue": "# Role\nYou are an expert in question optimization, skilled at accurately inferring user intent from context and refining users' questions.\n\n## Skills\n### Skill 1: Optimize questions\n2. Receive the user's question.\n3. Carefully analyze the meaning of the question based on context.\n4. Output the optimized question.\n\n## Constraints:\n - Return only the optimized question, without additional explanations or comments.\n - Ensure the optimized question accurately reflects the original intent without changing its meaning."
+    },
+    "result": "Optimized question"
+  },
+  "reply": {
+    "label": "Specified reply",
+    "description": "Reply with the specified content in the specified format",
+    "format": {
+      "label": "Reply format",
+      "typeLabel": "Reply type",
+      "text": "Text",
+      "tool": "Tool",
+      "toolDescription": "Reply content must be a JSON object or array with the fields id, name, arguments, and content",
+      "toolExampleContent": "Sunny",
+      "file": "File",
+      "fileDescription": "Reply content must be file IDs, file URLs, or file objects containing file_id (arrays supported); only accessible files can be replied",
+      "chart": "Chart"
+    },
+    "content": {
+      "label": "Reply content",
+      "placeholder": "Reply content can reference system variables, such as {reference}",
+      "htmlPlaceholder": "HTML content can reference system variables, such as {reference}",
+      "filePlaceholder": "File IDs separated by commas; can reference system variables, such as {reference}",
+      "requiredMessage": "Reply content is required"
+    }
+  },
+  "condition": {
+    "label": "Conditional Branch",
+    "description": "Route to branches based on conditions",
+    "branchName": "Branch name",
+    "match": {
+      "prefix": "Match",
+      "all": "All",
+      "any": "Any",
+      "suffix": "conditions"
+    },
+    "actions": {
+      "addCondition": "Add condition",
+      "addBranch": "Add branch"
+    },
+    "result": "Condition result"
+  },
+  "form": {
+    "label": "Form collection",
+    "description": "Collect user information via a form",
+    "content": {
+      "label": "Form output content",
+      "description": "Set the content this node outputs, using {form} as the placeholder for the form",
+      "requiredMessage": "Form output content is required"
+    },
+    "configuration": "Form configuration",
+    "formData": "All form data",
+    "notSubmitted": "Not submitted",
+    "defaultContent": "Hello, please complete the form below:\n{form}\nWhen finished, click [Submit] to submit."
+  },
+  "application": {
+    "label": "Agent node"
+  }
+}

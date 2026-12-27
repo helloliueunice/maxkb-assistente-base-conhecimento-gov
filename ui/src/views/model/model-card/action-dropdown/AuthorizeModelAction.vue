@@ -1,0 +1,33 @@
+<script setup lang="ts">
+import { nextTick, ref, useTemplateRef } from 'vue'
+import type { ModelItem } from '@/api/types'
+import { RESOURCE_TYPE } from '@/api/enums'
+import ResourceAuthorizationDrawer from '@/components/business/resource-authorization-drawer/index.vue'
+
+defineOptions({ name: 'AuthorizeModelAction' })
+const props = defineProps<{ model: ModelItem; label: string; display?: 'menu' | 'button' }>()
+
+const drawerMounted = ref(false)
+const authorizationDrawerRef = useTemplateRef<InstanceType<typeof ResourceAuthorizationDrawer>>('authorizationDrawerRef')
+
+function handleOpenAuthorization() {
+  drawerMounted.value = true
+  return nextTick(() => authorizationDrawerRef.value?.open(props.model.id))
+}
+
+function handleDrawerClosed() {
+  drawerMounted.value = false
+}
+</script>
+
+<template>
+  <!-- 资源授权 -->
+  <MkAction :display="display" :label="label" icon="icon_passkeys_outlined" @click="handleOpenAuthorization" />
+  <ResourceAuthorizationDrawer
+    v-if="drawerMounted"
+    ref="authorizationDrawerRef"
+    :type="RESOURCE_TYPE.MODEL"
+    :workspace-id="model.workspace_id"
+    @closed="handleDrawerClosed"
+  />
+</template>

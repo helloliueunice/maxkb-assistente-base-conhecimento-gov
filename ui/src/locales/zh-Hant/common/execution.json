@@ -1,0 +1,34 @@
+{
+  "records": {
+    "title": "執行記錄",
+    "view": "查看執行記錄",
+    "resourceType": "資源類型",
+    "executionTime": "執行時間",
+    "initiator": "發起人",
+    "triggerSource": "觸發來源"
+  },
+  "details": {
+    "title": "執行詳情",
+    "empty": "暫無執行詳情",
+    "input": "輸入",
+    "output": "輸出",
+    "inputParams": "輸入參數",
+    "outputParams": "輸出參數",
+    "retrievalContent": "檢索內容",
+    "currentChat": "本次對話",
+    "history": "歷史記錄",
+    "answer": "回答",
+    "errorMessage": "錯誤信息",
+    "errorLog": "錯誤日誌",
+    "omittedMessages": "已省略前 {count} 條消息"
+  },
+  "result": {
+    "title": "執行結果",
+    "success": "執行成功",
+    "failure": "執行失敗"
+  },
+  "cancel": {
+    "label": "取消執行",
+    "title": "是否取消當前執行任務？"
+  }
+}

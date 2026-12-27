@@ -1,0 +1,34 @@
+{
+  "records": {
+    "title": "Histórico de execução",
+    "view": "Visualizar histórico de execução",
+    "resourceType": "Tipo de recurso",
+    "executionTime": "Tempo de execução",
+    "initiator": "Iniciador",
+    "triggerSource": "Origem do gatilho"
+  },
+  "details": {
+    "title": "Detalhes da execução",
+    "empty": "Nenhum detalhe de execução",
+    "input": "Entrada",
+    "output": "Saída",
+    "inputParams": "Parâmetros de entrada",
+    "outputParams": "Parâmetros de saída",
+    "retrievalContent": "Conteúdo da pesquisa",
+    "currentChat": "Conversa atual",
+    "history": "Histórico",
+    "answer": "Resposta",
+    "errorMessage": "Mensagem de erro",
+    "errorLog": "Registro de erros",
+    "omittedMessages": "Mensagens anteriores omitidas: {count}"
+  },
+  "result": {
+    "title": "Resultado da execução",
+    "success": "Execução bem-sucedida",
+    "failure": "Falha na execução"
+  },
+  "cancel": {
+    "label": "Cancelar execução",
+    "title": "Cancelar a tarefa de execução atual?"
+  }
+}

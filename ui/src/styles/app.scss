@@ -1,0 +1,524 @@
+@font-face {
+  font-display: swap;
+  font-family: AlibabaPuHuiTi;
+  src:
+    url('./font/AlibabaPuHuiTi-3-55-Regular.woff') format('woff'),
+    url('./font/AlibabaPuHuiTi-3-55-Regular.ttf') format('truetype'),
+    url('./font/AlibabaPuHuiTi-3-55-Regular.eot') format('eot'),
+    url('./font/AlibabaPuHuiTi-3-55-Regular.otf') format('opentype'),
+    url('./font/AlibabaPuHuiTi-3-55-Regular.woff2') format('woff2');
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* 全局焦点轮廓 */
+*:focus-visible {
+  outline: none !important;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  background: var(--mk-N100);
+  color: var(--el-text-color-primary);
+  font-family: var(--mk-font-family);
+  font-size: var(--mk-font-size-base);
+  font-weight: 400;
+  line-height: var(--mk-line-height-base);
+  margin: 0;
+}
+
+h1 {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 28px;
+}
+
+h2 {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 28px;
+}
+
+h3 {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 26px;
+}
+
+h4 {
+  font-size: var(--mk-font-size-lg);
+  font-weight: 500;
+  line-height: 24px;
+}
+
+h5 {
+  font-size: var(--mk-font-size-lg);
+  font-weight: 400;
+  line-height: 24px;
+}
+
+h6 {
+  font-size: var(--mk-font-size-base);
+  font-weight: 500;
+  line-height: var(--mk-line-height-base);
+}
+
+/* badge */
+.mk-badge {
+  align-items: center;
+  background-color: var(--mk-primary);
+  border-radius: 9999px;
+  color: white;
+  display: flex;
+  flex-shrink: 0;
+  font-size: 12px;
+  height: 16px;
+  justify-content: center;
+  line-height: 20px;
+  font-weight: 500;
+  min-width: 16px;
+  padding: 0 4px;
+}
+
+/* button */
+// 资源菜单的导入按钮
+.mk-import-button {
+  width: 100%;
+  .el-upload {
+    width: 100%;
+  }
+}
+// 添加标签虚线按钮
+.mk-add-tag-button {
+  min-width: auto !important;
+  padding: 0 6px;
+  height: 24px;
+  line-height: 24px;
+  font-size: 14px;
+  border: 1px dashed var(--el-border-color);
+  border-radius: var(--el-border-radius-small);
+  color: var(--mk-N500);
+}
+
+// 图片、附件等内容的右上角移除按钮
+.mk-remove-button {
+  align-items: center;
+  background: rgb(var(--mk-N900-rgb) / 60%);
+  border-radius: 9999px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  padding: var(--spacing);
+  position: absolute;
+  right: var(--spacing);
+  top: var(--spacing);
+  z-index: 1;
+}
+
+/* checkbox */
+.mk-checkbox-group-vertical {
+  display: flex;
+  flex-direction: column;
+
+  .el-checkbox {
+    margin-right: 0;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .el-checkbox__label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* dot */
+// 对话加载圆点，单个空元素即可使用
+.mk-conversation-loading {
+  display: inline-block;
+  flex-shrink: 0;
+  height: 18px;
+  position: relative;
+  vertical-align: middle;
+  width: 26px;
+
+  &::before {
+    animation: mk-conversation-loading 1.4s infinite both;
+    border-radius: 50%;
+    content: '';
+    height: 6px;
+    left: -10px;
+    position: absolute;
+    top: 6px;
+    width: 6px;
+  }
+}
+
+@keyframes mk-conversation-loading {
+  0%,
+  80%,
+  100% {
+    box-shadow:
+      10px 0 0 -0.6px rgb(var(--mk-N600-rgb) / 30%),
+      20px 0 0 -0.6px rgb(var(--mk-N600-rgb) / 30%),
+      30px 0 0 -0.6px rgb(var(--mk-N600-rgb) / 30%);
+  }
+
+  20% {
+    box-shadow:
+      10px 0 0 var(--mk-N600),
+      20px 0 0 -0.6px rgb(var(--mk-N600-rgb) / 30%),
+      30px 0 0 -0.6px rgb(var(--mk-N600-rgb) / 30%);
+  }
+
+  40% {
+    box-shadow:
+      10px 0 0 -0.6px rgb(var(--mk-N600-rgb) / 30%),
+      20px 0 0 var(--mk-N600),
+      30px 0 0 -0.6px rgb(var(--mk-N600-rgb) / 30%);
+  }
+
+  60% {
+    box-shadow:
+      10px 0 0 -0.6px rgb(var(--mk-N600-rgb) / 30%),
+      20px 0 0 -0.6px rgb(var(--mk-N600-rgb) / 30%),
+      30px 0 0 var(--mk-N600);
+  }
+}
+
+// 状态圆点
+.mk-dot-danger {
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+  height: 6px;
+  width: 6px;
+  background-color: var(--mk-danger);
+}
+
+.mk-dot-success {
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+  height: 6px;
+  width: 6px;
+  background-color: var(--mk-success);
+}
+
+// 进行中动态点
+.mk-dotting::after {
+  animation: download-dotting 1.5s steps(4, end) infinite;
+  content: '';
+  display: inline-block;
+  text-align: left;
+  width: 18px;
+}
+
+@keyframes download-dotting {
+  25% {
+    content: '.';
+  }
+
+  50% {
+    content: '..';
+  }
+
+  75%,
+  100% {
+    content: '...';
+  }
+}
+
+/* card */
+// 灰色背景卡片
+.mk-gray-card {
+  border-radius: 6px;
+  padding: calc(var(--spacing) * 3);
+
+  &,
+  &-lg,
+  &-sm {
+    background-color: var(--mk-N100) !important;
+  }
+
+  &-lg {
+    border-radius: 12px;
+    padding: calc(var(--spacing) * 4);
+  }
+
+  &-sm {
+    border-radius: 12px;
+    padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
+  }
+}
+
+// 白色背景卡片
+.mk-white-card {
+  border-radius: 6px;
+  padding: calc(var(--spacing) * 3);
+  &,
+  &-lg,
+  &-sm {
+    background-color: white !important;
+  }
+
+  &-lg {
+    border-radius: 12px;
+    padding: calc(var(--spacing) * 4);
+  }
+
+  &-sm {
+    border-radius: 12px;
+    padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
+  }
+}
+
+// 段落card
+.mk-paragraph-card {
+  &.active {
+    background-color: rgb(var(--mk-primary-rgb) / 10%) !important;
+    border-color: var(--mk-primary) !important;
+  }
+
+  &.disabled {
+    color: var(--mk-N400);
+
+    .md-editor-preview,
+    .md-editor-preview *,
+    .text-N600 {
+      color: var(--mk-N400) !important;
+    }
+  }
+
+  &.selectable:not(.disabled):hover {
+    background-color: white;
+    border-color: var(--mk-primary);
+  }
+
+  &:not(.disabled):hover {
+    background-color: var(--mk-N100);
+  }
+}
+
+// 资源的card grid布局
+.mk-resource-card-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
+}
+.mk-resource-card-grid-sm {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+}
+
+/* input */
+/* 对话与内容生成共用的输入容器。 */
+.mk-input-box {
+  background: white;
+  border-radius: 16px;
+  padding: 12px;
+  .el-textarea__inner {
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .el-textarea__clear {
+    top: 10px;
+    right: 8px;
+  }
+}
+
+// 选择器与文本、选项或数值输入共用的连体组合。
+.mk-input-group {
+  border: 1px solid var(--el-border-color);
+  border-radius: var(--el-border-radius-base);
+  display: flex;
+
+  &__content {
+    &,
+    .el-input {
+      --el-input-inner-height: 28px !important;
+    }
+
+    &.el-input-number.is-controls-right {
+      .el-input-number__decrease,
+      .el-input-number__increase {
+        height: 50%;
+        right: 0;
+      }
+
+      .el-input-number__decrease {
+        bottom: 0;
+      }
+
+      .el-input-number__increase {
+        top: 0;
+      }
+    }
+
+    .el-input__wrapper,
+    .el-select__wrapper {
+      border-radius: 0 var(--el-border-radius-base) var(--el-border-radius-base) 0;
+      box-shadow: none !important;
+    }
+
+    .el-select__wrapper {
+      min-height: 30px !important;
+    }
+  }
+
+  &__prepend {
+    border-right: 1px solid var(--el-border-color);
+
+    .el-select__wrapper {
+      border-radius: var(--el-border-radius-base) 0 0 var(--el-border-radius-base);
+      box-shadow: none !important;
+      min-height: 30px !important;
+    }
+  }
+}
+
+/* link */
+.mk-link {
+  color: var(--mk-primary);
+  cursor: pointer;
+  text-decoration: none;
+  &:hover {
+    text-decoration: underline;
+    text-decoration-skip-ink: auto;
+    text-underline-offset: 2px;
+  }
+}
+
+/* radio */
+// 卡片内单选：文字在左，选择框在右并垂直居中。
+.mk-card-radio.el-radio {
+  flex-direction: row-reverse;
+  height: auto;
+  margin-right: 0;
+  width: 100%;
+
+  .el-radio__input {
+    flex-shrink: 0;
+  }
+
+  .el-radio__label {
+    flex: 1;
+    min-width: 0;
+    padding-left: 0;
+    padding-right: calc(var(--spacing) * 3);
+    white-space: normal;
+  }
+}
+
+// radio-group 垂直排列
+.mk-radio-group-vertical {
+  align-items: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 2);
+  width: 100%;
+
+  .el-radio {
+    align-items: flex-start;
+    height: auto;
+    margin-right: 0;
+    white-space: normal;
+  }
+
+  .el-radio__input {
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+}
+
+/* rank */
+.mk-rank {
+  align-items: center;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  display: flex;
+  font-weight: 500;
+  height: calc(var(--spacing) * 6);
+  justify-content: center;
+  width: calc(var(--spacing) * 6);
+  &-1 {
+    background: linear-gradient(180deg, #fee4b1 0%, #feca88 100%);
+    border-color: #ffe89d;
+    color: #c85719;
+  }
+
+  &-2 {
+    background: linear-gradient(180deg, #c6d7ff 0%, #b6d2f7 100%);
+    border-color: #d6e2ff;
+    color: #2b5fd9;
+  }
+
+  &-3 {
+    background: linear-gradient(180deg, #ffe1cf 0%, #f4c5af 100%);
+    border-color: #ffe7cc;
+    color: #cc710a;
+  }
+}
+
+/* required */
+/*
+  必填文字的星号
+*/
+.mk-required {
+  &:after {
+    content: '*';
+    color: var(--el-color-danger);
+    margin-left: 4px;
+  }
+}
+/*
+  隐藏自带星号
+*/
+.mk-hide-asterisk {
+  .el-form-item__label::after {
+    display: none;
+  }
+}
+
+/* scrollbar */
+// 让一些组件内部滚动条 不会限制在padding内，滚动条贴在最右侧
+.mk-scrollbar-right {
+  &.el-scrollbar {
+    margin-right: calc(var(--spacing) * -4);
+
+    > .el-scrollbar__wrap > .el-scrollbar__view {
+      padding-right: calc(var(--spacing) * 4);
+    }
+  }
+}
+
+/* title */
+// 标题前带竖线样式
+.mk-title-decoration {
+  position: relative;
+  padding-left: 10px;
+  &:before {
+    position: absolute;
+    left: 2px;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 2px;
+    height: 67%;
+    content: '';
+    background: var(--el-color-primary);
+  }
+}

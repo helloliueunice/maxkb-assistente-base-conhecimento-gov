@@ -1,0 +1,58 @@
+{
+  "variableAssign": {
+    "label": "Variable assignment",
+    "description": "Update the values of global variables",
+    "value": {
+      "label": "Value"
+    }
+  },
+  "variableAggregation": {
+    "label": "Variable aggregation",
+    "description": "Merge variable groups into one output",
+    "strategy": {
+      "label": "Aggregation strategy",
+      "requiredMessage": "Aggregation strategy is required",
+      "firstNonNull": "Return the first non-null value in each group",
+      "firstNonNullDescription": "Return the first non-null value from each group of variables",
+      "array": "Return each group's variables as an array (Array)",
+      "dict": "Return each group's variables as a dictionary (Dict)"
+    },
+    "group": {
+      "add": "Add group",
+      "edit": "Edit group"
+    },
+    "key": {
+      "placeholder": "Enter a key name",
+      "requiredMessage": "Key name is required"
+    }
+  },
+  "variableSplitting": {
+    "label": "Variable splitting",
+    "description": "Split JSON variables using JSON Path",
+    "variables": {
+      "label": "Split variables",
+      "requiredMessage": "At least one split variable is required"
+    },
+    "expression": {
+      "label": "Expression",
+      "placeholder": "Enter an expression",
+      "description": "Use a JSON Path expression to split variables, for example: {example}",
+      "requiredMessage": "Expression is required",
+      "viewDetails": "View details"
+    }
+  },
+  "parameterExtraction": {
+    "label": "Parameter extraction",
+    "description": "Extract structured parameters with a model",
+    "parameters": {
+      "label": "Parameters to extract",
+      "requiredMessage": "At least one extraction parameter is required",
+      "invalidMessage": "Parameters may contain letters, numbers, and underscores"
+    },
+    "type": {
+      "label": "Type",
+      "placeholder": "Select a parameter type",
+      "requiredMessage": "Parameter type is required"
+    }
+  }
+}

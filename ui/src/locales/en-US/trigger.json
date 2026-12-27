@@ -1,0 +1,63 @@
+{
+  "title": "Triggers",
+  "createTitle": "Create trigger",
+  "editTitle": "Edit trigger",
+  "fields": {
+    "name": {
+      "label": "Trigger name",
+      "placeholder": "Enter a trigger name",
+      "requiredMessage": "Trigger name is required"
+    }
+  },
+  "scheduled": {
+    "label": "Scheduled trigger",
+    "description": "Run tasks at the scheduled time",
+    "period": {
+      "label": "Trigger schedule",
+      "placeholder": "Select a trigger schedule",
+      "requiredMessage": "Trigger schedule is required"
+    }
+  },
+  "event": {
+    "label": "Event trigger",
+    "description": "Run tasks when an event occurs",
+    "url": {
+      "label": "Event URL"
+    },
+    "token": {
+      "requiredMessage": "Bearer Token is required"
+    }
+  },
+  "requestParameters": {
+    "title": "Request parameters",
+    "addTitle": "Add request parameter",
+    "editTitle": "Edit request parameter",
+    "name": {
+      "label": "Parameter name",
+      "placeholder": "Enter a parameter name",
+      "requiredMessage": "Parameter name is required",
+      "duplicateMessage": "Parameter name already exists"
+    },
+    "dataType": {
+      "placeholder": "Select a data type",
+      "requiredMessage": "Parameter type is required"
+    }
+  },
+  "taskExecution": {
+    "label": "Task execution",
+    "task": "Triggered task",
+    "triggerInput": "Trigger input",
+    "requiredMessage": "At least one task is required",
+    "invalidReferenceMessage": "Select a valid event request parameter or switch to Custom",
+    "triggerFailed": "Trigger failed"
+  },
+  "labels": {
+    "task": "Tasks",
+    "nextRunTime": "Next run time"
+  },
+  "delete": {
+    "title": "Delete trigger: {name}?",
+    "batchTitle": "Delete the {count} selected trigger? | Delete the {count} selected triggers?",
+    "description": "Deleting this trigger will stop its tasks and delete the related execution records."
+  }
+}

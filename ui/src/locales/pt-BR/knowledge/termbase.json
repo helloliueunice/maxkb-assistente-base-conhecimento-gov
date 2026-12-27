@@ -1,0 +1,15 @@
+{
+  "termbase": {
+    "title": "Terminologia",
+    "description": "Mantenha os termos especializados intactos para melhorar a precisão e a revocação da pesquisa de texto completo.",
+    "content": {
+      "label": "Termo",
+      "placeholder": "Insira um termo",
+      "batchPlaceholder": "Insira termos especializados ou vocabulário personalizado a preservar, um por linha"
+    },
+    "actions": {
+      "create": "Criar termo",
+      "quickCreate": "Criar termo rapidamente"
+    }
+  }
+}

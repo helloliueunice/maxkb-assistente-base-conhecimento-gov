@@ -1,0 +1,73 @@
+{
+  "title": "Gerenciamento de usuários",
+  "createTitle": "Criar usuário",
+  "editTitle": "Editar usuário",
+  "placeholder": "Selecione um nome de usuário ou nome",
+  "username": {
+    "label": "Nome de usuário",
+    "placeholder": "Insira um nome de usuário",
+    "requiredMessage": "O nome de usuário é obrigatório",
+    "existsMessage": "O nome de usuário já existe"
+  },
+  "name": {
+    "label": "Nome",
+    "placeholder": "Insira um nome",
+    "requiredMessage": "O nome é obrigatório",
+    "existsMessage": "O nome já existe"
+  },
+  "email": {
+    "label": "E-mail",
+    "placeholder": "Insira um e-mail",
+    "requiredMessage": "O e-mail é obrigatório",
+    "invalidMessage": "Insira um e-mail válido",
+    "existsMessage": "O e-mail já existe"
+  },
+  "phone": {
+    "label": "Telefone",
+    "placeholder": "Insira um telefone",
+    "invalidMessage": "Insira um telefone válido"
+  },
+  "password": {
+    "defaultLabel": "Senha padrão",
+    "changeTitle": "Alterar senha do usuário",
+    "changeSuccess": "Senha alterada com sucesso"
+  },
+  "role": {
+    "label": "Função",
+    "placeholder": "Selecione uma função",
+    "requiredMessage": "A função é obrigatória",
+    "settingsTitle": "Configurações de função",
+    "add": "Adicionar função",
+    "set": "Definir funções"
+  },
+  "workspace": {
+    "placeholder": "Selecione um espaço de trabalho",
+    "requiredMessage": "O espaço de trabalho é obrigatório"
+  },
+  "assignment": {
+    "label": "Método de atribuição",
+    "append": "Acrescentar",
+    "replace": "Substituir"
+  },
+  "source": {
+    "label": "Origem do usuário",
+    "placeholder": "Selecione uma origem de usuário",
+    "requiredMessage": "A origem do usuário é obrigatória",
+    "local": "Usuário do sistema",
+    "localFile": "Arquivo local"
+  },
+  "import": {
+    "title": "Importar usuários",
+    "onlyNewHint": "Somente novos usuários serão importados",
+    "downloadTemplate": "Baixar modelo",
+    "formatMessage": "Somente arquivos xlsx podem ser enviados",
+    "successMessage": "{count} usuário importado com sucesso | {count} usuários importados com sucesso",
+    "skippedMessage": "{count} usuário ignorado | {count} usuários ignorados",
+    "conflictMessage": "Conflito de {type}"
+  },
+  "delete": {
+    "title": "Excluir usuário: {name}?",
+    "batchTitle": "Excluir o {count} usuário selecionado? | Excluir os {count} usuários selecionados?",
+    "description": "A exclusão deste usuário não excluirá os recursos que ele criou (agentes, bases de conhecimento e modelos). Prossiga com cuidado."
+  }
+}

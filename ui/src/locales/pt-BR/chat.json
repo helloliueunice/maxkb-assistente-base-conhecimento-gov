@@ -1,0 +1,144 @@
+{
+  "newChat": "Nova conversa",
+  "defaultConversationTitle": "Nova conversa",
+  "defaultAssistantName": "Assistente de IA",
+  "conversationTitle": "Título da conversa",
+  "roles": {
+    "user": "Usuário",
+    "assistant": "Assistente"
+  },
+  "actions": {
+    "expandSidebar": "Expandir barra lateral",
+    "collapseSidebar": "Recolher barra lateral",
+    "expandSettings": "Expandir configurações",
+    "collapseSettings": "Recolher configurações",
+    "moreSettings": "Mais configurações",
+    "maximize": "Maximizar",
+    "restore": "Restaurar",
+    "closeDebug": "Fechar depuração"
+  },
+  "history": {
+    "label": "Histórico de conversas",
+    "empty": "Ainda não há histórico",
+    "noMatches": "Nenhuma conversa correspondente",
+    "viewMore": "Ver mais",
+    "clearTitle": "Limpar todo o histórico de conversas?",
+    "clearDescription": "Isto não pode ser desfeito."
+  },
+  "delete": {
+    "title": "Excluir conversa: {name}?",
+    "description": "Isto não pode ser desfeito."
+  },
+  "message": {
+    "inputPlaceholder": "Digite uma mensagem...",
+    "missingApiParameters": "É necessário um valor para cada parâmetro de URL: {fields}",
+    "replying": "Respondendo...",
+    "replacedByOtherPage": "A geração continua em outra página",
+    "replyingOnOtherPage": "Respondendo em outra página...",
+    "continueViewing": "Continuar visualizando",
+    "executingNode": "Executando {name}...",
+    "thinking": "Pensando",
+    "thinkingCompleted": "Raciocínio concluído",
+    "toolsCalled": "{count} ferramenta chamada | {count} ferramentas chamadas",
+    "failedToolCount": "{count} com falha",
+    "showMiddleTools": "Mostrar mais {count} ferramenta | Mostrar mais {count} ferramentas",
+    "hideMiddleTools": "Ocultar {count} ferramenta | Ocultar {count} ferramentas",
+    "fileStatusOnly": "Somente o status do arquivo foi alterado; o conteúdo do código não mudou.",
+    "lineCount": "{count} linha | {count} linhas",
+    "viewImage": "Visualizar imagem",
+    "viewImageCount": "Visualizar {count} imagem | Visualizar {count} imagens",
+    "formSubmitted": "Enviado",
+    "legacyFormSubmitUnsupported": "Formulários legados ainda não permitem envio",
+    "errorOccurred": "Ocorreu um erro",
+    "noConversationRecords": "Nenhum registro de conversa"
+  },
+  "upload": {
+    "dropHint": "Arraste arquivos para a caixa de entrada para enviar",
+    "limits": "Envie até {count} arquivo, com limite de {size}MB por arquivo | Envie até {count} arquivos, com limite de {size}MB por arquivo",
+    "formatsHint": "Tipos de arquivo: {formats}",
+    "countLimitMessage": "Envie até {count} arquivo por vez | Envie até {count} arquivos por vez",
+    "unsupportedTypeMessage": "Este tipo de arquivo não pode ser enviado",
+    "sizeLimitMessage": "Cada arquivo não deve exceder {size}MB"
+  },
+  "urlUpload": {
+    "label": "Endereço URL",
+    "placeholder": "Insira os endereços de URL, um por linha",
+    "invalidAddressMessage": "Insira endereços de URL HTTP ou HTTPS válidos",
+    "invalidResponseMessage": "Endereço de URL inválido",
+    "typeMismatchMessage": "O tipo de arquivo não corresponde ao tipo selecionado",
+    "readFailedMessage": "Falha ao ler o arquivo da URL",
+    "localUpload": "Envio local"
+  },
+  "voice": {
+    "recordingUnavailableMessage": "Não é possível gravar áudio: {reason}",
+    "recordingFailedMessage": "Falha na gravação: {reason}",
+    "transcribing": "Transcrevendo...",
+    "emptyTranscriptMessage": "Nenhuma fala reconhecida",
+    "readContent": "Ler em voz alta",
+    "pauseReading": "Pausar leitura",
+    "resumeReading": "Continuar a leitura",
+    "synthesisFailedMessage": "Falha na síntese de voz",
+    "playbackFailedMessage": "Falha na reprodução do áudio"
+  },
+  "feedback": {
+    "positive": "Curtir",
+    "cancelPositive": "Remover curtida",
+    "negative": "Não gostei",
+    "cancelNegative": "Remover não curtida",
+    "positiveTitle": "Do que você gostou?",
+    "negativeTitle": "Conte-nos por que você ficou insatisfeito",
+    "reasons": {
+      "accurate": "Conteúdo preciso",
+      "complete": "Conteúdo completo",
+      "inaccurate": "Conteúdo impreciso",
+      "incomplete": "Conteúdo incompleto"
+    },
+    "placeholder": "Conte-nos mais sobre sua experiência",
+    "cancelledMessage": "Feedback cancelado",
+    "thanksMessage": "Agradecemos o seu feedback"
+  },
+  "knowledgeSource": {
+    "label": "Fontes de conhecimento",
+    "empty": "Nenhuma fonte de conhecimento",
+    "documentMissingMessage": "O documento original não existe",
+    "noDownloadPermissionMessage": "Sem permissão para download",
+    "loading": "Carregando PDF...",
+    "loadFailedMessage": "Falha ao carregar o PDF",
+    "renderFailedMessage": "Falha na renderização do PDF"
+  },
+  "filePreview": {
+    "loading": "Carregando arquivo...",
+    "loadFailedMessage": "Falha ao carregar o arquivo",
+    "truncatedMessage": "Somente as primeiras {rows} linhas e {columns} colunas são exibidas. Faça o download do arquivo para ver todo o conteúdo."
+  },
+  "share": {
+    "label": "Compartilhar",
+    "history": "Histórico de compartilhamento",
+    "historyEmpty": "Ainda não há conversas compartilhadas",
+    "noMatches": "Nenhuma conversa compartilhada correspondente",
+    "title": "Conversa compartilhada",
+    "copy": "Copiar link",
+    "copiedMessage": "Link de compartilhamento copiado",
+    "loadFailedMessage": "Falha ao carregar o conteúdo compartilhado",
+    "empty": "Nenhuma conversa para compartilhar"
+  },
+  "export": {
+    "fileName": "Histórico de conversas",
+    "attachment": "Anexo",
+    "image": "Exportar imagem",
+    "previewTitle": "Exportar pré-visualização",
+    "previewFailedMessage": "Falha ao exportar a pré-visualização. Aguarde o carregamento do conteúdo e tente novamente",
+    "failedMessage": "Falha na exportação. Tente novamente mais tarde"
+  },
+  "improve": {
+    "title": "Corrigir conteúdo",
+    "markTitle": "Visualizar anotações",
+    "relatedQuestion": {
+      "label": "Pergunta relacionada",
+      "placeholder": "Insira uma pergunta relacionada",
+      "requiredMessage": "A pergunta relacionada é obrigatória",
+      "lengthMessage": "A pergunta relacionada não deve exceder {max} caracteres"
+    },
+    "titlePlaceholder": "Defina um título para este conteúdo para facilitar o gerenciamento e a visualização"
+  }
+}

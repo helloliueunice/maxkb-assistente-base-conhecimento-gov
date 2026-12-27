@@ -1,0 +1,63 @@
+{
+  "sync": {
+    "title": "Sincronizar base de conhecimento",
+    "label": "Sincronizar",
+    "method": "Método de sincronização",
+    "incremental": {
+      "label": "Sincronização incremental",
+      "description": "Ignorar documentos inalterados, atualizar documentos alterados e remover documentos que não existem mais na origem."
+    },
+    "replace": {
+      "label": "Substituir documentos correspondentes",
+      "description": "Buscar novamente os documentos da fonte e substituir os documentos correspondentes. Manter os documentos existentes sem correspondência."
+    },
+    "complete": {
+      "label": "Sincronização completa",
+      "description": "Buscar e reconstruir todos os documentos desta fonte. Manter os documentos de outras fontes."
+    },
+    "incrementalWarning": "A sincronização incremental atualiza os parágrafos dos documentos alterados e ignora os documentos sem alterações.",
+    "rebuildWarning": "A sincronização exclui os dados existentes antes de buscar dados atualizados. Prossiga com cuidado.",
+    "taskSubmitted": "Tarefa de sincronização enviada"
+  },
+  "scheduledSync": {
+    "title": "Sincronização agendada",
+    "settings": "Configurações de sincronização",
+    "enabled": {
+      "label": "Ativar sincronização agendada",
+      "description": "(Sincronizar automaticamente os documentos deste conhecimento no agendamento configurado)"
+    },
+    "period": {
+      "label": "Agenda de sincronização",
+      "placeholder": "Selecione um agendamento de sincronização",
+      "requiredMessage": "A agenda de sincronização é obrigatória"
+    },
+    "time": {
+      "requiredMessage": "O horário de sincronização é obrigatório"
+    },
+    "date": {
+      "requiredMessage": "A data de sincronização é obrigatória"
+    },
+    "interval": {
+      "minHoursMessage": "O intervalo de sincronização deve ser de pelo menos {count} hora. | O intervalo de sincronização deve ser de pelo menos {count} horas.",
+      "minMinutesMessage": "O intervalo de sincronização deve ser de pelo menos {count} minuto. | O intervalo de sincronização deve ser de pelo menos {count} minutos."
+    }
+  },
+  "syncLog": {
+    "title": "Registros de sincronização",
+    "time": "Horário de sincronização",
+    "content": "Detalhes da sincronização",
+    "status": {
+      "label": "Situação da sincronização",
+      "running": "Sincronizando",
+      "synced": "Sincronizado",
+      "skipped": "Ignorado",
+      "deleted": "Excluído"
+    },
+    "messages": {
+      "running": "Sincronização em andamento",
+      "taskInProgress": "Ignorado porque outra tarefa de sincronização está em execução ou na fila.",
+      "syncDisabled": "Ignorado porque a sincronização agendada está desativada.",
+      "skipped": "Esta sincronização foi ignorada."
+    }
+  }
+}

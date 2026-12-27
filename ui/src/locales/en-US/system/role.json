@@ -1,0 +1,30 @@
+{
+  "title": "Role management",
+  "createTitle": "Create role",
+  "renameTitle": "Rename role",
+  "internalLabel": "System",
+  "name": {
+    "label": "Role name",
+    "placeholder": "Enter a role name",
+    "requiredMessage": "Role name is required"
+  },
+  "inheritedRole": {
+    "label": "Inherited role",
+    "requiredMessage": "Inherited role is required"
+  },
+  "types": {
+    "admin": "System administrator",
+    "workspaceAdmin": "Workspace administrator",
+    "user": "Standard user"
+  },
+  "permission": {
+    "title": "Permission configuration",
+    "category": "Category",
+    "module": "Module",
+    "target": "Target"
+  },
+  "delete": {
+    "title": "Delete role: {name}?",
+    "description": "All members will be removed from this role after deletion. Proceed with caution."
+  }
+}

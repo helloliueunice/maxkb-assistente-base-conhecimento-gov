@@ -1,0 +1,51 @@
+{
+  "retrieval": {
+    "parameters": "Retrieval parameters",
+    "mode": "Retrieval mode",
+    "embedding": {
+      "label": "Vector search",
+      "description": "Vector search retrieves results based on vector similarity and is suitable for large volumes of knowledge."
+    },
+    "keywords": {
+      "label": "Full-text search",
+      "description": "Full-text search retrieves results based on text similarity and is suitable for small volumes of knowledge."
+    },
+    "blend": {
+      "label": "Hybrid search",
+      "description": "Hybrid search retrieves results based on both vector and text similarity and is suitable for medium volumes of knowledge."
+    },
+    "similarity": {
+      "label": "Similarity higher than",
+      "description": "The higher the similarity, the stronger the relevance."
+    },
+    "topNumber": "Top segments",
+    "maxReferenceCharacters": "Maximum referenced characters",
+    "imageVector": "Image vector",
+    "textVector": "Text vector"
+  },
+  "hitTest": {
+    "title": "Retrieval testing",
+    "description": "Retrieve knowledge that matches users' questions to improve answer quality.",
+    "query": {
+      "title": "This query",
+      "placeholder": "Enter test content",
+      "imageDropHint": "Drag images into the input box to upload them"
+    },
+    "results": {
+      "title": "Query results",
+      "initialEmpty": "Retrieved knowledge will appear here",
+      "empty": "No relevant knowledge retrieved. Adjust the retrieval parameters."
+    },
+    "test": "Test"
+  },
+  "externalRetrieval": {
+    "title": "External retrieval service",
+    "description": "Third-party services can search this knowledge via API / MCP.",
+    "apiService": {
+      "label": "API service",
+      "description": "When enabled, this knowledge base can be searched via API or MCP using a chat user's API Key."
+    },
+    "apiExample": "API request example",
+    "loadFailed": "Failed to load the external retrieval service"
+  }
+}

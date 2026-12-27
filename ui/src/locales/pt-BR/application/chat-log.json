@@ -1,0 +1,34 @@
+{
+  "chatLog": {
+    "title": "Registros de conversa",
+    "labels": {
+      "abstract": "Resumo",
+      "chatCount": "Número de conversas",
+      "annotations": "Anotações",
+      "user": "Usuário",
+      "lastChatTime": "Horário da última conversa"
+    },
+    "feedback": {
+      "label": "Feedback do usuário",
+      "positive": "Curtir",
+      "negative": "Não gostei"
+    },
+    "source": {
+      "online": "Aplicativo web",
+      "apiCall": "Chamada de API",
+      "wechatPublicAccount": "Conta oficial do WeChat",
+      "enterpriseWechatRobot": "Bot do WeCom",
+      "trigger": "Gatilho"
+    },
+    "cleanStrategy": {
+      "title": "Política de limpeza",
+      "recordsPrefix": "Excluir conversas anteriores a",
+      "recordsSuffix": "dia | dias",
+      "attachmentsPrefix": "Excluir anexos de conversas anteriores a",
+      "attachmentsSuffix": "dia | dias"
+    },
+    "addKnowledge": {
+      "title": "Adicionar ao conhecimento"
+    }
+  }
+}

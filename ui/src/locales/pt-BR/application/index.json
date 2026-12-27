@@ -1,0 +1,86 @@
+{
+  "title": "Agentes",
+  "categories": {
+    "all": "Todos os agentes",
+    "shared": "Agentes compartilhados"
+  },
+  "simple": {
+    "label": "Agente simples",
+    "shortLabel": "SIMPLES",
+    "createTitle": "Criar agente simples",
+    "description": "Crie rapidamente um agente com recursos básicos usando as configurações do formulário."
+  },
+  "advanced": {
+    "label": "Agente avançado",
+    "shortLabel": "FLUXO DE TRABALHO",
+    "createTitle": "Criar agente avançado",
+    "description": "Criar agentes ricos em recursos com lógica complexa usando um editor de baixo código com arrastar e soltar."
+  },
+  "fields": {
+    "name": {
+      "placeholder": "Insira um nome de agente",
+      "requiredMessage": "O nome do agente é obrigatório"
+    },
+    "description": {
+      "placeholder": "Descreva os casos de uso e a finalidade do agente, por exemplo, um assistente XXX que responde a perguntas sobre o uso do produto XXX"
+    }
+  },
+  "template": {
+    "label": "Modelo",
+    "blank": "Começar do zero",
+    "assistant": {
+      "label": "Assistente de perguntas e respostas da base de conhecimento",
+      "description": "Responder às perguntas do usuário usando informações recuperadas do conhecimento.",
+      "emptyReply": "Desculpe, nenhum conteúdo relevante foi encontrado na base de conhecimento. Forneça mais detalhes.",
+      "workflowDescription": "Recuperar conteúdo de conhecimento relevante com base na pergunta do usuário como material de referência para o modelo de IA",
+      "userPrompt": "Informações conhecidas:\n{knowledgeReference}\nPergunta:\n{questionReference}"
+    }
+  },
+  "copy": {
+    "title": "Copiar agente"
+  },
+  "status": {
+    "unpublished": "Não publicado",
+    "published": "Publicado",
+    "onPortal": "Listado"
+  },
+  "publishTime": "Horário da publicação",
+  "actions": {
+    "chat": "Conversa"
+  },
+  "portal": {
+    "up": "Adicionar ao portal",
+    "upButton": "Adicionar",
+    "category": "Categoria",
+    "editCategory": "Editar categorias do portal",
+    "batchEditSuccess": "Categorias do portal salvas para {count} agentes | Categorias do portal salvas para {count} agente | Categorias do portal salvas para {count} agentes",
+    "batchEditResult": "Categorias do portal salvas para {successCount} agentes; falhas: {failedCount} | Categorias do portal salvas para {successCount} agente; falhas: {failedCount} | Categorias do portal salvas para {successCount} agentes; falhas: {failedCount}",
+    "batchUpSuccess": "Adicionados {count} agentes ao portal | Adicionado {count} agente ao portal | Adicionados {count} agentes ao portal",
+    "batchUpResult": "Adicionados {successCount} agentes ao portal; agentes com falha: {failedCount} | Adicionado {successCount} agente ao portal; agentes com falha: {failedCount} | Adicionados {successCount} agentes ao portal; agentes com falha: {failedCount}",
+    "down": "Remover do portal",
+    "downConfirmTitle": "Retirar o agente da lista: {name}?",
+    "downConfirmContent": "Este agente será removido do portal e todas as categorias associadas serão limpas.",
+    "downButton": "Remover",
+    "batchDownConfirmTitle": "Remover os {count} agentes selecionados do portal? | Remover o {count} agente selecionado do portal? | Remover os {count} agentes selecionados do portal?",
+    "batchDownSuccess": "{count} agentes removidos do portal | {count} agente removido do portal | {count} agentes removidos do portal",
+    "batchDownResult": "{successCount} agentes removidos do portal; agentes com falha: {failedCount} | {successCount} agente removido do portal; agentes com falha: {failedCount} | {successCount} agentes removidos do portal; agentes com falha: {failedCount}",
+    "upSuccess": "Adicionado ao portal com sucesso",
+    "downSuccess": "Removido do portal com sucesso"
+  },
+  "export": {
+    "skills": "Exportar como Skills",
+    "agent": "Exportar agente",
+    "baseUrl": {
+      "label": "Insira a URL de acesso",
+      "description": "Insira a URL que o agente usa para acessar o MaxKB, por exemplo http://192.168.1.10:8080",
+      "invalidMessage": "Insira uma URL que comece com http:// ou https://"
+    }
+  },
+  "delete": {
+    "title": "Excluir agente: {name}?",
+    "batchTitle": "Excluir o {count} agente selecionado? | Excluir os {count} agentes selecionados?"
+  },
+  "messages": {
+    "missingWorkspace": "O agente não possui informações do espaço de trabalho"
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "settings": {
+    "model": "Configurações do modelo",
+    "advanced": "Configurações avançadas",
+    "unsavedMessage": "As configurações têm alterações não salvas. Salve-as para aplicá-las durante a depuração."
+  },
+  "prompt": {
+    "systemPlaceholder": "Prompt do sistema. Você pode referenciar estas variáveis do sistema: {data} contém os segmentos recuperados da base de conhecimento; {question} é a pergunta do usuário; {memory} contém a memória do usuário após a ativação da memória de longo prazo.",
+    "userPlaceholder": "Prompt do usuário. Você pode referenciar estas variáveis do sistema: {data} contém segmentos recuperados do conhecimento; {question} é a pergunta do usuário.",
+    "userDefaultValue": "Informações conhecidas: {data}\nPergunta do usuário: {question}\nRequisitos da resposta:\n- Responda à pergunta do usuário em português",
+    "references": "Com referências de conhecimento",
+    "noReferences": "Sem referências de conhecimento"
+  },
+  "knowledgeSetting": {
+    "empty": "O conhecimento relacionado aparece aqui",
+    "noReferences": {
+      "label": "Quando nenhum segmento de conhecimento for referenciado",
+      "askAI": "Continuar perguntando à IA",
+      "designatedAnswer": "Resposta especificada",
+      "defaultValue": "Olá, sou o assistente XXX. Meu conhecimento abrange apenas o produto XXX. Reformule sua pergunta.",
+      "requiredMessage": "A resposta é obrigatória"
+    },
+    "problemOptimization": {
+      "label": "Otimização da pergunta",
+      "defaultValue": "O texto em () é a pergunta do usuário. Use o contexto da conversa para inferir a pergunta pretendida pelo usuário ({question}). Produza uma pergunta completa envolvida nas etiquetas {dataTags}."
+    }
+  },
+  "skills": {
+    "label": "Habilidades",
+    "outputExecution": "Mostrar processo de execução"
+  },
+  "prologue": {
+    "label": "Mensagem de abertura",
+    "defaultValue": "Olá, sou o assistente XXX. Você pode me fazer perguntas sobre o uso do XXX.\n- Quais são os principais recursos do XXX?\n- Como o XXX é cobrado?\n- Preciso falar com um atendente humano"
+  },
+  "longTermMemory": {
+    "label": "Memória de longo prazo",
+    "title": "Configurações de memória de longo prazo",
+    "description": "Quando ativado, as novas conversas passam a ser registradas a partir desse momento e são resumidas periodicamente na memória. Use a variável {memory} no prompt do sistema para acessá-la. Desativar esta opção apaga a memória de longo prazo dos usuários de conversa. Reativá-la volta a coletar conversas a partir desse momento.",
+    "model": {
+      "placeholder": "Selecione um modelo de memória de longo prazo",
+      "requiredMessage": "O modelo de memória de longo prazo é obrigatório"
+    },
+    "trigger": {
+      "label": "Método do gatilho",
+      "requiredMessage": "O método do gatilho é obrigatório",
+      "rounds": "Gatilho por rodadas",
+      "roundsDescription": "Após N rodadas, resumir automaticamente essas N rodadas de conversa para gerar memória.",
+      "scheduled": "Gatilho agendado",
+      "scheduledDescription": "No horário agendado, resumir automaticamente todas as conversas do período para gerar memória."
+    },
+    "rounds": {
+      "label": "Intervalo do gatilho",
+      "invalidMessage": "Insira um número inteiro de rodadas entre 5 e 100"
+    },
+    "period": {
+      "label": "Agenda do gatilho",
+      "placeholder": "Selecione um agendamento do gatilho",
+      "requiredMessage": "O agendamento do gatilho é obrigatório"
+    }
+  },
+  "fileUpload": {
+    "label": "Envio de arquivo",
+    "title": "Configurações de envio de arquivo",
+    "description": "Quando ativado, um botão de envio de arquivos aparece na página de conversa.",
+    "method": {
+      "label": "Método de envio",
+      "local": "Envio local",
+      "url": "Envio por URL",
+      "requiredMessage": "É necessário pelo menos um método de envio"
+    },
+    "maxFiles": "Número máximo de arquivos por envio",
+    "fileSize": "Tamanho máximo por arquivo",
+    "allowedTypes": "Tipos de arquivo permitidos"
+  },
+  "speechInput": {
+    "label": "Entrada por voz",
+    "autoSend": "Envio automático",
+    "model": {
+      "placeholder": "Selecione um modelo de conversão de fala em texto",
+      "requiredMessage": "O modelo de fala para texto é obrigatório"
+    }
+  },
+  "speechPlayback": {
+    "label": "Reprodução de voz",
+    "autoPlay": "Reprodução automática",
+    "browser": "Reprodução no navegador (gratuita)",
+    "model": {
+      "placeholder": "Selecione um modelo de conversão de texto em fala",
+      "requiredMessage": "O modelo de texto para fala é obrigatório"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "chatLog": {
+    "title": "Chat logs",
+    "labels": {
+      "abstract": "Summary",
+      "chatCount": "Chat count",
+      "annotations": "Annotations",
+      "user": "User",
+      "lastChatTime": "Last chat time"
+    },
+    "feedback": {
+      "label": "User feedback",
+      "positive": "Like",
+      "negative": "Dislike"
+    },
+    "source": {
+      "online": "Web app",
+      "apiCall": "API call",
+      "wechatPublicAccount": "WeChat Official Account",
+      "enterpriseWechatRobot": "WeCom bot",
+      "trigger": "Trigger"
+    },
+    "cleanStrategy": {
+      "title": "Cleanup policy",
+      "recordsPrefix": "Delete chats older than",
+      "recordsSuffix": "day | days",
+      "attachmentsPrefix": "Delete attachments from chats older than",
+      "attachmentsSuffix": "day | days"
+    },
+    "addKnowledge": {
+      "title": "Add to knowledge"
+    }
+  }
+}

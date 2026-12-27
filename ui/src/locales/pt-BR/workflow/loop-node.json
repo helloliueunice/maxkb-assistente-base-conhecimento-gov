@@ -1,0 +1,46 @@
+{
+  "loop": {
+    "label": "Loop",
+    "description": "Repetir tarefas com a quantidade e a lógica configuradas",
+    "type": {
+      "label": "Tipo de loop",
+      "requiredMessage": "O tipo de loop é obrigatório",
+      "array": "Laço de matriz",
+      "number": "Loop por contagem",
+      "infinite": "Loop infinito"
+    },
+    "array": "Array do loop",
+    "number": "Iterações",
+    "settings": "Configurações do loop",
+    "details": "Detalhes do loop",
+    "validation": {
+      "breakRequired": "O loop deve conter um nó Break"
+    }
+  },
+  "loopStart": {
+    "label": "Início do loop",
+    "index": "Índice",
+    "item": "Item do loop",
+    "currentItem": "Item do loop",
+    "currentIndex": "Índice do loop",
+    "copyParameter": "Copiar parâmetro",
+    "variables": {
+      "label": "Variáveis do loop",
+      "reservedMessage": "Este parâmetro é reservado pelo mecanismo de loop",
+      "invalidMessage": "Os parâmetros podem conter apenas letras inglesas, números e sublinhados"
+    }
+  },
+  "loopBody": {
+    "label": "Corpo do loop"
+  },
+  "loopContinue": {
+    "label": "Continuar",
+    "description": "Encerrar a iteração atual e continuar com a próxima",
+    "isContinue": "Continuar o loop"
+  },
+  "loopBreak": {
+    "label": "Interromper",
+    "description": "Interromper o loop e sair do corpo",
+    "isBreak": "Sair do loop"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "tags": {
+    "title": "标签管理",
+    "label": "标签",
+    "untagged": "无标签",
+    "settings": "标签设置",
+    "key": {
+      "label": "标签",
+      "placeholder": "请输入标签",
+      "selectPlaceholder": "请选择标签",
+      "requiredMessage": "请输入标签",
+      "selectRequiredMessage": "请选择标签"
+    },
+    "value": {
+      "label": "标签值",
+      "placeholder": "请输入标签值",
+      "selectPlaceholder": "请选择标签值",
+      "requiredMessage": "请输入标签值",
+      "selectRequiredMessage": "请选择标签值",
+      "unavailableMessage": "标签值已不可用，请重新选择"
+    },
+    "actions": {
+      "add": "添加标签",
+      "create": "创建标签",
+      "createValue": "创建标签值",
+      "addValue": "添加标签值",
+      "edit": "编辑标签",
+      "editValue": "编辑标签值"
+    },
+    "documents": {
+      "title": "关联文档",
+      "related": "已关联文档",
+      "unrelated": "未关联文档"
+    },
+    "images": {
+      "title": "关联图片",
+      "related": "已关联图片",
+      "unrelated": "未关联图片"
+    },
+    "import": {
+      "title": "导入标签",
+      "downloadTemplate": "下载模板",
+      "unsupportedFormatMessage": "仅支持上传 XLS、XLSX 格式的文件"
+    },
+    "delete": {
+      "title": "是否删除标签：{name}？",
+      "batchTitle": "是否删除选中的{count}个标签？",
+      "description": "删除后，使用该标签的资源将会删除该标签，请谨慎操作！"
+    },
+    "messages": {
+      "duplicateTag": "标签已存在"
+    }
+  }
+}

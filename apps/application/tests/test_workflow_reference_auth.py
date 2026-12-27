@@ -1,0 +1,250 @@
+import pickle
+from unittest.mock import patch
+from uuid import uuid4
+
+from django.core.files.uploadedfile import SimpleUploadedFile
+from django.test import SimpleTestCase, TestCase
+
+from application.models import Application, ApplicationFolder
+from application.serializers.application import (
+    ApplicationOperateSerializer,
+    ApplicationSerializer,
+    ApplicationSerializerModel,
+    MKInstance,
+    validate_application_bindings,
+)
+from common.auth.struct.auth import Auth
+from common.database_model_manage.database_model_manage import DatabaseModelManage
+from common.exception.app_exception import AppApiException
+from system_manage.models.resource_mapping import ResourceMapping
+from tools.models import Tool, ToolFolder, ToolScope, ToolType, ToolWorkflow
+from users.models import User
+
+
+class ApplicationBindingTests(SimpleTestCase):
+    @patch("application.serializers.application.get_authorized_application_ids", return_value=[])
+    def test_nested_application_node_checks_single_reference(self, authorized):
+        node = {"type": "application-node", "properties": {"node_data": {"application_id": "child"}}}
+        loop = {"type": "loop-node", "properties": {"node_data": {"loop_body": {"nodes": [node]}}}}
+        with self.assertRaises(AppApiException):
+            validate_application_bindings("author", "workspace", {"work_flow": {"nodes": [loop]}})
+        authorized.assert_called_once_with("author", "workspace", ["child"])
+
+
+class ApplicationImportBindingTests(TestCase):
+    def setUp(self):
+        self.folder = ApplicationFolder.objects.create(id="import", name="Apps", workspace_id="target")
+        user = User.objects.create(username="import-test")
+        self.serializer = ApplicationSerializer(
+            data={"user_id": str(user.id), "workspace_id": self.folder.workspace_id}
+        )
+        self.enterContext(patch("application.serializers.application.UserResourcePermissionSerializer.auth_resource"))
+
+    def import_workflow(self, nodes, edges):
+        parent = Application(name="Parent", type="WORK_FLOW", work_flow={"nodes": nodes, "edges": edges})
+        package = MKInstance(ApplicationSerializerModel(parent).data, [], "v2", [])
+        upload = SimpleUploadedFile("application.mk", pickle.dumps(package))
+        return self.serializer.import_({"file": upload, "folder_id": self.folder.pk}, False)
+
+    def test_import_keeps_child_nodes_as_unavailable_placeholders(self):
+        def child(node_id):
+            return {
+                "id": node_id,
+                "type": "application-node",
+                "properties": {
+                    "stepName": "Child",
+                    "status": 200,
+                    "node_data": {
+                        "application_id": str(uuid4()),
+                        "question_reference_address": ["start-node", "question"],
+                    },
+                },
+            }
+
+        nested = {"nodes": [child("nested")], "edges": []}
+        loop = {"id": "loop", "type": "loop-node", "properties": {"node_data": {"loop_body": nested}}}
+        edges = [{"sourceNodeId": "direct", "targetNodeId": "loop"}]
+        result = self.import_workflow([child("direct"), loop], edges)
+
+        imported = Application.objects.get(workspace_id=self.folder.workspace_id)
+        self.assertEqual(result["work_flow"], imported.work_flow)
+        self.assertEqual(imported.work_flow["edges"], edges)
+        direct, loop = imported.work_flow["nodes"]
+        nested = loop["properties"]["node_data"]["loop_body"]["nodes"][0]
+        for node, node_id in ((direct, "direct"), (nested, "nested")):
+            self.assertEqual(node["id"], node_id)
+            self.assertEqual(node["type"], "application-node")
+            properties = node["properties"]
+            self.assertEqual(properties["stepName"], "Child")
+            self.assertEqual(properties["status"], 500)
+            self.assertFalse(properties["node_data"].get("application_id"))
+            self.assertEqual(properties["node_data"]["question_reference_address"], ["start-node", "question"])
+
+    def test_import_still_checks_ai_chat_application_bindings(self):
+        agent = {"type": "ai-chat-node", "properties": {"node_data": {"application_ids": [str(uuid4())]}}}
+        with self.assertRaises(AppApiException) as caught:
+            self.import_workflow([agent], [])
+        self.assertEqual(caught.exception.code, 403)
+        self.assertFalse(Application.objects.filter(workspace_id=self.folder.workspace_id).exists())
+
+
+class ApplicationWorkflowToolBindingTests(TestCase):
+    def setUp(self):
+        user = User.objects.create(username="workflow-editor")
+        folder = ApplicationFolder.objects.create(id="team", name="Apps", workspace_id="team")
+        self.app = Application.objects.create(name="Agent", type="WORK_FLOW", workspace_id="team", folder=folder)
+        self.tool_folder = ToolFolder.objects.create(id="team", name="Tools", workspace_id="team")
+        self.operate = ApplicationOperateSerializer(
+            data={"application_id": str(self.app.id), "user_id": str(user.id), "workspace_id": "team"}
+        )
+        self.auth = self.enterContext(
+            patch("common.utils.workflow_reference.get_auth", return_value=Auth({"WORKSPACE_MANAGE:w:team"}, {}))
+        )
+        self.enterContext(patch.object(self.operate, "list_knowledge", return_value=[]))
+        self.enterContext(patch("application.serializers.application.schedule_extract_long_term_memory.delay"))
+
+    def tool_id(self, tool_type, *, shared=False):
+        tool = Tool.objects.create(
+            name=tool_type,
+            tool_type=tool_type,
+            folder=self.tool_folder,
+            workspace_id="None" if shared else "team",
+            scope=ToolScope.SHARED if shared else ToolScope.WORKSPACE,
+        )
+        return str(tool.id)
+
+    @staticmethod
+    def graph(**data):
+        agent = {"id": "agent", "type": "ai-chat-node", "properties": {"node_data": data}}
+        return {"nodes": [agent], "edges": []}
+
+    def test_open_and_resave_v2_draft_with_missing_mcp_and_skills(self):
+        tool = self.tool_id(ToolType.CUSTOM)
+        mcp = self.tool_id(ToolType.MCP)
+        skill = self.tool_id(ToolType.SKILL)
+        shared = self.tool_id(ToolType.SKILL, shared=True)
+        revoked = self.tool_id(ToolType.SKILL, shared=True)
+        self.enterContext(
+            patch.dict(DatabaseModelManage.model_dict, {"get_authorized_tool": lambda qs, ws: qs.filter(id=shared)})
+        )
+        original = self.graph(
+            mcp_tool_ids=[str(uuid4()), mcp], skill_tool_ids=[shared, revoked, str(uuid4()), skill], tool_ids=[tool]
+        )
+        Application.objects.filter(pk=self.app.pk).update(work_flow=original)
+
+        draft = self.operate.one()["work_flow"]
+        self.app.refresh_from_db()
+        self.assertEqual(self.app.work_flow, original)
+        self.operate.edit({"work_flow": draft})
+
+        self.app.refresh_from_db()
+        self.assertEqual(
+            self.app.work_flow, self.graph(mcp_tool_ids=[mcp], skill_tool_ids=[shared, skill], tool_ids=[tool])
+        )
+        mappings = ResourceMapping.objects.filter(source_id=self.app.pk, target_type="TOOL")
+        self.assertCountEqual(mappings.values_list("target_id", flat=True), [tool, mcp, skill, shared])
+
+    def test_nested_legacy_mcp_id_does_not_block_saving_custom_servers(self):
+        self.enterContext(patch.dict(DatabaseModelManage.model_dict, {"get_authorized_tool": None}))
+        skill = self.tool_id(ToolType.SKILL)
+        servers = '{"custom": {}}'
+        body = self.graph(
+            mcp_tool_id=str(uuid4()), mcp_source="custom", mcp_servers=servers, skill_tool_ids=["", skill, None]
+        )
+        loop = {"id": "loop", "type": "loop-node", "properties": {"node_data": {"loop_body": body}}}
+        Application.objects.filter(pk=self.app.pk).update(work_flow={"nodes": [loop]})
+
+        self.operate.edit({"work_flow": self.operate.one()["work_flow"]})
+
+        self.app.refresh_from_db()
+        saved = self.app.work_flow["nodes"][0]["properties"]["node_data"]["loop_body"]
+        self.assertEqual(saved, self.graph(mcp_source="custom", mcp_servers=servers, skill_tool_ids=[skill]))
+
+    def test_new_unauthorized_mcp_and_skill_bindings_are_rejected(self):
+        for field in ("mcp_tool_ids", "skill_tool_ids"):
+            with self.subTest(field=field), self.assertRaises(AppApiException) as error:
+                self.operate.edit({"work_flow": self.graph(**{field: [str(uuid4())]})})
+            self.assertEqual(error.exception.code, 403)
+        self.app.refresh_from_db()
+        self.assertEqual(self.app.work_flow, {})
+
+    def test_workspace_tools_remain_in_draft_when_editor_lacks_personal_access(self):
+        original = self.graph(mcp_tool_ids=[self.tool_id(ToolType.MCP)], skill_tool_ids=[self.tool_id(ToolType.SKILL)])
+        Application.objects.filter(pk=self.app.pk).update(work_flow=original)
+        self.auth.return_value = Auth({"USER:w:team"}, {})
+
+        draft = self.operate.one()["work_flow"]
+        self.assertEqual(draft, original)
+        with self.assertRaises(AppApiException) as error:
+            self.operate.edit({"work_flow": draft})
+        self.assertEqual(error.exception.code, 403)
+        self.app.refresh_from_db()
+        self.assertEqual(self.app.work_flow, original)
+
+
+class ToolBindingTests(SimpleTestCase):
+    @patch("common.utils.workflow_reference.get_authorized_tool_ids", return_value=["shared"])
+    def test_batch_requires_every_reference(self, authorized):
+        from common.utils.workflow_reference import require_workflow_tools
+
+        with self.assertRaises(AppApiException):
+            require_workflow_tools(["shared", "restricted"], "actor", "workspace")
+        authorized.assert_called_once_with("actor", "workspace", ["shared", "restricted"])
+
+
+class McpBindingTests(SimpleTestCase):
+    @patch(
+        "application.workflow.nodes.ai_chat_node.tools.mcp.require_workflow_tools",
+        side_effect=AppApiException(403, "denied"),
+    )
+    def test_resolving_mcp_config_requires_the_workflow_actor(self, authorize):
+        from application.workflow.nodes.ai_chat_node.tools.mcp import get_referenced_mcp_tools
+
+        with self.assertRaises(AppApiException):
+            get_referenced_mcp_tools(["tool"], {"workflow_user_id": "actor", "workspace_id": "team"})
+        authorize.assert_called_once_with(["tool"], "actor", "team")
+
+
+class DatasourceAuthorizationTests(SimpleTestCase):
+    @patch("knowledge.serializers.knowledge_workflow.get_node_class")
+    @patch("knowledge.serializers.knowledge_workflow.Knowledge.objects.filter")
+    def test_only_the_builtin_form_method_is_dispatched(self, knowledge, get_node):
+        from knowledge.serializers.knowledge_workflow import KnowledgeWorkflowSerializer
+
+        knowledge.return_value.values_list.return_value.first.return_value = "team"
+        identifier = "00000000-0000-0000-0000-000000000001"
+        data = {
+            "knowledge_id": identifier,
+            "user_id": identifier,
+            "type": "local",
+            "id": "data-source-local-node",
+            "params": {},
+        }
+        with self.assertRaises(AppApiException):
+            KnowledgeWorkflowSerializer.Datasource(data={**data, "function_name": "other"}).action()
+        get_node.assert_not_called()
+        KnowledgeWorkflowSerializer.Datasource(data={**data, "function_name": "get_form_list"}).action()
+        get_node.return_value.get_form_list.assert_called_once_with()
+
+
+class WorkflowExportScopeTests(TestCase):
+    def test_export_checks_each_workspace_before_loading_nested_contents(self):
+        from common.utils.workflow_reference import get_exportable_tools
+
+        user = User.objects.create(username="export-test", role="ADMIN")
+        folder, _ = ToolFolder.objects.get_or_create(id="default", defaults={"name": "default"})
+        local = Tool.objects.create(name="local", folder=folder, workspace_id="alpha", tool_type=ToolType.WORKFLOW)
+        shared = Tool.objects.create(name="shared", folder=folder, workspace_id="None", scope=ToolScope.SHARED)
+        foreign = Tool.objects.create(name="foreign", folder=folder, workspace_id="bravo")
+        with patch("common.utils.workflow_reference.get_auth", return_value=Auth({"ADMIN"}, {})):
+            result = get_exportable_tools({"tool_ids": [str(local.id), str(shared.id)]}, "alpha", user.id)
+            self.assertEqual([item.id for item in result], [local.id])
+            ToolWorkflow.objects.create(
+                tool=local,
+                workspace_id="alpha",
+                work_flow={
+                    "nodes": [{"type": "tool-lib-node", "properties": {"node_data": {"tool_lib_id": str(foreign.id)}}}]
+                },
+            )
+            with self.assertRaises(AppApiException):
+                get_exportable_tools({"tool_ids": [str(local.id)]}, "alpha", user.id)

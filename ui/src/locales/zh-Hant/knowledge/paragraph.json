@@ -1,0 +1,26 @@
+{
+  "paragraph": {
+    "detailTitle": "分段詳情",
+    "relatedQuestions": {
+      "label": "關聯問題",
+      "requiredMessage": "請輸入關聯問題",
+      "lengthMessage": "問題不超過 {max} 字符"
+    },
+    "actions": {
+      "add": "添加分段",
+      "insertAbove": "上方插入分段",
+      "movePosition": "移動位置"
+    },
+    "position": {
+      "top": "置於頂部",
+      "up": "上移",
+      "down": "下移",
+      "bottom": "置於底部"
+    },
+    "delete": {
+      "title": "是否刪除分段：{name}？",
+      "batchTitle": "是否刪除選中的{count}個分段？"
+    },
+    "empty": "暫無分段"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "title": "Grupo de usuários",
+  "createTitle": "Criar grupo de usuários",
+  "renameTitle": "Renomear grupo de usuários",
+  "placeholder": "Selecione um grupo de usuários",
+  "requiredMessage": "O grupo de usuários é obrigatório",
+  "name": {
+    "label": "Nome do grupo de usuários",
+    "placeholder": "Insira um nome de grupo de usuários",
+    "requiredMessage": "O nome do grupo de usuários é obrigatório"
+  },
+  "memberCount": "Número de membros",
+  "set": "Definir grupos de usuários",
+  "delete": {
+    "title": "Excluir grupo de usuários: {name}?",
+    "description": "A exclusão deste grupo remove seus membros do grupo e revoga as permissões de recurso herdadas por meio dele. Prossiga com cuidado.",
+    "chatDescription": "A exclusão deste grupo remove seus membros do grupo. Prossiga com cuidado.",
+    "removeDescription": "A remoção de membros revoga as permissões de recursos herdadas por meio deste grupo de usuários. Prossiga com cautela."
+  }
+}

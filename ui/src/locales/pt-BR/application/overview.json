@@ -1,0 +1,51 @@
+{
+  "overview": {
+    "webAccess": "Acesso web",
+    "backendApi": "Acesso à API do servidor",
+    "link": "Link",
+    "resetTitle": "Gerar novamente o link de acesso público?",
+    "resetDescription": "O link antigo se tornará inválido, e os scripts incorporados em sites de terceiros também precisarão ser atualizados. Prossiga com cautela!",
+    "refreshSuccess": "Atualizado com sucesso",
+    "embed": {
+      "title": "Incorporar",
+      "fullscreen": "Modo tela cheia",
+      "floating": "Modo flutuante",
+      "mobile": "Modo móvel",
+      "copyHint": "Copie o código abaixo para incorporar"
+    },
+    "accessRestriction": {
+      "title": "Limites de acesso",
+      "questionLimit": "Limite de perguntas por cliente",
+      "perDay": "vezes/dia",
+      "authentication": "Autenticação",
+      "authenticationHint": "Quando ativado, apenas usuários de conversa autorizados podem entrar neste agente.",
+      "whitelist": "Lista de permissões de incorporação",
+      "whitelistPlaceholder": "Insira as origens permitidas para incorporação, uma por linha, por exemplo:"
+    },
+    "display": {
+      "title": "Configurações de exibição",
+      "themeColor": "Cor de tema personalizada",
+      "headerFontColor": "Cor da fonte do título do cabeçalho",
+      "background": "Plano de fundo da conversa",
+      "aiAvatar": "Avatar da resposta da IA",
+      "userAvatar": "Avatar do usuário que pergunta",
+      "floatingIcon": "Ícone de entrada flutuante",
+      "show": "Mostrar",
+      "imageHint": "Tamanho recomendado: {dimensions}. Compatível com JPG, PNG, GIF, até {size} MB",
+      "backgroundHint": "Compatível com JPG, PNG e GIF, até {size} MB",
+      "iconPosition": "Posição padrão do ícone",
+      "draggable": "Posição arrastável",
+      "left": "E",
+      "right": "R",
+      "top": "S",
+      "bottom": "B",
+      "showSource": "Mostrar fontes de conhecimento",
+      "showExecution": "Mostrar detalhes da execução",
+      "showHistory": "Mostrar histórico",
+      "allowShare": "Permitir o compartilhamento de registros de conversa",
+      "disclaimer": "Aviso legal",
+      "disclaimerPlaceholder": "Insira um aviso de isenção de responsabilidade",
+      "defaultDisclaimer": "「O conteúdo acima foi gerado por IA e serve apenas como referência」"
+    }
+  }
+}

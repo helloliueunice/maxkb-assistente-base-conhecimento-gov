@@ -1,0 +1,44 @@
+{
+  "chatUserTitle": "对话用户授权",
+  "byGroup": "按用户组",
+  "byUser": "按用户",
+  "autoAuthorization": "自动授权",
+  "authorized": "已授权",
+  "authorize": "授权",
+  "resource": {
+    "title": "资源授权",
+    "permissionTitle": "资源权限配置",
+    "scope": {
+      "label": "生效资源",
+      "current": "仅当前资源",
+      "includeChildren": "包含所有子资源"
+    }
+  },
+  "permission": {
+    "label": "权限",
+    "operationLabel": "操作权限",
+    "configure": "配置权限",
+    "notAuthorized": {
+      "label": "不授权"
+    },
+    "view": {
+      "label": "查看",
+      "description": "仅能查看和使用该资源"
+    },
+    "manage": {
+      "label": "管理",
+      "description": "可对该资源进行删改操作"
+    },
+    "role": {
+      "label": "按用户角色",
+      "description": "根据用户角色中的权限授权用户对该资源的操作权限"
+    }
+  },
+  "workspace": {
+    "title": "授权工作空间",
+    "description": "被授权的工作空间，可使用当前资源",
+    "select": "选择工作空间",
+    "whiteList": "白名单",
+    "blackList": "黑名单"
+  }
+}

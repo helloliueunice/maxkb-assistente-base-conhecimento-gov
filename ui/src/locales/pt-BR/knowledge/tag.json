@@ -1,0 +1,54 @@
+{
+  "tags": {
+    "title": "Gerenciamento de etiquetas",
+    "label": "Etiquetas",
+    "untagged": "Nenhuma etiqueta",
+    "settings": "Configurações de etiquetas",
+    "key": {
+      "label": "Nome da etiqueta",
+      "placeholder": "Insira um nome de tag",
+      "selectPlaceholder": "Selecione uma tag",
+      "requiredMessage": "O nome da etiqueta é obrigatório",
+      "selectRequiredMessage": "A etiqueta é obrigatória"
+    },
+    "value": {
+      "label": "Valor da etiqueta",
+      "placeholder": "Insira um valor de tag",
+      "selectPlaceholder": "Selecione um valor de tag",
+      "requiredMessage": "O valor da etiqueta é obrigatório",
+      "selectRequiredMessage": "O valor da etiqueta é obrigatório",
+      "unavailableMessage": "Este valor de etiqueta não está mais disponível. Selecione outro valor."
+    },
+    "actions": {
+      "add": "Adicionar etiquetas",
+      "create": "Criar etiqueta",
+      "createValue": "Criar valor da etiqueta",
+      "addValue": "Adicionar valor da etiqueta",
+      "edit": "Editar tag",
+      "editValue": "Editar valor da tag"
+    },
+    "documents": {
+      "title": "Relacionar documentos",
+      "related": "Documentos relacionados",
+      "unrelated": "Documentos não associados"
+    },
+    "images": {
+      "title": "Imagens relacionadas",
+      "related": "Imagens relacionadas",
+      "unrelated": "Imagens não associadas"
+    },
+    "import": {
+      "title": "Importar tags",
+      "downloadTemplate": "Baixar modelo",
+      "unsupportedFormatMessage": "Somente arquivos XLS e XLSX são compatíveis."
+    },
+    "delete": {
+      "title": "Excluir etiqueta: {name}?",
+      "batchTitle": "Excluir a {count} etiqueta selecionada? | Excluir as {count} etiquetas selecionadas?",
+      "description": "A exclusão de uma etiqueta também a remove dos recursos que a utilizam. Prossiga com cuidado."
+    },
+    "messages": {
+      "duplicateTag": "Este nome e valor de etiqueta já estão na lista."
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "title": "Visão geral",
+  "resources": {
+    "title": "Recursos",
+    "llm": "LLM",
+    "embedding": "Embedding"
+  },
+  "quickCreate": {
+    "title": "Criação rápida",
+    "applicationTitle": "Criar agente",
+    "applicationDescription": "Criar manualmente, gerar com IA ou importar",
+    "knowledgeTitle": "Criar base de conhecimento",
+    "knowledgeDescription": "Criar a partir de documentos locais, sites e outras fontes",
+    "toolDescription": "Criar ou conectar scripts, fluxos de trabalho, MCP e outras ferramentas",
+    "modelDescription": "Configure LLMs, modelos de Embedding e muito mais"
+  },
+  "monitoring": {
+    "title": "Monitoramento",
+    "activeUsers": "Usuários ativos",
+    "newUsers": "Novos usuários",
+    "conversations": "Conversas",
+    "totalTokens": "Total de Tokens",
+    "satisfaction": "Satisfação do usuário",
+    "approval": "Concordar",
+    "disapproval": "Discordo"
+  },
+  "ranking": {
+    "title": "Classificações",
+    "detailTitle": "Detalhes da classificação",
+    "agentTokens": "Uso de Token · Principais agentes",
+    "agentConversations": "Conversas · Principais agentes",
+    "userTokens": "Uso de Token · Principais usuários",
+    "conversationCount": "Conversas: {count}",
+    "averageTokens": "Média de {count} Tokens",
+    "averageRounds": "Média de {count} rodada/usuário | Média de {count} rodadas/usuário",
+    "rank": "Posição",
+    "user": "Usuário",
+    "applicationName": "Nome do agente",
+    "tokenUsage": "Uso de Token",
+    "percentage": "Compartilhar",
+    "roundsPerUser": "Rodadas por usuário",
+    "tokensPerRound": "Média de Tokens/rodada",
+    "userConversations": "Conversas · Principais usuários",
+    "tokensPerChat": "Média de Tokens/conversa"
+  }
+}

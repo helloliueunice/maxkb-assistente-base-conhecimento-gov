@@ -1,0 +1,81 @@
+{
+  "baseSettings": {
+    "title": "Basic settings",
+    "type": {
+      "label": "Knowledge type"
+    },
+    "otherSettings": "Other settings",
+    "authentication": {
+      "description": "When enabled, only authorized chat users can search this knowledge."
+    },
+    "fileCountLimit": {
+      "label": "Maximum files per upload"
+    },
+    "fileSizeLimit": {
+      "label": "Maximum size per uploaded document",
+      "description": "Set this limit according to your server capacity to avoid service crashes."
+    },
+    "embeddingModel": {
+      "changeConfirm": "Changing the embedding model requires regenerating embeddings for this knowledge. Continue saving?"
+    }
+  },
+  "documentStrategy": {
+    "title": "Processing",
+    "syncHint": "New URLs found during knowledge sync are processed using this strategy. Changes take effect on the next sync.",
+    "splitRules": "Segment splitting",
+    "smart": {
+      "label": "Smart splitting (recommended)",
+      "description": "Use smart splitting if you are unsure which rules to choose."
+    },
+    "advanced": {
+      "label": "Advanced splitting",
+      "description": "Choose delimiters, segment length, and cleanup rules to suit the document format."
+    },
+    "delimiter": {
+      "label": "Segment delimiters",
+      "placeholder": "Select segment delimiters",
+      "description": "The document is split recursively using the delimiters in the order you select. Segments longer than the configured length are truncated."
+    },
+    "splitPatterns": {
+      "space": "Space",
+      "semicolon": "Semicolon",
+      "comma": "Comma",
+      "period": "Period",
+      "lineBreak": "Line break",
+      "blankLine": "Blank line"
+    },
+    "paragraphLength": "Segment length",
+    "childChunkLength": {
+      "label": "Sub-chunk length",
+      "description": "Vector search uses these smaller chunks. When a chunk matches, the full segment is shown."
+    },
+    "autoClean": {
+      "label": "Automatic cleanup",
+      "description": "(Remove redundant symbols, spaces, blank lines, and tabs)"
+    },
+    "imageProcessing": "Image processing",
+    "visualEnhancement": {
+      "label": "Visual enhancement",
+      "description": "Send images in the document to the selected model or tool and save its output as the image description."
+    },
+    "enhancementMethod": {
+      "label": "Enhancement method",
+      "model": "Use a model",
+      "tool": "Use a tool"
+    },
+    "visionModel": {
+      "placeholder": "Select a vision",
+      "requiredMessage": "Vision is required"
+    },
+    "enhancementTool": {
+      "label": "Enhancement tool",
+      "placeholder": "Select an enhancement tool",
+      "requiredMessage": "Enhancement tool is required"
+    },
+    "indexEnhancement": "Index enhancement",
+    "titleAsQuestion": {
+      "label": "Index segment titles as questions",
+      "description": "Automatically add each segment title as a related question."
+    }
+  }
+}

@@ -1,0 +1,77 @@
+name: PT-BR CI
+
+on:
+  push:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  frontend:
+    name: Frontend type-check
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ui
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: ui/package.json
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Type-check
+        run: npm run type-check
+
+  backend:
+    name: Backend locale and lint checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install gettext and Ruff
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gettext
+          python -m pip install ruff==0.15.22 polib==1.2.0
+      - name: Compile translation catalogs
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import polib
+          root = Path("apps/locales")
+          for po in root.glob("*/LC_MESSAGES/django.po"):
+              catalog = polib.pofile(str(po))
+              catalog.save_as_mofile(str(po.with_suffix(".mo")))
+              print(f"compiled {po}")
+          PY
+      - name: Check pt-BR catalog coverage
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import polib
+          en = polib.pofile("apps/locales/en_US/LC_MESSAGES/django.po")
+          pt = polib.pofile("apps/locales/pt_BR/LC_MESSAGES/django.po")
+          missing = []
+          empty = []
+          for entry in en:
+              if not entry.msgid:
+                  continue
+              translated = pt.find(entry.msgid)
+              if translated is None:
+                  missing.append(entry.msgid)
+              elif not (translated.msgstr or "").strip():
+                  empty.append(entry.msgid)
+          if missing or empty:
+              raise SystemExit(f"pt_BR catalog incomplete: missing={len(missing)} empty={len(empty)}")
+          print(f"pt_BR catalog entries: {len(pt)}")
+          PY
+      - name: Ruff check changed Python sources
+        run: ruff check apps/maxkb/conf.py apps/common/locale/config_helper.py apps/common/utils/split_model.py apps/models_provider/impl/local_model_provider/local_model_provider.py apps/application/models/application.py apps/chat/serializers/chat_authentication.py apps/knowledge/serializers/tag_import.py apps/knowledge/serializers/document.py apps/users/serializers/user.py

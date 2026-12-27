@@ -1,0 +1,35 @@
+{
+  "licenseMissingOrExpired": "Nenhuma licença foi enviada, ou a licença expirou.",
+  "upgrade": "Atualizar",
+  "returnWorkspace": "Ir para o espaço de trabalho",
+  "project": "URL do projeto",
+  "userManual": "Manual do usuário",
+  "forum": "Suporte no fórum",
+  "about": {
+    "title": "Sobre",
+    "editions": {
+      "professional": "Edição profissional",
+      "enterprise": "Edição empresarial",
+      "community": "Edição comunitária"
+    },
+    "fields": {
+      "corporation": "Autorizado",
+      "expiresAt": "Horário de expiração",
+      "edition": "Edição",
+      "version": "Versão",
+      "serialNo": "Nº de série"
+    },
+    "expiration": {
+      "expired": "Expirado",
+      "soon": "Expira em breve",
+      "minutes": "Expira em {count} minuto | Expira em {count} minutos",
+      "hours": "Expira em {count} hora | Expira em {count} horas",
+      "days": "Expira em {count} dia | Expira em {count} dias"
+    },
+    "updateLicense": "Atualizar licença",
+    "copyright": "Todos os direitos reservados",
+    "company": "FIT2CLOUD"
+  },
+  "slogan": "Uma plataforma empresarial de agentes poderosa e fácil de usar",
+  "collapseNavigation": "Recolher navegação"
+}

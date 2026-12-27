@@ -1,0 +1,135 @@
+{
+  "title": "知识库",
+  "list": "知识库列表",
+  "menu": {
+    "library": "资料库",
+    "retrieval": "检索优化",
+    "integration": "授权与集成"
+  },
+  "categories": {
+    "all": "全部知识库",
+    "shared": "共享知识库"
+  },
+  "help": {
+    "embeddingModelHint": "所选知识库必须使用相同的 Embedding 模型"
+  },
+  "base": {
+    "label": "通用知识库",
+    "createTitle": "创建通用知识库",
+    "description": "通过上传文件或手动录入构建知识库"
+  },
+  "web": {
+    "label": "Web 知识库",
+    "createTitle": "创建 Web 知识库",
+    "description": "通过网站链接构建知识库"
+  },
+  "lark": {
+    "label": "飞书知识库",
+    "createTitle": "创建飞书知识库",
+    "description": "通过飞书文档构建知识库"
+  },
+  "workflow": {
+    "label": "工作流知识库",
+    "createTitle": "创建工作流知识库",
+    "description": "通过自定义工作流方式构建知识库",
+    "publishDataSourceRequiredMessage": "发布知识库工作流前，请至少添加一个数据源节点。",
+    "documentImportUnavailableMessage": "当前知识库的工作流未发布，无法导入文档，请先发布工作流。",
+    "transform": {
+      "title": "转换为工作流知识库",
+      "description": "您现在可以将现有知识库转换为工作流知识库 ——这是一种更开放、更灵活的知识库，通过拖拽节点的方式自主编排从不同数据源到知识库写入的全流程，满足企业个性化知识管理需求。可以使用我们工具中的数据源和工具。",
+      "futureDocumentsHint": "新的处理方式将应用到后续导入的所有文档。",
+      "irreversibleMessage": "注意：转换后不可撤回。",
+      "confirmMessage": "转换后无法回退，请谨慎操作。",
+      "action": "转换",
+      "successMessage": "转换成功"
+    },
+    "template": {
+      "processingSettings": "文档处理设置",
+      "webSplit": "Web智能分段",
+      "smartSplit": "智能分段",
+      "qaSource": "QA问答对",
+      "qaSplit": "QA问答对分段",
+      "documentSegments": "文档分段列表",
+      "aggregateSegments": "聚合文档分段列表",
+      "webSource": "Web站点"
+    }
+  },
+  "fields": {
+    "name": {
+      "placeholder": "请输入知识库名称",
+      "requiredMessage": "请输入知识库名称"
+    },
+    "description": {
+      "placeholder": "请输入知识库描述",
+      "requiredMessage": "请输入知识库描述"
+    },
+    "embeddingModel": {
+      "placeholder": "请选择向量模型",
+      "requiredMessage": "请选择向量模型"
+    },
+    "targetKnowledge": {
+      "label": "目标知识库",
+      "placeholder": "请选择目标知识库",
+      "requiredMessage": "请选择目标知识库"
+    },
+    "webRootUrl": {
+      "label": "Web 根地址",
+      "placeholder": "请输入 Web 根地址",
+      "requiredMessage": "请输入 Web 根地址"
+    },
+    "selector": {
+      "label": "选择器",
+      "placeholder": "默认为 body，可输入 .classname/#idname/tagname"
+    }
+  },
+  "stats": {
+    "documents": "文档",
+    "paragraphs": "分段",
+    "characters": "字符",
+    "images": "图片",
+    "retrievalCount": "召回次数",
+    "lastRetrievedAt": "最后一次召回时间"
+  },
+  "actions": {
+    "migrate": "迁移",
+    "migrateTo": "迁移至",
+    "generateEmbeddings": "向量化",
+    "buildKeywordIndex": "分词索引",
+    "cancelEmbeddings": "取消向量化",
+    "cancelKeywordIndex": "取消分词索引"
+  },
+  "paragraphScope": {
+    "label": "选择分段",
+    "unsuccessful": "仅执行未成功部分",
+    "all": "全部分段"
+  },
+  "generateQuestions": {
+    "title": "生成问题",
+    "cancel": "取消生成问题",
+    "prompt": {
+      "label": "提示词",
+      "description": "提示词中的 {data} 是分段内容占位符，执行时会替换为分段内容并发送给 AI 模型；\nAI 模型根据分段内容生成相关问题，请将生成的问题放至{questionTags}标签中，系统会自动关联标签中的问题；\n生成效果依赖于所选模型和提示词，用户可自行调整至最佳效果。",
+      "requiredMessage": "请输入提示词",
+      "defaultValue": "内容：{data}\n\n请总结上面的内容，并根据内容总结生成 5 个问题。\n回答要求：\n- 请只输出问题；\n- 请将每个问题放置{questionTags}标签中。"
+    }
+  },
+  "import": {
+    "embeddingNotice": "导入创建知识库成功，文档数据未向量化，请先设置知识库的向量模型，并对文档进行向量化操作"
+  },
+  "export": {
+    "title": "导出知识库",
+    "documentsExcel": "导出文档 Excel",
+    "documentsZip": "导出文档 ZIP",
+    "imagesZip": "导出图片 ZIP",
+    "includeSourceFiles": "同时导出源文件",
+    "sourceFilesDescription": "勾选后将原始文件一并打包至 ZIP，导入时可自动恢复文件关联；不勾选，则仅导出文本内容。"
+  },
+  "delete": {
+    "title": "是否删除知识库：{name}？",
+    "batchTitle": "是否删除选中的{count}个知识库？"
+  },
+  "messages": {
+    "missingWorkspace": "知识库缺少所属工作空间信息",
+    "migrateSuccess": "迁移成功"
+  }
+}

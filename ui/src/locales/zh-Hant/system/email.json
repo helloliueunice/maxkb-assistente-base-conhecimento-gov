@@ -1,0 +1,24 @@
+{
+  "title": "郵箱設置",
+  "account": {
+    "label": "SMTP 賬戶",
+    "placeholder": "請輸入 SMTP 賬戶",
+    "requiredMessage": "請輸入 SMTP 賬戶"
+  },
+  "senderEmail": {
+    "label": "發件人郵箱",
+    "placeholder": "請輸入發件人郵箱",
+    "requiredMessage": "請輸入發件人郵箱"
+  },
+  "password": {
+    "placeholder": "請輸入發件人密碼"
+  },
+  "ssl": {
+    "label": "啓用 SSL",
+    "description": "如果 SMTP 端口是 465，通常需要啓用 SSL"
+  },
+  "tls": {
+    "label": "啓用 TLS",
+    "description": "如果 SMTP 端口是 587，通常需要啓用 TLS"
+  }
+}

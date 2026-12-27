@@ -1,0 +1,51 @@
+{
+  "retrieval": {
+    "parameters": "Parâmetros de recuperação",
+    "mode": "Modo de recuperação",
+    "embedding": {
+      "label": "Pesquisa vetorial",
+      "description": "A pesquisa vetorial recupera resultados com base na similaridade vetorial e é adequada para grandes volumes de conhecimento."
+    },
+    "keywords": {
+      "label": "Pesquisa de texto completo",
+      "description": "A pesquisa de texto completo recupera resultados com base na similaridade textual e é adequada para pequenos volumes de conhecimento."
+    },
+    "blend": {
+      "label": "Pesquisa híbrida",
+      "description": "A pesquisa híbrida recupera resultados com base na similaridade vetorial e textual e é adequada para volumes médios de conhecimento."
+    },
+    "similarity": {
+      "label": "Similaridade superior a",
+      "description": "Quanto maior a similaridade, maior a relevância."
+    },
+    "topNumber": "Segmentos principais",
+    "maxReferenceCharacters": "Máximo de caracteres referenciados",
+    "imageVector": "Vetor de imagem",
+    "textVector": "Vetor de texto"
+  },
+  "hitTest": {
+    "title": "Teste de recuperação",
+    "description": "Recupere o conhecimento que corresponde às perguntas dos usuários para melhorar a qualidade das respostas.",
+    "query": {
+      "title": "Esta consulta",
+      "placeholder": "Insira o conteúdo de teste",
+      "imageDropHint": "Arraste imagens para a caixa de entrada para enviá-las"
+    },
+    "results": {
+      "title": "Resultados da consulta",
+      "initialEmpty": "O conhecimento recuperado aparecerá aqui",
+      "empty": "Nenhum conhecimento relevante foi recuperado. Ajuste os parâmetros de recuperação."
+    },
+    "test": "Testar"
+  },
+  "externalRetrieval": {
+    "title": "Serviço de recuperação externo",
+    "description": "Serviços de terceiros podem pesquisar esta base de conhecimento via API / MCP.",
+    "apiService": {
+      "label": "Serviço de API",
+      "description": "Quando ativado, esta base de conhecimento pode ser pesquisada via API ou MCP usando a API Key de um usuário de conversa."
+    },
+    "apiExample": "Exemplo de solicitação da API",
+    "loadFailed": "Falha ao carregar o serviço de recuperação externo"
+  }
+}

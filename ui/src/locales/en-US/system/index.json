@@ -1,0 +1,21 @@
+{
+  "title": "System management",
+  "menu": {
+    "identity": "Identity and access",
+    "resourceManagement": "Resource management",
+    "sharedResources": "Shared resources",
+    "chatManagement": "Chat management",
+    "chatUserGroup": "Chat user groups",
+    "chatUserAuthentication": "Chat user authentication",
+    "settings": "System settings",
+    "userAuthentication": "User authentication"
+  },
+  "member": {
+    "label": "Members",
+    "placeholder": "Select members",
+    "requiredMessage": "At least one member is required",
+    "add": "Add members",
+    "removeTitle": "Remove member: {name}?",
+    "batchRemoveTitle": "Remove the {count} selected member? | Remove the {count} selected members?"
+  }
+}

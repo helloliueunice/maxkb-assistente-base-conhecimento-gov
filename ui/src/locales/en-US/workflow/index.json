@@ -1,0 +1,90 @@
+{
+  "title": "Workflow",
+  "userInput": {
+    "title": "User input",
+    "currentForm": "Current form",
+    "exposedFields": {
+      "label": "Exposed parameters",
+      "description": "Only model, knowledge, switch, date, tree select, single-select, and multi-select controls are supported"
+    },
+    "menuTitle": {
+      "label": "Menu title for other parameters"
+    },
+    "invalidParameterMessage": "Parameters only support letters, numbers, and underscores"
+  },
+  "parameters": {
+    "duplicateMessage": "Parameter already exists",
+    "invalidMessage": "Only letters, numbers, and underscores are allowed"
+  },
+  "variable": {
+    "label": "Variable",
+    "placeholder": "Enter a variable",
+    "selectPlaceholder": "Select a variable",
+    "requiredMessage": "Variable is required",
+    "selectRequiredMessage": "Variable is required",
+    "duplicateMessage": "Variable already exists",
+    "invalidMessage": "Variables may contain letters, numbers, and underscores",
+    "add": "Add variable",
+    "edit": "Edit variable",
+    "input": {
+      "label": "Input variable",
+      "requiredMessage": "Input variable is required"
+    }
+  },
+  "globalVariables": {
+    "title": "Global variables"
+  },
+  "conversationVariables": {
+    "title": "Conversation variables"
+  },
+  "referenceVariable": {
+    "placeholder": "Select a variable reference",
+    "requiredMessage": "Variable reference is required",
+    "invalidMessage": "Invalid variable reference",
+    "missingMessage": "The referenced variable does not exist"
+  },
+  "inputContent": {
+    "label": "Input content",
+    "placeholder": "Select input content",
+    "requiredMessage": "Input content is required"
+  },
+  "document": {
+    "label": "Document",
+    "list": "Document list",
+    "placeholder": "Select a document",
+    "requiredMessage": "Document is required",
+    "paragraphPreviewHint": "Only the first {count} segments of each document are shown",
+    "characterPreviewHint": "Preview is limited to {count} characters per document"
+  },
+  "searchQuestion": {
+    "label": "Search question",
+    "placeholder": "Select a search question",
+    "requiredMessage": "Search question is required"
+  },
+  "searchScope": {
+    "label": "Retrieval scope",
+    "placeholder": "Select knowledge to relate"
+  },
+  "showInSources": "Show results in knowledge sources",
+  "audioFile": {
+    "label": "Audio files"
+  },
+  "history": {
+    "label": "Chat history"
+  },
+  "thinking": {
+    "label": "Show reasoning",
+    "description": "Set the reasoning tags returned by the model. Content between these tags will be treated as reasoning.",
+    "process": "Reasoning process",
+    "start": "Start",
+    "end": "End"
+  },
+  "answer": {
+    "label": "Response content",
+    "aiLabel": "AI response content"
+  },
+  "returnContent": {
+    "label": "Return content",
+    "description": "When disabled, this node's content is not shown to the user. Enable it to show the node's output."
+  }
+}

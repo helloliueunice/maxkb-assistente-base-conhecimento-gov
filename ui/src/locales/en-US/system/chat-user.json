@@ -1,0 +1,30 @@
+{
+  "title": "Chat users",
+  "requiredMessage": "Chat user is required",
+  "source": {
+    "local": "Created locally"
+  },
+  "import": {
+    "description": "Sync chat users from configured user sources. Users with an existing username or name will not be imported again."
+  },
+  "quota": {
+    "title": "Quota settings",
+    "saveSuccess": "Quota settings saved successfully",
+    "usage": "Tokens used/total",
+    "expiresAt": "Tokens expiry time",
+    "unlimited": "Unlimited",
+    "method": {
+      "label": "Quota mode",
+      "unlimited": "Unlimited",
+      "periodic": "Limit by period"
+    },
+    "period": {
+      "label": "Period",
+      "requiredMessage": "Period is required"
+    },
+    "tokenLimit": {
+      "label": "Token limit (K)",
+      "requiredMessage": "Token limit is required"
+    }
+  }
+}

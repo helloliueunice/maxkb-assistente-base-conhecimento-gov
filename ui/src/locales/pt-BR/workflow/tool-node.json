@@ -1,0 +1,36 @@
+{
+  "toolStart": {
+    "outputLabel": "Saída de parâmetros"
+  },
+  "mcp": {
+    "label": "Chamada MCP",
+    "description": "Chamar ferramentas em servidores MCP",
+    "serverConfig": {
+      "label": "Configuração do servidor MCP",
+      "requiredMessage": "A configuração do servidor MCP é obrigatória"
+    },
+    "reference": {
+      "requiredMessage": "A ferramenta MCP referenciada é obrigatória"
+    },
+    "tools": {
+      "loadSuccess": "Ferramentas obtidas com sucesso",
+      "loadFailed": "Falha ao recuperar as ferramentas. Verifique a configuração do servidor MCP."
+    },
+    "parameters": {
+      "label": "Parâmetros da ferramenta"
+    },
+    "variables": {
+      "title": "Definir variáveis"
+    }
+  },
+  "customTool": {
+    "label": "Ferramenta personalizada",
+    "description": "Processar dados com scripts personalizados"
+  },
+  "tool": {
+    "label": "Nó de ferramenta"
+  },
+  "toolWorkflow": {
+    "label": "Ferramenta de fluxo de trabalho"
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "types": {
+    "textInput": "Entrada de texto",
+    "textareaInput": "Campo de texto multilinha",
+    "jsonInput": "Entrada JSON",
+    "passwordInput": "Campo de senha",
+    "singleSelect": "Seleção única",
+    "multiSelect": "Seleção múltipla",
+    "radioCard": "Cartões de opção",
+    "radioRow": "Cartões de opção única em linha",
+    "multiRow": "Cartões de seleção múltipla em linha",
+    "slider": "Controle deslizante",
+    "switchInput": "Interruptor",
+    "datePicker": "Data",
+    "uploadInput": "Envio de arquivo",
+    "model": "Modelo",
+    "knowledge": "Base de conhecimento",
+    "treeSelect": "Seleção em árvore"
+  },
+  "tabs": {
+    "visibility": "Configurações de visibilidade",
+    "label": "Aba"
+  },
+  "fields": {
+    "parameter": {
+      "label": "Parâmetro",
+      "placeholder": "Insira um parâmetro",
+      "selectPlaceholder": "Selecione um parâmetro",
+      "requiredMessage": "O parâmetro é obrigatório",
+      "selectRequiredMessage": "O parâmetro é obrigatório"
+    },
+    "displayName": {
+      "label": "Nome",
+      "placeholder": "Insira um nome",
+      "requiredMessage": "O nome de exibição é obrigatório"
+    },
+    "tooltip": {
+      "label": "Descrição do parâmetro",
+      "placeholder": "Insira uma descrição do parâmetro"
+    },
+    "required": {
+      "label": "Obrigatório",
+      "columnLabel": "Obrigatório"
+    },
+    "inputType": {
+      "label": "Tipo",
+      "placeholder": "Selecione um tipo",
+      "requiredMessage": "O tipo é obrigatório"
+    },
+    "defaultValue": {
+      "label": "Padrão",
+      "placeholder": "Insira um valor padrão",
+      "requiredMessage": "O valor padrão é obrigatório",
+      "selectRequiredMessage": "O valor padrão é obrigatório",
+      "datePlaceholder": "Selecione uma data"
+    },
+    "optionLabel": {
+      "label": "Rótulo",
+      "placeholder": "Insira um rótulo",
+      "requiredMessage": "O rótulo é obrigatório",
+      "treePlaceholder": "Insira um rótulo de opção"
+    },
+    "optionValue": {
+      "label": "Valor da opção",
+      "placeholder": "Insira um valor de opção",
+      "requiredMessage": "O valor da opção é obrigatório"
+    },
+    "minLength": {
+      "requiredMessage": "O comprimento mínimo é obrigatório"
+    },
+    "maxLength": {
+      "requiredMessage": "O comprimento máximo é obrigatório"
+    },
+    "min": {
+      "requiredMessage": "O valor mínimo é obrigatório"
+    },
+    "max": {
+      "requiredMessage": "O valor máximo é obrigatório"
+    },
+    "step": {
+      "label": "Incremento",
+      "requiredMessage": "O valor do incremento é obrigatório",
+      "invalidMessage": "O incremento não pode ser zero"
+    },
+    "dateType": {
+      "label": "Tipo de data",
+      "placeholder": "Selecione um tipo de data"
+    },
+    "format": {
+      "label": "Formato",
+      "placeholder": "Selecione um formato"
+    },
+    "reference": {
+      "selectRequiredMessage": "A referência de variável é obrigatória",
+      "invalidMessage": "Formato de referência de variável inválido",
+      "notFoundMessage": "Referência de variável não encontrada"
+    },
+    "model": {
+      "requiredMessage": "O modelo é obrigatório"
+    },
+    "knowledge": {
+      "requiredMessage": "A base de conhecimento é obrigatória",
+      "placeholder": "Selecionar base de conhecimento"
+    },
+    "availableKnowledge": {
+      "requiredMessage": "O conhecimento disponível é obrigatório",
+      "label": "Conhecimento disponível",
+      "placeholder": "Selecionar bases de conhecimento disponíveis"
+    },
+    "variable": {
+      "requiredMessage": "A variável é obrigatória",
+      "placeholder": "Selecione uma variável"
+    },
+    "comparisonValue": {
+      "placeholder": "Insira um valor de comparação",
+      "selectPlaceholder": "Selecione um valor de comparação",
+      "requiredMessage": "O valor de comparação é obrigatório",
+      "selectRequiredMessage": "O valor de comparação é obrigatório"
+    },
+    "fileTypes": {
+      "requiredMessage": "A seleção do tipo de arquivo é obrigatória",
+      "label": "Tipos de arquivo"
+    },
+    "options": {
+      "requiredMessage": "É necessária pelo menos uma opção",
+      "label": "Opções"
+    },
+    "defaultKnowledge": {
+      "label": "Base de conhecimento padrão"
+    },
+    "availableModels": {
+      "label": "Modelos disponíveis"
+    },
+    "defaultModel": {
+      "label": "Modelo padrão"
+    },
+    "fileCount": {
+      "label": "Número máximo de arquivos por envio"
+    },
+    "fileSize": {
+      "label": "Tamanho máximo por arquivo (MB)"
+    },
+    "assignment": {
+      "label": "Método de atribuição"
+    },
+    "showInput": {
+      "label": "Mostrar campo de entrada"
+    }
+  },
+  "options": {
+    "showDefault": "Mostrar padrão",
+    "unselected": "Não selecionado",
+    "multiple": "Permitir várias seleções",
+    "year": "Ano",
+    "month": "Mês",
+    "date": "Data",
+    "datetime": "Data e hora",
+    "all": "todos",
+    "any": "qualquer"
+  },
+  "labels": {
+    "textLength": "Comprimento do texto",
+    "range": "Intervalo de valores",
+    "allDocuments": "Todos os documentos"
+  },
+  "messages": {
+    "completeOption": "É necessária pelo menos uma entrada completa",
+    "parentNotFound": "Nó pai não encontrado",
+    "emptyOption": "É necessário um par completo de rótulo e valor da opção"
+  },
+  "tree": {
+    "addRoot": "Adicionar opção raiz",
+    "addChild": "Adicionar opção filha",
+    "delete": {
+      "title": "Excluir opção: {name}?"
+    }
+  },
+  "visibility": {
+    "show": "Condições de exibição",
+    "hide": "Ocultar condições",
+    "match": "Atender a {condition} condições"
+  },
+  "help": {
+    "jsonFormat": "O valor da variável deve ser um JSON válido",
+    "referenceOptions": "O valor da variável deve corresponder a:\n[\n  {'{'}\n    \"label\": \"xx\",\n    \"value\": \"xx\",\n    \"default\": false\n  {'}'}\n]\nlabel: rótulo obrigatório\nvalue: valor obrigatório\ndefault: se esta é a opção padrão"
+  },
+  "upload": {
+    "segmentation": "Padronize os delimitadores de segmento antes de enviar os arquivos.",
+    "duplicateName": "O nome do arquivo já existe",
+    "sizeLimit": "O tamanho do arquivo não pode exceder {size}MB",
+    "countLimit": "Você pode enviar no máximo {count} arquivo | Você pode enviar no máximo {count} arquivos"
+  },
+  "operators": {
+    "is_null": "Está vazio",
+    "is_not_null": "Não está vazio",
+    "contain": "Contém",
+    "not_contain": "Não contém",
+    "eq": "É igual a",
+    "not_eq": "Não é igual a",
+    "ge": "Maior ou igual a",
+    "gt": "Maior que",
+    "le": "Menor ou igual a",
+    "lt": "Menor que",
+    "len_eq": "Comprimento igual a",
+    "len_ge": "Comprimento maior ou igual a",
+    "len_gt": "Comprimento maior que",
+    "len_le": "Comprimento menor ou igual a",
+    "len_lt": "Comprimento menor que",
+    "is_true": "É verdadeiro",
+    "is_not_true": "Não é verdadeiro",
+    "start_with": "Começa com",
+    "end_with": "Termina com",
+    "regex": "Corresponde à expressão regular",
+    "wildcard": "Corresponde ao caractere curinga"
+  }
+}

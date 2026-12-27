@@ -1,0 +1,30 @@
+{
+  "title": "角色管理",
+  "createTitle": "創建角色",
+  "renameTitle": "重命名角色",
+  "internalLabel": "系",
+  "name": {
+    "label": "角色名稱",
+    "placeholder": "請輸入角色名稱",
+    "requiredMessage": "請輸入角色名稱"
+  },
+  "inheritedRole": {
+    "label": "繼承角色",
+    "requiredMessage": "請選擇繼承角色"
+  },
+  "types": {
+    "admin": "系統管理員",
+    "workspaceAdmin": "工作空間管理員",
+    "user": "普通用戶"
+  },
+  "permission": {
+    "title": "權限配置",
+    "category": "分類",
+    "module": "模塊名稱",
+    "target": "操作對象"
+  },
+  "delete": {
+    "title": "是否刪除角色：{name}？",
+    "description": "刪除後，該角色下的成員都會被移除，請謹慎操作。"
+  }
+}

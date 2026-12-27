@@ -1,0 +1,21 @@
+{
+  "question": {
+    "title": "Perguntas",
+    "detailTitle": "Detalhes da pergunta",
+    "lastRetrievedAt": "Horário da recuperação mais recente",
+    "content": {
+      "placeholder": "Insira uma pergunta",
+      "batchPlaceholder": "Insira as perguntas, uma por linha",
+      "lengthMessage": "Cada pergunta não pode exceder {max} caracteres."
+    },
+    "paragraphs": {
+      "title": "Relacionar segmentos",
+      "count": "Segmentos relacionados",
+      "empty": "Nenhum segmento relacionado"
+    },
+    "actions": {
+      "create": "Criar perguntas",
+      "quickCreate": "Criar pergunta rapidamente"
+    }
+  }
+}

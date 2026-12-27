@@ -1,0 +1,216 @@
+{
+  "types": {
+    "textInput": "Text input",
+    "textareaInput": "Multiline text input",
+    "jsonInput": "JSON input",
+    "passwordInput": "Password input",
+    "singleSelect": "Single select",
+    "multiSelect": "Multi select",
+    "radioCard": "Radio cards",
+    "radioRow": "Inline radio cards",
+    "multiRow": "Inline multi-select cards",
+    "slider": "Slider",
+    "switchInput": "Switch",
+    "datePicker": "Date",
+    "uploadInput": "File upload",
+    "model": "Model",
+    "knowledge": "Knowledge",
+    "treeSelect": "Tree select"
+  },
+  "tabs": {
+    "visibility": "Visibility settings",
+    "label": "Tab"
+  },
+  "fields": {
+    "parameter": {
+      "label": "Parameter",
+      "placeholder": "Enter a parameter",
+      "selectPlaceholder": "Select a parameter",
+      "requiredMessage": "Parameter is required",
+      "selectRequiredMessage": "Parameter is required"
+    },
+    "displayName": {
+      "label": "Name",
+      "placeholder": "Enter a name",
+      "requiredMessage": "Display name is required"
+    },
+    "tooltip": {
+      "label": "Parameter description",
+      "placeholder": "Enter a parameter description"
+    },
+    "required": {
+      "label": "Required",
+      "columnLabel": "Required"
+    },
+    "inputType": {
+      "label": "Type",
+      "placeholder": "Select a type",
+      "requiredMessage": "Type is required"
+    },
+    "defaultValue": {
+      "label": "Default",
+      "placeholder": "Enter a default",
+      "requiredMessage": "Default value is required",
+      "selectRequiredMessage": "Default value is required",
+      "datePlaceholder": "Select a date"
+    },
+    "optionLabel": {
+      "label": "Label",
+      "placeholder": "Enter a label",
+      "requiredMessage": "Label is required",
+      "treePlaceholder": "Enter an option label"
+    },
+    "optionValue": {
+      "label": "Option value",
+      "placeholder": "Enter an option value",
+      "requiredMessage": "Option value is required"
+    },
+    "minLength": {
+      "requiredMessage": "Minimum length is required"
+    },
+    "maxLength": {
+      "requiredMessage": "Maximum length is required"
+    },
+    "min": {
+      "requiredMessage": "Minimum value is required"
+    },
+    "max": {
+      "requiredMessage": "Maximum value is required"
+    },
+    "step": {
+      "label": "Step",
+      "requiredMessage": "Step value is required",
+      "invalidMessage": "Step cannot be zero"
+    },
+    "dateType": {
+      "label": "Date type",
+      "placeholder": "Select a date type"
+    },
+    "format": {
+      "label": "Format",
+      "placeholder": "Select a format"
+    },
+    "reference": {
+      "selectRequiredMessage": "Variable reference is required",
+      "invalidMessage": "Invalid variable reference format",
+      "notFoundMessage": "Variable reference not found"
+    },
+    "model": {
+      "requiredMessage": "Model is required"
+    },
+    "knowledge": {
+      "requiredMessage": "Knowledge is required",
+      "placeholder": "Select knowledge"
+    },
+    "availableKnowledge": {
+      "requiredMessage": "Available knowledge is required",
+      "label": "Available knowledge",
+      "placeholder": "Select available knowledge"
+    },
+    "variable": {
+      "requiredMessage": "Variable is required",
+      "placeholder": "Select a variable"
+    },
+    "comparisonValue": {
+      "placeholder": "Enter a comparison value",
+      "selectPlaceholder": "Select a comparison value",
+      "requiredMessage": "Comparison value is required",
+      "selectRequiredMessage": "Comparison value is required"
+    },
+    "fileTypes": {
+      "requiredMessage": "File type selection is required",
+      "label": "File types"
+    },
+    "options": {
+      "requiredMessage": "At least one option is required",
+      "label": "Options"
+    },
+    "defaultKnowledge": {
+      "label": "Default knowledge"
+    },
+    "availableModels": {
+      "label": "Available models"
+    },
+    "defaultModel": {
+      "label": "Default model"
+    },
+    "fileCount": {
+      "label": "Maximum files per upload"
+    },
+    "fileSize": {
+      "label": "Maximum size per file (MB)"
+    },
+    "assignment": {
+      "label": "Assignment method"
+    },
+    "showInput": {
+      "label": "Show input"
+    }
+  },
+  "options": {
+    "showDefault": "Show default",
+    "unselected": "Unselected",
+    "multiple": "Allow multiple selections",
+    "year": "Year",
+    "month": "Month",
+    "date": "Date",
+    "datetime": "Date and time",
+    "all": "all",
+    "any": "any"
+  },
+  "labels": {
+    "textLength": "Text length",
+    "range": "Value range",
+    "allDocuments": "All documents"
+  },
+  "messages": {
+    "completeOption": "At least one complete entry is required",
+    "parentNotFound": "Parent node not found",
+    "emptyOption": "A complete label and option value pair is required"
+  },
+  "tree": {
+    "addRoot": "Add root option",
+    "addChild": "Add child option",
+    "delete": {
+      "title": "Delete option: {name}?"
+    }
+  },
+  "visibility": {
+    "show": "Show conditions",
+    "hide": "Hide conditions",
+    "match": "Match {condition} conditions"
+  },
+  "help": {
+    "jsonFormat": "The variable value must be valid JSON",
+    "referenceOptions": "The variable value must match:\n[\n  {'{'}\n    \"label\": \"xx\",\n    \"value\": \"xx\",\n    \"default\": false\n  {'}'}\n]\nlabel: required label\nvalue: required value\ndefault: whether this is the default option"
+  },
+  "upload": {
+    "segmentation": "Standardize segment delimiters before uploading files.",
+    "duplicateName": "File name already exists",
+    "sizeLimit": "File size cannot exceed {size}MB",
+    "countLimit": "You can upload at most {count} file | You can upload at most {count} files"
+  },
+  "operators": {
+    "is_null": "Is empty",
+    "is_not_null": "Is not empty",
+    "contain": "Contains",
+    "not_contain": "Does not contain",
+    "eq": "Equals",
+    "not_eq": "Does not equal",
+    "ge": "Greater than or equal to",
+    "gt": "Greater than",
+    "le": "Less than or equal to",
+    "lt": "Less than",
+    "len_eq": "Length equals",
+    "len_ge": "Length greater than or equal to",
+    "len_gt": "Length greater than",
+    "len_le": "Length less than or equal to",
+    "len_lt": "Length less than",
+    "is_true": "Is true",
+    "is_not_true": "Is not true",
+    "start_with": "Starts with",
+    "end_with": "Ends with",
+    "regex": "Matches regular expression",
+    "wildcard": "Matches wildcard"
+  }
+}
