@@ -2,7 +2,7 @@ name: Python Format Check
 
 on:
   pull_request:
-    types: [opened, reopened]
+    types: [opened, reopened, synchronize]
 
 jobs:
   pre-commit:
@@ -38,6 +38,32 @@ jobs:
               git diff --cached --exit-code
               exit 0
             fi
+          fi
+
+          # The first PR imports the full MaxKB tree onto an almost empty main
+          # branch. Upstream files are not all ruff-formatted, so check only the
+          # Python files changed by the pt-BR adaptation in that case.
+          if ! git cat-file -e "${BASE_SHA}:apps/maxkb/conf.py" 2>/dev/null; then
+            python -m pip install ruff==0.15.22
+            ruff format --check \
+              apps/application/long_term_memory/__init__.py \
+              apps/application/models/application.py \
+              apps/application/workflow/nodes/intent_node/intent_node.py \
+              apps/chat/serializers/chat_authentication.py \
+              apps/chat/template/agent_simple.py \
+              apps/chat/tests/test_agent_simple_template.py \
+              apps/common/locale/config_helper.py \
+              apps/common/utils/split_model.py \
+              apps/knowledge/serializers/document.py \
+              apps/knowledge/serializers/tag_import.py \
+              apps/knowledge/tests/documents/test_document_resources.py \
+              apps/knowledge/tests/imports/test_tag_import.py \
+              apps/knowledge/tests/test_i18n.py \
+              apps/maxkb/conf.py \
+              apps/models_provider/impl/local_model_provider/local_model_provider.py \
+              apps/users/serializers/user.py \
+              installer/install_model.py
+            exit 0
           fi
 
           pre-commit run --from-ref "$BASE_SHA" --to-ref "$HEAD_SHA"

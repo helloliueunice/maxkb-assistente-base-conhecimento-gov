@@ -16,7 +16,6 @@ from rest_framework import serializers
 from application.models import ApplicationAccessToken, Application, ApplicationVersion
 from common.auth.common import ChatToken, parse_token
 from common.auth.constants.operate_constants import Operate
-from common.auth.constants.permission_constants import is_ee
 from common.constants.authentication_type import AuthenticationType
 from common.constants.cache_version import Cache_Version
 from common.database_model_manage.database_model_manage import DatabaseModelManage

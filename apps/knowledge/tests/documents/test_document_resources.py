@@ -542,7 +542,9 @@ class ParagraphFileMigrationTests(SimpleTestCase):
                     self.assertEqual(raised.exception.code, 5000)
                     self.assertIn(invalid_document_id, str(raised.exception.message))
                     self.assertIn(
-                        {"en-us": "document id", "zh-cn": "文档ID", "zh-hant": "文檔ID", "pt-br": "ID do documento"}[language],
+                        {"en-us": "document id", "zh-cn": "文档ID", "zh-hant": "文檔ID", "pt-br": "ID do documento"}[
+                            language
+                        ],
                         str(raised.exception.message),
                     )
 

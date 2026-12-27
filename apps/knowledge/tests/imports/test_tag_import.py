@@ -129,7 +129,9 @@ class TagFileParsingTests(SimpleTestCase):
                     with self.assertRaises(AppApiException) as raised:
                         parse_tag_file(tag_file(rows, extension))
                     message = str(raised.exception.message)
-                    self.assertTrue("没有可导入" in message or "import" in message.lower() or "etiqueta" in message.lower())
+                    self.assertTrue(
+                        "没有可导入" in message or "import" in message.lower() or "etiqueta" in message.lower()
+                    )
 
     def test_unsupported_and_corrupt_files_are_rejected(self):
         for name in ("tags.csv", "tags.xlsx", "tags.xls"):
